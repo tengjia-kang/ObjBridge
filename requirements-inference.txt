@@ -1,0 +1,10 @@
+numpy>=1.24
+torch
+transformers
+open-clip-torch==2.24.0
+timm
+pyyaml
+easydict
+plyfile
+h5py
+# Compile PointNet2 CUDA operations as described in docs/REPRODUCTION.md.

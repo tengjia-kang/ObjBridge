@@ -1,0 +1,7 @@
+cff-version: 1.2.0
+message: "Please cite the associated ObjBridge work; paper metadata will be updated upon publication."
+title: "ObjBridge"
+type: software
+repository-code: "https://github.com/kangtengjia/ObjBridge"
+authors:
+  - name: "ObjBridge Contributors"

@@ -1,0 +1,19 @@
+# Use one paired point/text space per experiment; never cross-mix embeddings.
+openshape:
+  point_model: openshape-pointbert-vitg14-rgb
+  text_model: ViT-bigG-14
+  text_pretrained: laion2b_s39b_b160k
+  embedding_dim: 1280
+  source: third_party/OpenShape
+ulip2:
+  point_model: ULIP2_PointBERT_Colored
+  text_model: ViT-bigG-14
+  text_pretrained: laion2b_s39b_b160k
+  embedding_dim: 1280
+  source: third_party/ULIP
+uni3d:
+  point_model: Uni3D-G
+  text_model: EVA02-E-14-plus
+  embedding_dim: 1024
+  source: third_party/Uni3D
+  text_pretrained: external-paired-checkpoint-required
