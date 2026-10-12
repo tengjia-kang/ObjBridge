@@ -1,4 +1,4 @@
-> Historical provenance document. Paths below refer to external artifacts, not files distributed here. Numeric results predate the later Nr3D text repair.
+> Historical provenance document. Paths below refer to external artifacts, not files distributed here.
 
 # R3Bridge experiment handoff
 

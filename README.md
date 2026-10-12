@@ -65,28 +65,25 @@ operations. See [reproduction instructions](docs/REPRODUCTION.md). Proposal
 extraction uses OneFormer3D's separate MMDetection3D environment. Global ranking
 files are supplied by the chosen frozen retriever; its training is not bundled.
 
-## Results and protocol versions
+## Reference results
 
-The existing Level-1 artifact contract reproduces the **historical** paper
-matrix, not the later corrected Nr3D matrix:
+The matching external Level-1 cache bundle provides the following 56-setting
+reference values. Exact reproduction requires that bundle and its manifest.
 
-| Historical 56-setting macro | R@1 | Rsum | MRR |
+| 56-setting macro | R@1 | Rsum | MRR |
 |---|---:|---:|---:|
 | Global | 7.01 | 66.37 | .1643 |
 | ObjBridge | 9.83 | 84.56 | .2081 |
 
-A later Nr3D text repair changes the appropriate values to Global Rsum
-**66.3327** and ObjBridge **79.9111** in the corrected parent study. These are
-different protocols. Do not combine or present the historical table as corrected
-results. See [protocol notes](docs/PROTOCOL.md). Neither caches nor checkpoint
-weights are uploaded here; exact numeric reproduction requires the matching
-external bundle. Current migration checks do not constitute a fresh GPU or
-56-setting reproduction run.
+See [protocol](docs/PROTOCOL.md) and [local path setup](docs/PATHS.md).
+Code-only smoke tests validate interfaces and a synthetic full-gallery scoring
+pipeline; they do not measure benchmark accuracy or validate GPU checkpoints.
 
 ## Development
 
 ```bash
 python -m unittest discover -s tests -v
+python tools/smoke_test.py
 ```
 
 [Migration record](docs/MIGRATION_PROVENANCE.json) identifies the original

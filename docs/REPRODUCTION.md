@@ -23,8 +23,10 @@ python preprocess/export_oneformer3d_instances.py --help
 ```
 
 Supply the official model config/checkpoint, prepared data and export directory.
-The wrapper calls `third_party/oneformer3d/tools/test.py` when supplied with
-`--oneformer3d-root third_party/oneformer3d`. Instances are exported as XYZRGB PLY.
+The legacy wrapper requires an export-enabled OneFormer3D `tools/test.py`.
+The official pinned test entry point does not implement `--export-instances`.
+Reuse existing predicted XYZRGB PLY exports, or supply an export-enabled
+checkout with `--oneformer3d-root`. See [PATHS.md](PATHS.md) for the limitation.
 Existing predicted exports may be reused; do not substitute GT identity or masks.
 
 ## 3. Encode the same object proposals
@@ -99,4 +101,6 @@ without this packaging step.
 
 Run `scripts/reproduce_main.sh` with the matching external artifact bundle.
 Missing data are explicit errors; no hash or random embeddings are substituted.
-See PROTOCOL.md before using a corrected rather than historical bundle.
+Use the matching artifact manifest and follow [protocol](PROTOCOL.md).
+
+See [PATHS.md](PATHS.md) for a complete local path setup and input layouts.

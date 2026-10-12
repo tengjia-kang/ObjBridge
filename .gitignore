@@ -16,3 +16,4 @@ weights/
 *.npz
 *.ply
 .env
+configs/paths.local.sh

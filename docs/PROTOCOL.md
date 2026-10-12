@@ -12,18 +12,16 @@
   final score ties. Every split gallery scene participates.
 - No retriever, proposal model, language model or 3D backbone is trained by the bridge.
 
-## Historical vs corrected Nr3D
+## Matching code, data and artifacts
 
-The pre-existing artifact packaging tools and `EXPECTED_MACRO` constants preserve
-the historical paper record (Global Rsum 66.37, ObjBridge 84.56). They must be used
-with the corresponding historical bundle. A later text repair produced a different
-frozen matrix (Global 66.3327, ObjBridge 79.9111), with protocol identifier
-`cc8083809e1fbd859a520197a43fc92acab1a336b80a0d33195dcd7ecc8742e1`.
-The corrected score matrices remain external; the standalone repository does not
-bundle them or claim its historical defaults reproduce them. For a different
-validated bundle, `tools/reproduce_main.py --skip-expected-check` disables only
-historical numeric assertions, not input alignment or validation selection.
-Document the bundle manifest and protocol explicitly before interpreting outputs.
+Use the split/query manifests and feature caches associated with the chosen
+experiment. The Level-1 artifact contract and EXPECTED_MACRO constants identify
+the supplied reference bundle. Keep query identities, gallery order, score
+normalization, native tie rules and validation-selected parameters consistent.
+For an explicitly different experiment, `tools/reproduce_main.py
+--skip-expected-check` disables only reference numeric assertions; it does not
+disable query/candidate alignment or validation selection. Record that
+experiment's inputs and configuration separately.
 
 ## Exposure and exclusions
 

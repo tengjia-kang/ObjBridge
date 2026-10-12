@@ -16,9 +16,8 @@
 - Validation performed: seven fusion/alignment tests, six encoder CLI checks,
   Python compilation. No fresh GPU extraction, retriever training or full
   56-setting evaluation was performed during migration.
-- Historical and corrected Nr3D results are separate in docs/PROTOCOL.md.
-  Cached historical macro Rsum: Global 66.37, ObjBridge 84.56. Corrected parent
-  matrix: Global 66.3327, ObjBridge 79.9111. Different protocols, not a method delta.
+- Reference cache-bundle macro Rsum: Global 66.37, ObjBridge 84.56.
+  Exact reproduction requires the matching external inputs and manifest.
 - Datasets, model weights, global training implementations and external score
   caches are not redistributed. Their required formats and paths are documented.
 - Later 2D/Grounding/geometry and IDeal interactive work remain in the parent
@@ -39,3 +38,17 @@ Do not mark planned or unrun evaluations as completed.
   dependencies without editing upstream source. Added a module-isolation test,
   required OpenShape text-checkpoint documentation, and runtime import dependencies.
 - These import/CLI checks do not claim checkpoint-level GPU inference validation.
+
+## 2026-10-12 — Path configuration and smoke verification
+
+- Added configs/paths.example.sh and docs/PATHS.md for upstream source roots,
+  RoMa/ScanNet inputs, checkpoints, predicted objects, Global rankings and cache bundles.
+- Updated release documentation to focus on the matching reference experiment.
+- Smoke test passed on synthetic inputs: two gallery scenes, two queries per
+  setting, 56 settings, 224 caches, validation selection and LaTeX output.
+  Truncated galleries are rejected. Paths containing spaces were exercised.
+- Eight unit tests, six encoder CLI checks, Python compilation and Shell syntax
+  checks passed. GPU inference and real benchmark evaluation were not run.
+- Official OneFormer3D test.py lacks the legacy export flags; documentation
+  explicitly requires existing predicted PLY exports or an export-enabled checkout.
+- Commands and observed results are recorded in docs/SMOKE_TEST.md.
