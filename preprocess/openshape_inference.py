@@ -106,6 +106,26 @@ def l2_normalize(features):
     return functional.normalize(features, dim=-1, p=2)
 
 
+def _load_pointbert_module(models_root: Path):
+    """Load only the upstream PointBERT module, bypassing sparse-conv factories."""
+    import importlib.util
+    namespace = "_objbridge_openshape_" + hashlib.sha256(str(models_root.resolve()).encode()).hexdigest()[:12]
+    package = types.ModuleType(namespace)
+    package.__path__ = [str(models_root.resolve())]
+    sys.modules.setdefault(namespace, package)
+    name = namespace + ".ppat"
+    if name not in sys.modules:
+        spec = importlib.util.spec_from_file_location(name, models_root / "ppat.py")
+        module = importlib.util.module_from_spec(spec)
+        sys.modules[name] = module
+        try:
+            spec.loader.exec_module(module)
+        except Exception:
+            sys.modules.pop(name, None)
+            raise
+    return sys.modules[name]
+
+
 def load_openshape_pointbert(*, openshape_root: Path, checkpoint: Path, cache_root: Path, device: str):
     """Load the official RGB PointBERT checkpoint plus its aligned OpenCLIP tower."""
     configure_runtime(openshape_root, cache_root)
@@ -113,7 +133,7 @@ def load_openshape_pointbert(*, openshape_root: Path, checkpoint: Path, cache_ro
     _install_dgl_fps_shim()
     import torch
     import open_clip
-    import models
+    pointbert = _load_pointbert_module(openshape_root.resolve() / "src" / "models")
 
     checkpoint = checkpoint.resolve()
     if not checkpoint.is_file():
@@ -131,7 +151,7 @@ def load_openshape_pointbert(*, openshape_root: Path, checkpoint: Path, cache_ro
     open_clip.create_model_and_transforms = local_openclip_factory
     try:
         config = SimpleNamespace(model=SimpleNamespace(name="PointBERT", scaling=4, in_channel=6, out_channel=EMBED_DIM))
-        point_model = models.make(config)
+        point_model = pointbert.make(config)
         payload = torch.load(checkpoint, map_location="cpu", weights_only=False)
         state = payload.get("state_dict", payload) if isinstance(payload, dict) else payload
         if not isinstance(state, dict):

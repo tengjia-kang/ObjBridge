@@ -46,6 +46,12 @@ python preprocess/uni3d_encode_instances.py --instances-dir "$INSTANCES" \
   --uni3d-root third_party/Uni3D --precision fp32
 ```
 
+Before either OpenShape object or text encoding, set
+`OPENSHAPE_OPENCLIP_CHECKPOINT=/path/to/ViT-bigG-14/open_clip_pytorch_model.bin`.
+The point checkpoint and paired text checkpoint are separate required inputs.
+The adapter imports only upstream PointBERT, bypassing the unrelated
+MinkowskiEngine sparse-convolution factory; the submodule is not patched.
+
 Defaults use 10,000 sampled XYZRGB points, deterministic per-object sampling,
 centered unit-sphere XYZ, RGB in [0,1], and normalized output embeddings.
 PointBERT OpenShape / colored ULIP-2 use 1280 dimensions; Uni3D-G uses 1024.

@@ -7,4 +7,8 @@ pyyaml
 easydict
 plyfile
 h5py
+open3d
+einops
+tqdm
+ninja
 # Compile PointNet2 CUDA operations as described in docs/REPRODUCTION.md.

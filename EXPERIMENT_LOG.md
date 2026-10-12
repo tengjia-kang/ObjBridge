@@ -30,3 +30,12 @@ Record date, hypothesis, backbone/proposal model, split and complete gallery,
 input/checkpoint hashes, configuration, validation selection, actual commands,
 metrics and paired CI, observed failures, exposure statement, and artifact paths.
 Do not mark planned or unrun evaluations as completed.
+
+### Release verification follow-up
+
+- Remote main was recursively cloned into an independent directory, including
+  OpenShape's nested dependencies; seven fusion/alignment tests passed there.
+- Direct PointBERT module loading avoids unrelated MinkowskiEngine factory
+  dependencies without editing upstream source. Added a module-isolation test,
+  required OpenShape text-checkpoint documentation, and runtime import dependencies.
+- These import/CLI checks do not claim checkpoint-level GPU inference validation.
