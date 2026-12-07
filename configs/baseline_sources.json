@@ -1,0 +1,51 @@
+{
+  "chan": {
+    "url": "https://github.com/kangtengjia/CHAN.git",
+    "revision": "a61a108bc173b8aad5b4c66a338e9ece64f8dea8",
+    "destination": "baselines/Comparison/CHAN",
+    "bundled_in_git": false,
+    "license_status": "no license file found; external dependency"
+  },
+  "crcl": {
+    "url": "https://github.com/kangtengjia/CRCL.git",
+    "revision": "615c67183b6fdafb025877766eda8ca40b4fd30c",
+    "destination": "baselines/Comparison/CRCL",
+    "bundled_in_git": false,
+    "license_status": "no license file found; external dependency"
+  },
+  "rcl_sgraf": {
+    "url": "https://github.com/kangtengjia/RCL.git",
+    "revision": "2a1e1a113e2faa955ae01147e7d4cb2544d2adcf",
+    "destination": "baselines/Comparison/RCL",
+    "bundled_in_git": false,
+    "license_status": "no license file found; external dependency"
+  },
+  "roma": {
+    "url": "https://github.com/kangtengjia/RoMa.git",
+    "revision": "47774ee6785cd015a27ea150aa5f73944c192bfd",
+    "destination": "baselines/RoMa",
+    "bundled_in_git": false,
+    "license_status": "no license file found; external dependency"
+  },
+  "esa": {
+    "url": "https://github.com/kangtengjia/ESA.git",
+    "revision": "9939aac3d57c09896251f408f79a35c7b6f56618",
+    "destination": "baselines/Comparison/ESA",
+    "bundled_in_git": true,
+    "license_status": "see retained LICENSE"
+  },
+  "vsepp": {
+    "url": "https://github.com/kangtengjia/vsepp.git",
+    "revision": "4eaa2d084105068a85f1a21b789dca89f0f43c29",
+    "destination": "baselines/Comparison/vsepp",
+    "bundled_in_git": true,
+    "license_status": "see retained LICENSE"
+  },
+  "vse_infty": {
+    "url": "https://github.com/kangtengjia/vse_infty.git",
+    "revision": "d9a25f7f5846929193bbc62fcfc890bee246ebfa",
+    "destination": "baselines/Comparison/vse_infty",
+    "bundled_in_git": true,
+    "license_status": "see retained LICENSE"
+  }
+}

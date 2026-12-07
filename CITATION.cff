@@ -1,7 +1,8 @@
 cff-version: 1.2.0
-message: "Please cite the associated ObjBridge work; paper metadata will be updated upon publication."
-title: "ObjBridge"
+message: "Cite the ObjBridge paper; replace anonymous author/publication metadata when released."
+title: "ObjBridge: Bridging Object-Level Language–3D Models to Text-to-Scene Retrieval"
 type: software
-repository-code: "https://github.com/kangtengjia/ObjBridge"
 authors:
-  - name: "ObjBridge Contributors"
+  - name: "ObjBridge contributors"
+version: 0.1.0
+license: Apache-2.0

@@ -12,6 +12,7 @@ set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 python "$ROOT/retrieval/build_r3bridge_shared_scene_score_caches.py" \
+  --gallery-json "${GALLERY_JSON:?Set GALLERY_JSON to the full split scene list}" \
   --dataset "$DATASET" \
   --split "$SPLIT" \
   --view "${QUERY_VIEW:-full}" \

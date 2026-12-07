@@ -1,5 +1,8 @@
 #!/usr/bin/env bash
 set -euo pipefail
+: "${GPU_ID:?Set physical GPU index or UUID explicitly.}"
+export CUDA_VISIBLE_DEVICES="$GPU_ID"
+export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1
 
 : "${QWEN_MODEL:?Set QWEN_MODEL to the local frozen target-parser checkpoint.}"
 : "${QUERY_ANNOTATIONS:?Set QUERY_ANNOTATIONS to the input annotation JSON.}"

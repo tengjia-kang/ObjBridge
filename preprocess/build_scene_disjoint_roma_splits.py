@@ -147,10 +147,6 @@ def main() -> None:
     depict_test = source_bundle(source, text="3D_Text_Retrv_val_final_sorted.json", text_format="json", key="scene_id", grid="3D_Text_Retrv_grid_val.npy", pos="3D_Text_Retrv_pos_val.npy")
     depict_val_set = select_val(depict_train["scenes"], 85, args.seed + 1)
 
-    llm_train = source_bundle(source, text="3d_llm_scene_description_train_sorted.json", text_format="json", key="scene_id", grid="3d_llm_grid_train.npy", pos="3d_llm_pos_train.npy")
-    llm_test = source_bundle(source, text="3d_llm_scene_description_val_sorted.json", text_format="json", key="scene_id", grid="3d_llm_grid_val.npy", pos="3d_llm_pos_val.npy")
-    llm_val_set = select_val(llm_train["scenes"], 68, args.seed + 2)
-
     report: dict[str, Any] = {"protocol": "scene_disjoint_v1", "seed": args.seed, "source_root": str(source), "datasets": {}}
 
     def split_bundle(name: str, train: dict[str, Any], test: dict[str, Any], val_set: set[str], rows: list[dict[str, Any]], key: str, grid: str, pos: str, text: str, fmt: str) -> None:
@@ -179,7 +175,6 @@ def main() -> None:
     nr_test = dict(scan_test, rows=nr_test_rows)
     split_bundle("nr3d", nr_train, nr_test, scan_val_set, nr_train_rows, "scan_id", "pt2vec_200_random_{split}.npy", "pt2vec_200_random_pos_{split}.npy", "nr3d_{split}.jsonl", "jsonl")
     split_bundle("scenedepict", depict_train, depict_test, depict_val_set, depict_train["rows"], "scene_id", "3D_Text_Retrv_grid_{split}.npy", "3D_Text_Retrv_pos_{split}.npy", "3D_Text_Retrv_{split}_final_sorted.json", "json")
-    split_bundle("3dllm", llm_train, llm_test, llm_val_set, llm_train["rows"], "scene_id", "3d_llm_grid_{split}.npy", "3d_llm_pos_{split}.npy", "3d_llm_scene_description_{split}_sorted.json", "json")
     write_json(output / "splits.json", report)
     lines = ["# Scene-disjoint RoMa split report", "", f"Seed: `{args.seed}`", "", "| Dataset | Train scenes | Val scenes | Test scenes |", "|---|---:|---:|---:|"]
     for name, details in report["datasets"].items():

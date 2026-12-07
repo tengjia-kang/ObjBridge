@@ -1,14 +1,11 @@
-numpy>=1.24
-torch
-transformers
-open-clip-torch==2.24.0
-timm
-pyyaml
-easydict
-plyfile
-h5py
-open3d
-einops
-tqdm
-ninja
-# Compile PointNet2 CUDA operations as described in docs/REPRODUCTION.md.
+-r requirements.txt
+# Install a CUDA-matched torch build separately; see docs/ENVIRONMENTS.md.
+transformers>=4.38,<5
+open-clip-torch>=2.24,<3
+huggingface-hub>=0.20,<1
+timm>=0.9,<2
+einops>=0.7,<1
+pyyaml>=6,<7
+nltk>=3.8,<4
+h5py>=3.8,<4
+tqdm>=4.65,<5

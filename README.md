@@ -1,91 +1,88 @@
 # ObjBridge
 
-Training-free object evidence bridging for **text-to-3D scene retrieval**.
-This repository separates the original ObjBridge work from later 2D visual
-branches, visual grounding and geometry-verification experiments.
+**ObjBridge: Bridging Object-Level Language–3D Models to Text-to-Scene Retrieval**
 
-## Method
+[中文](README.zh-CN.md) · [Reproduction](docs/REPRODUCTION.md) · [Resources](docs/ASSETS.md) · [Validation](docs/VALIDATION.md)
 
-For every scene, retain its predicted objects instead of compressing all object
-evidence into one scene embedding. A frozen language–3D model scores each object
-against Context and Target text, then lifts object evidence to the scene:
+This independent repository packages the original training-free ObjBridge method
+and its 56-setting main table: four corpora × seven global retrievers × two text
+encoders. It includes baseline training adapters, full-gallery ranking export,
+OneFormer3D instance export, OpenShape features, frozen target parsing, and CPU
+fusion evaluation. Later 2D/EVA extensions and other experiment queues are excluded.
 
-\[
-S_O(q,s)=\tfrac12\left[\max_i\cos(t_{Context},p_i)+\max_i\cos(t_{Target},p_i)\right],
-\qquad S(q,s)=(1-\alpha)S_G(q,s)+\alpha S_O(q,s).
-\]
+Data, model weights, vocabulary files, canonical parses and score caches are
+**external resources with pending cloud links**. This checkout contains no real
+benchmark payload. Training-free describes the ObjBridge plugin, not the upstream
+models or global retrievers.
 
-The original default is **OneFormer3D + OpenShape**. **Uni3D** and **ULIP-2**
-are alternative paired object/text backbones. Embeddings from different model
-spaces must not be compared directly. All gallery scenes are scored; alpha is
-chosen on validation Rsum, then MRR, R@1 and smaller alpha, and fixed for test.
-Legacy `R3Bridge` filenames and `coarse` fields remain for cache compatibility.
+## Quick start: CPU evaluation
 
-## Clone with pinned upstream submodules
+Use Python 3.10+ from the repository root:
 
 ```bash
-git clone --recurse-submodules git@github.com:kangtengjia/ObjBridge.git
-cd ObjBridge
-# If initially cloned without submodules:
-git submodule update --init --recursive
-```
-
-Upstream Uni3D, OpenShape, ULIP and OneFormer3D are Git submodules under
-`third_party/`; adapters belong to ObjBridge. Commits are pinned by Git and
-recorded in [third_party/pins.yaml](third_party/pins.yaml). Each upstream retains
-its own license. Weights, datasets and large caches are external inputs.
-
-## Layout
-
-```text
-objbridge/     Lightweight raw-fusion ranking and validation selection
-preprocess/    Scene/proposal export, object banks and three backbone adapters
-language/      Frozen-LLM parsing and Target record preparation
-retrieval/     Full-gallery object score caches and analysis evaluator
-scripts/       Environment-variable-driven reproduction entry points
-tools/         Existing cache-bundle verification, reproduction and tables
-configs/       Original 56-setting matrix and backbone configuration
-docs/          Reproduction, protocol distinctions and migration provenance
-tests/         Fusion, alignment and portable-release checks
-third_party/   Official repositories as pinned Git submodules
-```
-
-## Reproduction
-
-For cached-score evaluation only:
-
-```bash
-pip install -r requirements.txt
-OBJBRIDGE_ARTIFACTS=/path/to/ObjBridge-artifacts-v1 bash scripts/reproduce_main.sh
-```
-
-For feature extraction, use a CUDA/PyTorch environment compatible with the
-selected upstream, install `requirements-inference.txt` and PointNet2 CUDA
-operations. See [reproduction instructions](docs/REPRODUCTION.md). Proposal
-extraction uses OneFormer3D's separate MMDetection3D environment. Global ranking
-files are supplied by the chosen frozen retriever; its training is not bundled.
-
-## Reference results
-
-The matching external Level-1 cache bundle provides the following 56-setting
-reference values. Exact reproduction requires that bundle and its manifest.
-
-| 56-setting macro | R@1 | Rsum | MRR |
-|---|---:|---:|---:|
-| Global | 7.01 | 66.37 | .1643 |
-| ObjBridge | 9.83 | 84.56 | .2081 |
-
-See [protocol](docs/PROTOCOL.md) and [local path setup](docs/PATHS.md).
-Code-only smoke tests validate interfaces and a synthetic full-gallery scoring
-pipeline; they do not measure benchmark accuracy or validate GPU checkpoints.
-
-## Development
-
-```bash
+python -m pip install -r requirements.txt
 python -m unittest discover -s tests -v
-python tools/smoke_test.py
+bash scripts/reproduce_main.sh \
+  --cache-root /path/to/objbridge-main-caches \
+  --output outputs/main
 ```
 
-[Migration record](docs/MIGRATION_PROVENANCE.json) identifies the original
-project commit and imported source hashes. Model freezing does not eliminate
-upstream pretraining or proposal-supervision exposure.
+The resource root must contain `caches/` and `galleries/` as documented in
+[ASSETS](docs/ASSETS.md). Missing assets fail explicitly. The command writes
+`main_results.json`, `main_results.csv`, and `table_main.tex` from actual supplied
+caches. Tests use synthetic data and do not stand in for benchmark evaluation.
+
+## Method and protocol
+
+For each query and gallery scene, Context and Target independently select their
+highest-scoring object. Their averaged similarity is fused with a frozen global
+scene score:
+
+`object = 0.5 * max(context @ objects.T) + 0.5 * max(target @ objects.T)`
+
+`final = (1 - alpha) * global + alpha * object`
+
+All gallery scenes participate. Select `alpha` on validation over 0.00–1.00 in
+steps of 0.01, prioritizing Rsum, MRR, R@1, then smaller alpha. Freeze alpha for
+test; ties retain native global rank. See [protocol](docs/PROTOCOL.md), including
+historical Nr3D corrections and sampling-seed portability.
+
+The manuscript reports macro Rsum **66.37 → 84.56**. These are reference numbers,
+not results measured during packaging. Exact reproduction requires the matching
+historical release assets; corrected or retrained assets must be identified as a
+separate run rather than forced to match those values.
+
+## Contents
+
+| Directory | Purpose |
+|---|---|
+| `objbridge/`, `retrieval/` | Validated full-gallery score fusion and cache construction |
+| `baselines/`, `tools/` | Seven baseline adapters, training and ranking export |
+| `preprocess/`, `language/` | Splits, object features and target preparation |
+| `configs/` | Paths, 56-cell checkpoint options, pinned dependencies |
+| `artifacts/`, `data/`, `weights/` | Resource descriptions; no payload |
+| `third_party/` | OneFormer export overlay and separately obtained upstreams |
+| `docs/`, `tests/` | English/Chinese reproduction guides and CPU contract tests |
+
+## Baselines and license
+
+Original release tooling uses [Apache-2.0](LICENSE). Vendored ESA, VSE++, and
+VSE-Infinity retain their own licenses. CHAN, CRCL, RCL and RoMa had no license
+file in the inspected source trees: their local source copies are ignored by Git
+and **must not be included in a public archive without resolving upstream terms**.
+A clean clone obtains the pinned sources separately:
+
+```bash
+python -m tools.fetch_baselines           # inspect exact URLs and revisions
+python -m tools.fetch_baselines --execute # explicit network operation
+```
+
+This is not a missing-weight placeholder: it is a third-party redistribution
+boundary. See [THIRD_PARTY](docs/THIRD_PARTY.md). Downloading a public repository
+is not a replacement license grant. The local assembled checkout already has
+these copies, so the fetch command refuses to overwrite them.
+
+For training, model inference, inputs, environments, resume behavior, error
+recovery and all commands, follow [REPRODUCTION](docs/REPRODUCTION.md).
+No installation or test command starts a GPU job; training requires an explicit
+GPU and `--execute`. This repository is not connected to research services.

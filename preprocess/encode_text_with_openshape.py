@@ -8,7 +8,21 @@ from pathlib import Path
 
 import numpy as np
 
-from encode_text_with_ulip import phrase_for
+def phrase_for(record: dict, view: str) -> str:
+    if view == "full":
+        phrase = record.get("description") or record.get("target_phrase")
+    else:
+        phrase = record.get("target_phrase")
+        if not phrase:
+            targets = [item for item in record.get("objects", []) if isinstance(item, dict) and item.get("role") == "target"]
+            phrase = targets[0].get("phrase") if len(targets) == 1 else ""
+    phrase = str(phrase or "").strip()
+    if not phrase:
+        raise ValueError(f"empty {view} phrase for {record.get('key')}")
+    return phrase
+
+
+
 from openshape_inference import EMBED_DIM, encode_text, l2_normalize, load_openshape_pointbert
 
 
@@ -19,7 +33,7 @@ def main() -> None:
     parser.add_argument("--output-npy", required=True, type=Path)
     parser.add_argument("--metadata-json", required=True, type=Path)
     parser.add_argument("--view", choices=("full", "target"), required=True)
-    parser.add_argument("--openshape-root", type=Path, default=Path("third_party/OpenShape"))
+    parser.add_argument("--openshape-root", type=Path, default=Path("OpenShape"))
     parser.add_argument("--checkpoint", required=True, type=Path)
     parser.add_argument("--cache-root", type=Path, default=Path(".cache/openshape"))
     parser.add_argument("--device", default="cuda:0")

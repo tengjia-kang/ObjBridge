@@ -21,7 +21,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--instances-dir", required=True, type=Path)
     parser.add_argument("--output-dir", required=True, type=Path)
-    parser.add_argument("--openshape-root", type=Path, default=Path("third_party/OpenShape"))
+    parser.add_argument("--openshape-root", type=Path, default=Path("OpenShape"))
     parser.add_argument("--checkpoint", required=True, type=Path)
     parser.add_argument("--cache-root", type=Path, default=Path(".cache/openshape"))
     parser.add_argument("--device", default="cuda:0")
@@ -29,6 +29,7 @@ def main() -> None:
     parser.add_argument("--npoints", type=int, default=10000)
     parser.add_argument("--seed", type=int, default=20260728)
     parser.add_argument("--overwrite", action="store_true")
+    parser.add_argument("--seed-manifest", type=Path, help="Released relative-instance-path to numeric sampling seed mapping")
     parser.add_argument("--num-shards", type=int, default=1)
     parser.add_argument("--shard-index", type=int, default=0)
     args = parser.parse_args()
@@ -60,6 +61,12 @@ def main() -> None:
 
     args.output_dir.mkdir(parents=True, exist_ok=True)
     records, batch, batch_paths = [], [], []
+    supplied_seeds = json.loads(args.seed_manifest.read_text()) if args.seed_manifest else None
+    used_seeds = {}
+    for source in sources:
+        key = source.relative_to(args.instances_dir).as_posix()
+        used_seeds[key] = int(supplied_seeds[key]) if supplied_seeds is not None else file_seed(args.seed, source)
+    (args.output_dir / f"sampling_seeds_shard{args.shard_index}.json").write_text(json.dumps(used_seeds, indent=2)+"\n")
 
     def append_record(source: Path, output: Path) -> None:
         records.append({"ply_path": str(source.resolve()), "embedding_path": str(output.resolve()), "points": args.npoints,
@@ -92,7 +99,7 @@ def main() -> None:
             append_record(source, output)
             continue
         xyz, rgb = read_ply(source)
-        batch.append(sample_xyzrgb(xyz, rgb, args.npoints, file_seed(args.seed, source)))
+        batch.append(sample_xyzrgb(xyz, rgb, args.npoints, used_seeds[source.relative_to(args.instances_dir).as_posix()]))
         batch_paths.append(source)
         if len(batch) == args.batch_size:
             flush()

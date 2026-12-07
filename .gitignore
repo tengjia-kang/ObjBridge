@@ -1,19 +1,35 @@
 __pycache__/
 *.py[cod]
+.venv/
 .pytest_cache/
 outputs/
-artifacts/*
-!artifacts/README.md
-.cache/
-.venv/
-*.egg-info/
-checkpoints/
-weights/
-*.pt
+artifacts/payload/
+data/payload/
+weights/payload/
+configs/paths.local.sh
 *.pth
-*.ckpt
+*.pth.tar
+*.pt
 *.npy
 *.npz
+third_party/checkouts/
+# Local copies without verified redistribution licenses; fetch pinned sources instead.
+baselines/Comparison/CHAN/
+baselines/Comparison/CRCL/
+baselines/Comparison/RCL/
+baselines/RoMa/
+
+# Kept from the earlier release
+.cache/
+*.egg-info/
+checkpoints/
+*.ckpt
 *.ply
 .env
-configs/paths.local.sh
+
+# Local research configs
+research/joint_evidence_binding/config.local.json
+research/joint_evidence_binding/failure_diagnostics/config.local.json
+
+# Local checkpoint manifest (kept untracked as before)
+artifacts/checkpoint_manifest.json

@@ -1,0 +1,1881 @@
+{
+  "source_commit": "0ed706f984e5a047ef2e4d49a01bff4154f5117d",
+  "files": [
+    {
+      "source": "submission_code/retrieval/build_r3bridge_shared_scene_score_caches.py",
+      "destination": "retrieval/build_r3bridge_shared_scene_score_caches.py",
+      "source_sha256": "2124809b254cfdbd03887a650e6d2792b57bb83e76295410e611fc53ebd0c051",
+      "present_in_local_copy": true,
+      "destination_sha256": "7fe4867823c26a86faa43de6371a31c61bf801865bfb79cf5472cdcfbd5577ff",
+      "modified_in_release": true,
+      "included_in_default_git_publication": true
+    },
+    {
+      "source": "submission_code/retrieval/evaluate_r3bridge_all_candidate_analyses.py",
+      "destination": "retrieval/evaluate_r3bridge_all_candidate_analyses.py",
+      "source_sha256": "c7b71b412a03e4f9d2143bbd8b43bea02de0d6d84ae3cf6e9e15d2cabe0955c5",
+      "present_in_local_copy": true,
+      "destination_sha256": "34eb9b9b9f97fcc437cddc744c5711aa8f6483021efafdab2e615bfcd3cd970b",
+      "modified_in_release": true,
+      "included_in_default_git_publication": true
+    },
+    {
+      "source": "submission_code/preprocess/build_scene_disjoint_roma_splits.py",
+      "destination": "preprocess/build_scene_disjoint_roma_splits.py",
+      "source_sha256": "761e44ff69750a72809f7d33b60b319c827f349cc3d8c8ea648a755198af8204",
+      "present_in_local_copy": true,
+      "destination_sha256": "2df71d5cf18dda0b5db632da30e4eb6b6a1394ed06a33dd73f7055a677febe81",
+      "modified_in_release": true,
+      "included_in_default_git_publication": true
+    },
+    {
+      "source": "submission_code/preprocess/export_oneformer3d_instances.py",
+      "destination": "preprocess/export_oneformer3d_instances.py",
+      "source_sha256": "c8f53737e55c4294240fb3404685778c3ce3f083ffbcffcd582f0af4801667e7",
+      "present_in_local_copy": true,
+      "destination_sha256": "0e05cf934ccf5e1afeb8e026d712b5c435e2b7d8a9f2c155dbd80d9164859f46",
+      "modified_in_release": true,
+      "included_in_default_git_publication": true
+    },
+    {
+      "source": "submission_code/preprocess/build_scene_disjoint_query_jsonl.py",
+      "destination": "preprocess/build_scene_disjoint_query_jsonl.py",
+      "source_sha256": "fcf589e92097bb4ddd55048279879a1893264fb4fbc1436a11193dfa3fa1a495",
+      "present_in_local_copy": true,
+      "destination_sha256": "fcf589e92097bb4ddd55048279879a1893264fb4fbc1436a11193dfa3fa1a495",
+      "modified_in_release": false,
+      "included_in_default_git_publication": true
+    },
+    {
+      "source": "submission_code/preprocess/openshape_inference.py",
+      "destination": "preprocess/openshape_inference.py",
+      "source_sha256": "a80b9f866cb54fd355b08feea0c549c05601c4408bd8d4249b68692d6eddd717",
+      "present_in_local_copy": true,
+      "destination_sha256": "c376c320249f413b48df978b16f2d9484230f921cdb43cfce164dde454eb1334",
+      "modified_in_release": true,
+      "included_in_default_git_publication": true
+    },
+    {
+      "source": "submission_code/preprocess/openshape_encode_instances.py",
+      "destination": "preprocess/openshape_encode_instances.py",
+      "source_sha256": "761aaa79551d361edc64d372c6ce32515d46e617eac4ccf550336cd9194232eb",
+      "present_in_local_copy": true,
+      "destination_sha256": "25eb78045c179e8730d23d06709973db59031737808e06bcd388a65d0f1441a2",
+      "modified_in_release": true,
+      "included_in_default_git_publication": true
+    },
+    {
+      "source": "submission_code/preprocess/ply_io.py",
+      "destination": "preprocess/ply_io.py",
+      "source_sha256": "5838acb76dc36113b676885845ddd898406d1ff0546270bf219af1532b5c2770",
+      "present_in_local_copy": true,
+      "destination_sha256": "5838acb76dc36113b676885845ddd898406d1ff0546270bf219af1532b5c2770",
+      "modified_in_release": false,
+      "included_in_default_git_publication": true
+    },
+    {
+      "source": "submission_code/preprocess/build_scene_object_index.py",
+      "destination": "preprocess/build_scene_object_index.py",
+      "source_sha256": "1da45561585dfe846bd682813606d012a3bd95112873c3549e7d96ec9d808646",
+      "present_in_local_copy": true,
+      "destination_sha256": "1da45561585dfe846bd682813606d012a3bd95112873c3549e7d96ec9d808646",
+      "modified_in_release": false,
+      "included_in_default_git_publication": true
+    },
+    {
+      "source": "submission_code/language/build_scene_disjoint_target_queries.py",
+      "destination": "language/build_scene_disjoint_target_queries.py",
+      "source_sha256": "bd2f2bceaf4c817519d688ec46c3cb019aea0dedba082bce1b38c91ed07d24f5",
+      "present_in_local_copy": true,
+      "destination_sha256": "432dea5d3bc6aa96f4a153ae5ba8c9c809b5a3fc813832cee6423bfd3cfafe04",
+      "modified_in_release": true,
+      "included_in_default_git_publication": true
+    },
+    {
+      "source": "submission_code/language/parse_scanrefer_with_llm.py",
+      "destination": "language/parse_scanrefer_with_llm.py",
+      "source_sha256": "d5491d6b90168cffbbb546d9f90a03019273f34b4ca7be9fee991e89714e294f",
+      "present_in_local_copy": true,
+      "destination_sha256": "d5491d6b90168cffbbb546d9f90a03019273f34b4ca7be9fee991e89714e294f",
+      "modified_in_release": false,
+      "included_in_default_git_publication": true
+    },
+    {
+      "source": "tools/train_roma_full_protocol.py",
+      "destination": "tools/train_roma_full_protocol.py",
+      "source_sha256": "f1a9b6bef0870f5818728051eb342ee5d613395fc2135f15994186e5a1a89121",
+      "present_in_local_copy": true,
+      "destination_sha256": "34c8e61b38a520b4f97767c73eeab52611bb87ff1fbc7d836564b1973b6c44ec",
+      "modified_in_release": true,
+      "included_in_default_git_publication": true
+    },
+    {
+      "source": "tools/train_roma_bert_full_protocol.py",
+      "destination": "tools/train_roma_bert_full_protocol.py",
+      "source_sha256": "e4e090a5954f15c365bfe597d1a3972db40294f9e424aa2bad92445d942d6e4e",
+      "present_in_local_copy": true,
+      "destination_sha256": "669cad3279efa4424ea30621d77bf7253c07fcba789140f980f440ac28a65588",
+      "modified_in_release": true,
+      "included_in_default_git_publication": true
+    },
+    {
+      "source": "tools/roma_comparison_protocol.py",
+      "destination": "tools/roma_comparison_protocol.py",
+      "source_sha256": "b9dd814c734abbc8a2944901626a6e64a2216da85add092179d2ca4e3e4ea081",
+      "present_in_local_copy": true,
+      "destination_sha256": "b9dd814c734abbc8a2944901626a6e64a2216da85add092179d2ca4e3e4ea081",
+      "modified_in_release": false,
+      "included_in_default_git_publication": true
+    },
+    {
+      "source": "tools/export_comparison_hoar_coarse.py",
+      "destination": "tools/export_comparison_hoar_coarse.py",
+      "source_sha256": "5382a83bfa9c787aa55b4c3ceec3a838a3d3ed33fda78d5ced5de74d9476fc78",
+      "present_in_local_copy": true,
+      "destination_sha256": "c039de3f5f9184fecfb3ac4cf647cf79734a3555ab45fbcf450ff8cb84bad97e",
+      "modified_in_release": true,
+      "included_in_default_git_publication": true
+    },
+    {
+      "source": "tools/repair_nr3d_test_protocol.py",
+      "destination": "tools/repair_nr3d_test_protocol.py",
+      "source_sha256": "601db1870df5d59321fe9e83f602c0080267d49947aa9590d116f2c73a4d123c",
+      "present_in_local_copy": true,
+      "destination_sha256": "f8d9de9ac47f25208bcb6d80c2daff577ea4601478c76aec8ec0a701231ff568",
+      "modified_in_release": true,
+      "included_in_default_git_publication": true
+    },
+    {
+      "source": "tools/prepare_sr3d_comparison_view.py",
+      "destination": "tools/prepare_sr3d_comparison_view.py",
+      "source_sha256": "30046d90734394ff342de9811b704a41e7bc2fd1278e315cdfe7beef2d704d25",
+      "present_in_local_copy": true,
+      "destination_sha256": "30046d90734394ff342de9811b704a41e7bc2fd1278e315cdfe7beef2d704d25",
+      "modified_in_release": false,
+      "included_in_default_git_publication": true
+    },
+    {
+      "source": "tools/train_with_early_stop.py",
+      "destination": "tools/train_with_early_stop.py",
+      "source_sha256": "4f0a47d32bb2697393d98af6b900d646cb3be7764fb5f37810b6f0a26599b35c",
+      "present_in_local_copy": true,
+      "destination_sha256": "4f0a47d32bb2697393d98af6b900d646cb3be7764fb5f37810b6f0a26599b35c",
+      "modified_in_release": false,
+      "included_in_default_git_publication": true
+    },
+    {
+      "source": "retrieval_rerank/comparison/hoar_export.py",
+      "destination": "objbridge/hoar_export.py",
+      "source_sha256": "5d69f8b9da7e2017719014ac8c812450f248f71da2425dbb8999090107fbecd0",
+      "present_in_local_copy": true,
+      "destination_sha256": "5d69f8b9da7e2017719014ac8c812450f248f71da2425dbb8999090107fbecd0",
+      "modified_in_release": false,
+      "included_in_default_git_publication": true
+    },
+    {
+      "source": "tools/encode_text_with_openshape.py",
+      "destination": "preprocess/encode_text_with_openshape.py",
+      "source_sha256": "7ad1f1ee3012e368b0b060cd9307b6006e5b4af906dbe2946b8fc91e23b4a7f1",
+      "present_in_local_copy": true,
+      "destination_sha256": "49f3f16d78b21964ed7bb21ec05e4156ffbcf3638847b1cd5e47816a6db9a0e5",
+      "modified_in_release": true,
+      "included_in_default_git_publication": true
+    },
+    {
+      "source": "submission_code/scripts/extract_features.sh",
+      "destination": "scripts/extract_features.sh",
+      "source_sha256": "745f06da8db9fe206241840074ec77e356df9b8185ef1935304723123c03b7c2",
+      "present_in_local_copy": true,
+      "destination_sha256": "ede4405c4d3f4a4085c4c85d215e8d818f035f2fb41f4a57601b2ee73fa924a8",
+      "modified_in_release": true,
+      "included_in_default_git_publication": true
+    },
+    {
+      "source": "submission_code/scripts/evaluate.sh",
+      "destination": "scripts/evaluate.sh",
+      "source_sha256": "2f5399fd83cd297652b7ebdc3ec2780e8ec00365eb0643b3707a143ff2dda2d5",
+      "present_in_local_copy": true,
+      "destination_sha256": "9e717dadc33ca56f9c58f4206ec33540d3ab0282d68cbf03b06843062d87d9a4",
+      "modified_in_release": true,
+      "included_in_default_git_publication": true
+    },
+    {
+      "source": "submission_code/scripts/parse_queries.sh",
+      "destination": "scripts/parse_queries.sh",
+      "source_sha256": "b7b6e551ead70213d729ad662f06de1342d59ddbbae6109ac7192979457a58f5",
+      "present_in_local_copy": true,
+      "destination_sha256": "3821c40ea8dc4e746b7154ce76021559f4a7cf3c755ac81cc46bedb9814d7195",
+      "modified_in_release": true,
+      "included_in_default_git_publication": true
+    },
+    {
+      "source": "submission_code/scripts/preprocess.sh",
+      "destination": "scripts/preprocess.sh",
+      "source_sha256": "844a609074d10e8490971d4eddc87fdfb0e8fb0d7cc87d9d123c2ac3efd46359",
+      "present_in_local_copy": true,
+      "destination_sha256": "844a609074d10e8490971d4eddc87fdfb0e8fb0d7cc87d9d123c2ac3efd46359",
+      "modified_in_release": false,
+      "included_in_default_git_publication": true
+    },
+    {
+      "source": "existing-portable/LICENSE",
+      "destination": "LICENSE",
+      "source_sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "present_in_local_copy": true,
+      "destination_sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "modified_in_release": false,
+      "included_in_default_git_publication": true
+    },
+    {
+      "source": "Comparison/CHAN/eval_roma.py",
+      "destination": "baselines/Comparison/CHAN/eval_roma.py",
+      "source_sha256": "cbf95115d05f4b650a8acfd32e832cd37d3fa4ad42b856abb0a2d223ede53f23",
+      "present_in_local_copy": true,
+      "destination_sha256": "cbf95115d05f4b650a8acfd32e832cd37d3fa4ad42b856abb0a2d223ede53f23",
+      "modified_in_release": false,
+      "included_in_default_git_publication": false
+    },
+    {
+      "source": "Comparison/CHAN/requirements.txt",
+      "destination": "baselines/Comparison/CHAN/requirements.txt",
+      "source_sha256": "fa28d2f705f1a43ad75a5a713070ee48e555f9bca520522cd364ae69d5919b1f",
+      "present_in_local_copy": true,
+      "destination_sha256": "fa28d2f705f1a43ad75a5a713070ee48e555f9bca520522cd364ae69d5919b1f",
+      "modified_in_release": false,
+      "included_in_default_git_publication": false
+    },
+    {
+      "source": "Comparison/CHAN/train.py",
+      "destination": "baselines/Comparison/CHAN/train.py",
+      "source_sha256": "c18ba4a6c5d626506159b3828786fb8a2f9942527dd6576569153cf7fa1e3823",
+      "present_in_local_copy": true,
+      "destination_sha256": "c18ba4a6c5d626506159b3828786fb8a2f9942527dd6576569153cf7fa1e3823",
+      "modified_in_release": false,
+      "included_in_default_git_publication": false
+    },
+    {
+      "source": "Comparison/CHAN/eval.py",
+      "destination": "baselines/Comparison/CHAN/eval.py",
+      "source_sha256": "d6fb2c87fde87e181abb905f6242bad843f96686b2d90b001924d617c7498f71",
+      "present_in_local_copy": true,
+      "destination_sha256": "d6fb2c87fde87e181abb905f6242bad843f96686b2d90b001924d617c7498f71",
+      "modified_in_release": false,
+      "included_in_default_git_publication": false
+    },
+    {
+      "source": "Comparison/CHAN/eval_ensemble.py",
+      "destination": "baselines/Comparison/CHAN/eval_ensemble.py",
+      "source_sha256": "ff584926b13853649e4722b7b893a45c5dd94d622eaf9a9a3468931ad1b4325a",
+      "present_in_local_copy": true,
+      "destination_sha256": "ff584926b13853649e4722b7b893a45c5dd94d622eaf9a9a3468931ad1b4325a",
+      "modified_in_release": false,
+      "included_in_default_git_publication": false
+    },
+    {
+      "source": "Comparison/CHAN/lib/roma_config.py",
+      "destination": "baselines/Comparison/CHAN/lib/roma_config.py",
+      "source_sha256": "b16f54ed2260a073235b1ff950da7ffa68e6b0065d1122969cf5898bf525d46b",
+      "present_in_local_copy": true,
+      "destination_sha256": "b16f54ed2260a073235b1ff950da7ffa68e6b0065d1122969cf5898bf525d46b",
+      "modified_in_release": false,
+      "included_in_default_git_publication": false
+    },
+    {
+      "source": "Comparison/CHAN/lib/checkpointing.py",
+      "destination": "baselines/Comparison/CHAN/lib/checkpointing.py",
+      "source_sha256": "c7f4e1d1c17e10e7e5f74c2b219f75aa89af4a30d6e82809cb26d554a486c371",
+      "present_in_local_copy": true,
+      "destination_sha256": "c7f4e1d1c17e10e7e5f74c2b219f75aa89af4a30d6e82809cb26d554a486c371",
+      "modified_in_release": false,
+      "included_in_default_git_publication": false
+    },
+    {
+      "source": "Comparison/CHAN/lib/model.py",
+      "destination": "baselines/Comparison/CHAN/lib/model.py",
+      "source_sha256": "1320220540b1ebec3b36b2addf8bdd41ed7c74f037d8bebd1f71cd0ccdeab179",
+      "present_in_local_copy": true,
+      "destination_sha256": "1320220540b1ebec3b36b2addf8bdd41ed7c74f037d8bebd1f71cd0ccdeab179",
+      "modified_in_release": false,
+      "included_in_default_git_publication": false
+    },
+    {
+      "source": "Comparison/CHAN/lib/_init_paths.py",
+      "destination": "baselines/Comparison/CHAN/lib/_init_paths.py",
+      "source_sha256": "a3f10357f258bdc6411852a808cdd175ac8df85018677aedbb38efd4ef9a2b1a",
+      "present_in_local_copy": true,
+      "destination_sha256": "a3f10357f258bdc6411852a808cdd175ac8df85018677aedbb38efd4ef9a2b1a",
+      "modified_in_release": false,
+      "included_in_default_git_publication": false
+    },
+    {
+      "source": "Comparison/CHAN/lib/encoders.py",
+      "destination": "baselines/Comparison/CHAN/lib/encoders.py",
+      "source_sha256": "e21217aeb8f542912abf17554e3bc39681e811b82550e7c00f579c1c3ebd2c8b",
+      "present_in_local_copy": true,
+      "destination_sha256": "e21217aeb8f542912abf17554e3bc39681e811b82550e7c00f579c1c3ebd2c8b",
+      "modified_in_release": false,
+      "included_in_default_git_publication": false
+    },
+    {
+      "source": "Comparison/CHAN/lib/modules.py",
+      "destination": "baselines/Comparison/CHAN/lib/modules.py",
+      "source_sha256": "d82ea12b67e0ba2434255d44bf492664e8f853f4dd3ca780bf390c25657dee02",
+      "present_in_local_copy": true,
+      "destination_sha256": "d82ea12b67e0ba2434255d44bf492664e8f853f4dd3ca780bf390c25657dee02",
+      "modified_in_release": false,
+      "included_in_default_git_publication": false
+    },
+    {
+      "source": "Comparison/CHAN/lib/vocab.py",
+      "destination": "baselines/Comparison/CHAN/lib/vocab.py",
+      "source_sha256": "5d2c3419924364b823bd658fb1b60bc629cb0ab12c0db36245c9e88590488d3d",
+      "present_in_local_copy": true,
+      "destination_sha256": "5d2c3419924364b823bd658fb1b60bc629cb0ab12c0db36245c9e88590488d3d",
+      "modified_in_release": false,
+      "included_in_default_git_publication": false
+    },
+    {
+      "source": "Comparison/CHAN/lib/loss.py",
+      "destination": "baselines/Comparison/CHAN/lib/loss.py",
+      "source_sha256": "89bf5546d9e069e67bd30a7bc0e26b2a3881a17a2854dc5453f5b76bf7caaed3",
+      "present_in_local_copy": true,
+      "destination_sha256": "89bf5546d9e069e67bd30a7bc0e26b2a3881a17a2854dc5453f5b76bf7caaed3",
+      "modified_in_release": false,
+      "included_in_default_git_publication": false
+    },
+    {
+      "source": "Comparison/CHAN/lib/roma_evaluation.py",
+      "destination": "baselines/Comparison/CHAN/lib/roma_evaluation.py",
+      "source_sha256": "eff610df6615043c89ffd0beb402fcdcad33d97812774879e2c961a26115ba77",
+      "present_in_local_copy": true,
+      "destination_sha256": "eff610df6615043c89ffd0beb402fcdcad33d97812774879e2c961a26115ba77",
+      "modified_in_release": false,
+      "included_in_default_git_publication": false
+    },
+    {
+      "source": "Comparison/CHAN/lib/roma_runs.py",
+      "destination": "baselines/Comparison/CHAN/lib/roma_runs.py",
+      "source_sha256": "5c94e5aa9f0807315bd808d0beb5c01a467a2402e2133272ffe2e6234cebf47e",
+      "present_in_local_copy": true,
+      "destination_sha256": "5c94e5aa9f0807315bd808d0beb5c01a467a2402e2133272ffe2e6234cebf47e",
+      "modified_in_release": false,
+      "included_in_default_git_publication": false
+    },
+    {
+      "source": "Comparison/CHAN/lib/coding.py",
+      "destination": "baselines/Comparison/CHAN/lib/coding.py",
+      "source_sha256": "53137bbc28e502c64a2fcb2f666e2d01d70b5778e2a8a3dc2068a44a6657f4fd",
+      "present_in_local_copy": true,
+      "destination_sha256": "53137bbc28e502c64a2fcb2f666e2d01d70b5778e2a8a3dc2068a44a6657f4fd",
+      "modified_in_release": false,
+      "included_in_default_git_publication": false
+    },
+    {
+      "source": "Comparison/CHAN/lib/arguments.py",
+      "destination": "baselines/Comparison/CHAN/lib/arguments.py",
+      "source_sha256": "17f621ec21e426ada8910131813108429b69ad5ddf643ac6fcb8e93e54b69449",
+      "present_in_local_copy": true,
+      "destination_sha256": "17f621ec21e426ada8910131813108429b69ad5ddf643ac6fcb8e93e54b69449",
+      "modified_in_release": false,
+      "included_in_default_git_publication": false
+    },
+    {
+      "source": "Comparison/CHAN/lib/manifest.py",
+      "destination": "baselines/Comparison/CHAN/lib/manifest.py",
+      "source_sha256": "5c52d76fc30fe174f0556f08f84e8886a6de1d2a6649bb95d22ef066e930f8ea",
+      "present_in_local_copy": true,
+      "destination_sha256": "5c52d76fc30fe174f0556f08f84e8886a6de1d2a6649bb95d22ef066e930f8ea",
+      "modified_in_release": false,
+      "included_in_default_git_publication": false
+    },
+    {
+      "source": "Comparison/CHAN/lib/evaluation.py",
+      "destination": "baselines/Comparison/CHAN/lib/evaluation.py",
+      "source_sha256": "7ecfbd55ab6b5678bee7efcb68981793d376bf6cd3b63a22c7516262b00c7169",
+      "present_in_local_copy": true,
+      "destination_sha256": "7ecfbd55ab6b5678bee7efcb68981793d376bf6cd3b63a22c7516262b00c7169",
+      "modified_in_release": false,
+      "included_in_default_git_publication": false
+    },
+    {
+      "source": "Comparison/CHAN/lib/__init__.py",
+      "destination": "baselines/Comparison/CHAN/lib/__init__.py",
+      "source_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "present_in_local_copy": true,
+      "destination_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "modified_in_release": false,
+      "included_in_default_git_publication": false
+    },
+    {
+      "source": "Comparison/CHAN/lib/datasets/image_caption_bert.py",
+      "destination": "baselines/Comparison/CHAN/lib/datasets/image_caption_bert.py",
+      "source_sha256": "b427142b10c573c8927b84b99408982fe23e9e9b7492e40844075d01979606e7",
+      "present_in_local_copy": true,
+      "destination_sha256": "b427142b10c573c8927b84b99408982fe23e9e9b7492e40844075d01979606e7",
+      "modified_in_release": false,
+      "included_in_default_git_publication": false
+    },
+    {
+      "source": "Comparison/CHAN/lib/datasets/roma.py",
+      "destination": "baselines/Comparison/CHAN/lib/datasets/roma.py",
+      "source_sha256": "a9eac5275a32d6120af76d915c1f208191705ce6102ffbde0c92368ee9904ced",
+      "present_in_local_copy": true,
+      "destination_sha256": "a9eac5275a32d6120af76d915c1f208191705ce6102ffbde0c92368ee9904ced",
+      "modified_in_release": false,
+      "included_in_default_git_publication": false
+    },
+    {
+      "source": "Comparison/CHAN/lib/datasets/image_caption_bigru.py",
+      "destination": "baselines/Comparison/CHAN/lib/datasets/image_caption_bigru.py",
+      "source_sha256": "8b490a4c4ef0ae524b9fb4649c76a13355616547711cc94c9a5f7eb7c9304fc5",
+      "present_in_local_copy": true,
+      "destination_sha256": "8b490a4c4ef0ae524b9fb4649c76a13355616547711cc94c9a5f7eb7c9304fc5",
+      "modified_in_release": false,
+      "included_in_default_git_publication": false
+    },
+    {
+      "source": "Comparison/CHAN/lib/datasets/__init__.py",
+      "destination": "baselines/Comparison/CHAN/lib/datasets/__init__.py",
+      "source_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "present_in_local_copy": true,
+      "destination_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "modified_in_release": false,
+      "included_in_default_git_publication": false
+    },
+    {
+      "source": "Comparison/CHAN/scripts/train_roma.sh",
+      "destination": "baselines/Comparison/CHAN/scripts/train_roma.sh",
+      "source_sha256": "6436abbd9bef7ab09e961b250569b223ac079e083d0f71c2553f2bb3935dfd41",
+      "present_in_local_copy": true,
+      "destination_sha256": "5e3c55b74d1a7b0831ce580249b003caedbbd185310a61eb049b8e338cf06512",
+      "modified_in_release": true,
+      "included_in_default_git_publication": false
+    },
+    {
+      "source": "Comparison/CRCL/crcl-roma-adaptation/opts.py",
+      "destination": "baselines/Comparison/CRCL/crcl-roma-adaptation/opts.py",
+      "source_sha256": "635108fbe0988406655ea8b51e20c418e89d7c758a76a6040579fc2589cd9492",
+      "present_in_local_copy": true,
+      "destination_sha256": "635108fbe0988406655ea8b51e20c418e89d7c758a76a6040579fc2589cd9492",
+      "modified_in_release": false,
+      "included_in_default_git_publication": false
+    },
+    {
+      "source": "Comparison/CRCL/crcl-roma-adaptation/roma_config.py",
+      "destination": "baselines/Comparison/CRCL/crcl-roma-adaptation/roma_config.py",
+      "source_sha256": "dd6d225361ebcdf8931aba770c1d4b0137686c4146d693d3ee2e01fee72a471f",
+      "present_in_local_copy": true,
+      "destination_sha256": "dd6d225361ebcdf8931aba770c1d4b0137686c4146d693d3ee2e01fee72a471f",
+      "modified_in_release": false,
+      "included_in_default_git_publication": false
+    },
+    {
+      "source": "Comparison/CRCL/crcl-roma-adaptation/checkpointing.py",
+      "destination": "baselines/Comparison/CRCL/crcl-roma-adaptation/checkpointing.py",
+      "source_sha256": "9b3e03a43020e9c6b1527a95726df10996589a7532784f9158553d2c7741c4e6",
+      "present_in_local_copy": true,
+      "destination_sha256": "9b3e03a43020e9c6b1527a95726df10996589a7532784f9158553d2c7741c4e6",
+      "modified_in_release": false,
+      "included_in_default_git_publication": false
+    },
+    {
+      "source": "Comparison/CRCL/crcl-roma-adaptation/roma.py",
+      "destination": "baselines/Comparison/CRCL/crcl-roma-adaptation/roma.py",
+      "source_sha256": "0d1ad987877fa22d5ab5896cfdf4fd4209c5f016af296379c0c1399d3d7b86f6",
+      "present_in_local_copy": true,
+      "destination_sha256": "0d1ad987877fa22d5ab5896cfdf4fd4209c5f016af296379c0c1399d3d7b86f6",
+      "modified_in_release": false,
+      "included_in_default_git_publication": false
+    },
+    {
+      "source": "Comparison/CRCL/crcl-roma-adaptation/eval_roma.py",
+      "destination": "baselines/Comparison/CRCL/crcl-roma-adaptation/eval_roma.py",
+      "source_sha256": "433ca87fbb4a6b196267776194850242d92b8a8609791dea28c20a8f23a40cf7",
+      "present_in_local_copy": true,
+      "destination_sha256": "433ca87fbb4a6b196267776194850242d92b8a8609791dea28c20a8f23a40cf7",
+      "modified_in_release": false,
+      "included_in_default_git_publication": false
+    },
+    {
+      "source": "Comparison/CRCL/crcl-roma-adaptation/train.py",
+      "destination": "baselines/Comparison/CRCL/crcl-roma-adaptation/train.py",
+      "source_sha256": "e4780bf28e8adfffe7be2b994b1a5b2907ddcebe3fb575c72b3b1032ea907b30",
+      "present_in_local_copy": true,
+      "destination_sha256": "e4780bf28e8adfffe7be2b994b1a5b2907ddcebe3fb575c72b3b1032ea907b30",
+      "modified_in_release": false,
+      "included_in_default_git_publication": false
+    },
+    {
+      "source": "Comparison/CRCL/crcl-roma-adaptation/data.py",
+      "destination": "baselines/Comparison/CRCL/crcl-roma-adaptation/data.py",
+      "source_sha256": "d94f2490c05541e3ecc5ea5d34718206ec7718c481638c178edfbc8fd72f62e1",
+      "present_in_local_copy": true,
+      "destination_sha256": "d94f2490c05541e3ecc5ea5d34718206ec7718c481638c178edfbc8fd72f62e1",
+      "modified_in_release": false,
+      "included_in_default_git_publication": false
+    },
+    {
+      "source": "Comparison/CRCL/crcl-roma-adaptation/train_roma.py",
+      "destination": "baselines/Comparison/CRCL/crcl-roma-adaptation/train_roma.py",
+      "source_sha256": "ad1720f17eae635a02c47744275a7e608d6fe665bbcd59e0097674b7d8bd9315",
+      "present_in_local_copy": true,
+      "destination_sha256": "ad1720f17eae635a02c47744275a7e608d6fe665bbcd59e0097674b7d8bd9315",
+      "modified_in_release": false,
+      "included_in_default_git_publication": false
+    },
+    {
+      "source": "Comparison/CRCL/crcl-roma-adaptation/utils.py",
+      "destination": "baselines/Comparison/CRCL/crcl-roma-adaptation/utils.py",
+      "source_sha256": "fca94db9405cc189ec88d6c99be19c6172b0a5161682a34485e5e2f75d655595",
+      "present_in_local_copy": true,
+      "destination_sha256": "fca94db9405cc189ec88d6c99be19c6172b0a5161682a34485e5e2f75d655595",
+      "modified_in_release": false,
+      "included_in_default_git_publication": false
+    },
+    {
+      "source": "Comparison/CRCL/crcl-roma-adaptation/vocab.py",
+      "destination": "baselines/Comparison/CRCL/crcl-roma-adaptation/vocab.py",
+      "source_sha256": "c9b25508b335f03460bf6957968fb69e2c9761aded1bff52eccc0bf341e542c3",
+      "present_in_local_copy": true,
+      "destination_sha256": "c9b25508b335f03460bf6957968fb69e2c9761aded1bff52eccc0bf341e542c3",
+      "modified_in_release": false,
+      "included_in_default_git_publication": false
+    },
+    {
+      "source": "Comparison/CRCL/crcl-roma-adaptation/eval.py",
+      "destination": "baselines/Comparison/CRCL/crcl-roma-adaptation/eval.py",
+      "source_sha256": "9b112f154f42612a0aefcdb3c555ec8274b980fa1c70c11d6b14045361adf953",
+      "present_in_local_copy": true,
+      "destination_sha256": "9b112f154f42612a0aefcdb3c555ec8274b980fa1c70c11d6b14045361adf953",
+      "modified_in_release": false,
+      "included_in_default_git_publication": false
+    },
+    {
+      "source": "Comparison/CRCL/crcl-roma-adaptation/roma_evaluation.py",
+      "destination": "baselines/Comparison/CRCL/crcl-roma-adaptation/roma_evaluation.py",
+      "source_sha256": "abc3a738c2a6645ad50591a35e3619c13d1c3229c62d6dfc275853b8adcfd923",
+      "present_in_local_copy": true,
+      "destination_sha256": "abc3a738c2a6645ad50591a35e3619c13d1c3229c62d6dfc275853b8adcfd923",
+      "modified_in_release": false,
+      "included_in_default_git_publication": false
+    },
+    {
+      "source": "Comparison/CRCL/crcl-roma-adaptation/roma_runs.py",
+      "destination": "baselines/Comparison/CRCL/crcl-roma-adaptation/roma_runs.py",
+      "source_sha256": "ad206d4b5d87a8eaa00379cbf8f559e22d73060567289ad64f73420aecda08d8",
+      "present_in_local_copy": true,
+      "destination_sha256": "ad206d4b5d87a8eaa00379cbf8f559e22d73060567289ad64f73420aecda08d8",
+      "modified_in_release": false,
+      "included_in_default_git_publication": false
+    },
+    {
+      "source": "Comparison/CRCL/crcl-roma-adaptation/export_hoar_coarse.py",
+      "destination": "baselines/Comparison/CRCL/crcl-roma-adaptation/export_hoar_coarse.py",
+      "source_sha256": "91bdd0728e69ebf15dafbcb8939663c28701855f3610535df38fa95b5817fb40",
+      "present_in_local_copy": true,
+      "destination_sha256": "91bdd0728e69ebf15dafbcb8939663c28701855f3610535df38fa95b5817fb40",
+      "modified_in_release": false,
+      "included_in_default_git_publication": false
+    },
+    {
+      "source": "Comparison/CRCL/crcl-roma-adaptation/manifest.py",
+      "destination": "baselines/Comparison/CRCL/crcl-roma-adaptation/manifest.py",
+      "source_sha256": "7262f1296178875f153f7b69a3dee83af6cd795a9eea708ccef6300f04dfc16c",
+      "present_in_local_copy": true,
+      "destination_sha256": "7262f1296178875f153f7b69a3dee83af6cd795a9eea708ccef6300f04dfc16c",
+      "modified_in_release": false,
+      "included_in_default_git_publication": false
+    },
+    {
+      "source": "Comparison/CRCL/crcl-roma-adaptation/evaluation.py",
+      "destination": "baselines/Comparison/CRCL/crcl-roma-adaptation/evaluation.py",
+      "source_sha256": "fe6b2d5874b4868d045aaacebc76d618a1925ce3ee53b7c82fa37e3d3881ea24",
+      "present_in_local_copy": true,
+      "destination_sha256": "fe6b2d5874b4868d045aaacebc76d618a1925ce3ee53b7c82fa37e3d3881ea24",
+      "modified_in_release": false,
+      "included_in_default_git_publication": false
+    },
+    {
+      "source": "Comparison/CRCL/crcl-roma-adaptation/model/SGRAF.py",
+      "destination": "baselines/Comparison/CRCL/crcl-roma-adaptation/model/SGRAF.py",
+      "source_sha256": "9bbaeee02cc641c0f22c78d77b82bce2333108c06f8dfaf41ec2d52e1b86ab1c",
+      "present_in_local_copy": true,
+      "destination_sha256": "9bbaeee02cc641c0f22c78d77b82bce2333108c06f8dfaf41ec2d52e1b86ab1c",
+      "modified_in_release": false,
+      "included_in_default_git_publication": false
+    },
+    {
+      "source": "Comparison/CRCL/crcl-roma-adaptation/model/VSEinfty.py",
+      "destination": "baselines/Comparison/CRCL/crcl-roma-adaptation/model/VSEinfty.py",
+      "source_sha256": "c61ba49a32fc31839ad211c5cd19fc88835ffb8edeb7c8cb09208bfa46ec4f21",
+      "present_in_local_copy": true,
+      "destination_sha256": "c61ba49a32fc31839ad211c5cd19fc88835ffb8edeb7c8cb09208bfa46ec4f21",
+      "modified_in_release": false,
+      "included_in_default_git_publication": false
+    },
+    {
+      "source": "Comparison/CRCL/crcl-roma-adaptation/model/CRCL.py",
+      "destination": "baselines/Comparison/CRCL/crcl-roma-adaptation/model/CRCL.py",
+      "source_sha256": "55abe8347d7ce532dd96c76e951927db6b955055a7d5b982556048d05b64413a",
+      "present_in_local_copy": true,
+      "destination_sha256": "55abe8347d7ce532dd96c76e951927db6b955055a7d5b982556048d05b64413a",
+      "modified_in_release": false,
+      "included_in_default_git_publication": false
+    },
+    {
+      "source": "Comparison/CRCL/crcl-roma-adaptation/scripts/train_roma.sh",
+      "destination": "baselines/Comparison/CRCL/crcl-roma-adaptation/scripts/train_roma.sh",
+      "source_sha256": "b7b7e61b5d98f5bc36a9fd3c90b9a996276fa239c013ec035c577fddaf747dec",
+      "present_in_local_copy": true,
+      "destination_sha256": "2385ce7eca4c8930d7926c3b06be5090702325fef2bdd8d9c9a26f2b8881490e",
+      "modified_in_release": true,
+      "included_in_default_git_publication": false
+    },
+    {
+      "source": "Comparison/RCL/RCL-SGRAF/opts.py",
+      "destination": "baselines/Comparison/RCL/RCL-SGRAF/opts.py",
+      "source_sha256": "0d36762854cb4bd1724b2575de7f9074a0f43f71171687c891588013c99d297c",
+      "present_in_local_copy": true,
+      "destination_sha256": "0d36762854cb4bd1724b2575de7f9074a0f43f71171687c891588013c99d297c",
+      "modified_in_release": false,
+      "included_in_default_git_publication": false
+    },
+    {
+      "source": "Comparison/RCL/RCL-SGRAF/roma.py",
+      "destination": "baselines/Comparison/RCL/RCL-SGRAF/roma.py",
+      "source_sha256": "0b3eab38b53750b332e947db5e96f507af2999d75260ba4bd74bbc5d2e4f961f",
+      "present_in_local_copy": true,
+      "destination_sha256": "0b3eab38b53750b332e947db5e96f507af2999d75260ba4bd74bbc5d2e4f961f",
+      "modified_in_release": false,
+      "included_in_default_git_publication": false
+    },
+    {
+      "source": "Comparison/RCL/RCL-SGRAF/eval_roma.py",
+      "destination": "baselines/Comparison/RCL/RCL-SGRAF/eval_roma.py",
+      "source_sha256": "cda641b70ffb71a897d341b6d9fe5b0c171898966c5784c6d767ee6c0a8df3ef",
+      "present_in_local_copy": true,
+      "destination_sha256": "cda641b70ffb71a897d341b6d9fe5b0c171898966c5784c6d767ee6c0a8df3ef",
+      "modified_in_release": false,
+      "included_in_default_git_publication": false
+    },
+    {
+      "source": "Comparison/RCL/RCL-SGRAF/requirements.txt",
+      "destination": "baselines/Comparison/RCL/RCL-SGRAF/requirements.txt",
+      "source_sha256": "fd9fc89ca3f03e1dd45837b51096ae5538ddb94c13d5bf4096faf06fbb0fc9a7",
+      "present_in_local_copy": true,
+      "destination_sha256": "fd9fc89ca3f03e1dd45837b51096ae5538ddb94c13d5bf4096faf06fbb0fc9a7",
+      "modified_in_release": false,
+      "included_in_default_git_publication": false
+    },
+    {
+      "source": "Comparison/RCL/RCL-SGRAF/train.py",
+      "destination": "baselines/Comparison/RCL/RCL-SGRAF/train.py",
+      "source_sha256": "ec7191e833779e702bc51c5a930a580d1655337c5c6913d1c0919b42233d895b",
+      "present_in_local_copy": true,
+      "destination_sha256": "ec7191e833779e702bc51c5a930a580d1655337c5c6913d1c0919b42233d895b",
+      "modified_in_release": false,
+      "included_in_default_git_publication": false
+    },
+    {
+      "source": "Comparison/RCL/RCL-SGRAF/model.py",
+      "destination": "baselines/Comparison/RCL/RCL-SGRAF/model.py",
+      "source_sha256": "943b929655e4740ed07ab079d02d2635a42b3b8561976cabdea304f6b1299abf",
+      "present_in_local_copy": true,
+      "destination_sha256": "943b929655e4740ed07ab079d02d2635a42b3b8561976cabdea304f6b1299abf",
+      "modified_in_release": false,
+      "included_in_default_git_publication": false
+    },
+    {
+      "source": "Comparison/RCL/RCL-SGRAF/data.py",
+      "destination": "baselines/Comparison/RCL/RCL-SGRAF/data.py",
+      "source_sha256": "510ae8ab8110c31b65dece897e72a51e4c22f23011d1b3cedfc8dfad67b050d5",
+      "present_in_local_copy": true,
+      "destination_sha256": "510ae8ab8110c31b65dece897e72a51e4c22f23011d1b3cedfc8dfad67b050d5",
+      "modified_in_release": false,
+      "included_in_default_git_publication": false
+    },
+    {
+      "source": "Comparison/RCL/RCL-SGRAF/vocab.py",
+      "destination": "baselines/Comparison/RCL/RCL-SGRAF/vocab.py",
+      "source_sha256": "14d607103d40797d916b0a93962477ef1e7e6bc90c27f80e81e0c46ba1980645",
+      "present_in_local_copy": true,
+      "destination_sha256": "14d607103d40797d916b0a93962477ef1e7e6bc90c27f80e81e0c46ba1980645",
+      "modified_in_release": false,
+      "included_in_default_git_publication": false
+    },
+    {
+      "source": "Comparison/RCL/RCL-SGRAF/evaluate_model.py",
+      "destination": "baselines/Comparison/RCL/RCL-SGRAF/evaluate_model.py",
+      "source_sha256": "bf89275d374fe403016a11ddc8624457752d3739f49c230e0159885a1d36eec5",
+      "present_in_local_copy": true,
+      "destination_sha256": "bf89275d374fe403016a11ddc8624457752d3739f49c230e0159885a1d36eec5",
+      "modified_in_release": false,
+      "included_in_default_git_publication": false
+    },
+    {
+      "source": "Comparison/RCL/RCL-SGRAF/roma_evaluation.py",
+      "destination": "baselines/Comparison/RCL/RCL-SGRAF/roma_evaluation.py",
+      "source_sha256": "d6b17f652c9c3b4f172588c9d58358ef14d08b0c1183df152c9a7e691e3351e5",
+      "present_in_local_copy": true,
+      "destination_sha256": "d6b17f652c9c3b4f172588c9d58358ef14d08b0c1183df152c9a7e691e3351e5",
+      "modified_in_release": false,
+      "included_in_default_git_publication": false
+    },
+    {
+      "source": "Comparison/RCL/RCL-SGRAF/export_hoar_coarse.py",
+      "destination": "baselines/Comparison/RCL/RCL-SGRAF/export_hoar_coarse.py",
+      "source_sha256": "1b2b3edcec64a8a9752b7c2e49797dc85e455653ebe4dd382052a6a18b00c3b5",
+      "present_in_local_copy": true,
+      "destination_sha256": "1b2b3edcec64a8a9752b7c2e49797dc85e455653ebe4dd382052a6a18b00c3b5",
+      "modified_in_release": false,
+      "included_in_default_git_publication": false
+    },
+    {
+      "source": "Comparison/RCL/RCL-SGRAF/evaluation.py",
+      "destination": "baselines/Comparison/RCL/RCL-SGRAF/evaluation.py",
+      "source_sha256": "c3b4e3433dc48f28f4f4cdb8e93bcf0ed75e7375eb9b0f3245f45b3d596fc24c",
+      "present_in_local_copy": true,
+      "destination_sha256": "c3b4e3433dc48f28f4f4cdb8e93bcf0ed75e7375eb9b0f3245f45b3d596fc24c",
+      "modified_in_release": false,
+      "included_in_default_git_publication": false
+    },
+    {
+      "source": "Comparison/RCL/RCL-SGRAF/scripts/train_roma.sh",
+      "destination": "baselines/Comparison/RCL/RCL-SGRAF/scripts/train_roma.sh",
+      "source_sha256": "dbd71d838292ce57c7f288ff7ee7c6aebd220dd9866a0d8e50f6eb443e5b337a",
+      "present_in_local_copy": true,
+      "destination_sha256": "0799ef5738c198111f11c840b2ac7c903ff682d2517f25638f8cb80368fb716c",
+      "modified_in_release": true,
+      "included_in_default_git_publication": false
+    },
+    {
+      "source": "RoMa/BiGRU/train.py",
+      "destination": "baselines/RoMa/BiGRU/train.py",
+      "source_sha256": "80b3a5a1220c7becbcf057a0eee77de338a92fb47b0ee935243c66bd816ded04",
+      "present_in_local_copy": true,
+      "destination_sha256": "80b3a5a1220c7becbcf057a0eee77de338a92fb47b0ee935243c66bd816ded04",
+      "modified_in_release": false,
+      "included_in_default_git_publication": false
+    },
+    {
+      "source": "RoMa/BiGRU/arguments.py",
+      "destination": "baselines/RoMa/BiGRU/arguments.py",
+      "source_sha256": "eaef4d18ce238faa4f52415fb996b07af911c19ed8c59e09b05f9e77897c02dc",
+      "present_in_local_copy": true,
+      "destination_sha256": "eaef4d18ce238faa4f52415fb996b07af911c19ed8c59e09b05f9e77897c02dc",
+      "modified_in_release": false,
+      "included_in_default_git_publication": false
+    },
+    {
+      "source": "RoMa/BiGRU/lib/vse.py",
+      "destination": "baselines/RoMa/BiGRU/lib/vse.py",
+      "source_sha256": "a5e552bf37935cd14b5d7d4619f2810b7c33b90a65d24c692dab783b72b3e17a",
+      "present_in_local_copy": true,
+      "destination_sha256": "a5e552bf37935cd14b5d7d4619f2810b7c33b90a65d24c692dab783b72b3e17a",
+      "modified_in_release": false,
+      "included_in_default_git_publication": false
+    },
+    {
+      "source": "RoMa/BiGRU/lib/pos_encoder.py",
+      "destination": "baselines/RoMa/BiGRU/lib/pos_encoder.py",
+      "source_sha256": "8d4d18f6bdb9372de7534b3354bca81c1329315e4def19fea40a4f1f7c336413",
+      "present_in_local_copy": true,
+      "destination_sha256": "8d4d18f6bdb9372de7534b3354bca81c1329315e4def19fea40a4f1f7c336413",
+      "modified_in_release": false,
+      "included_in_default_git_publication": false
+    },
+    {
+      "source": "RoMa/BiGRU/lib/vse_new.py",
+      "destination": "baselines/RoMa/BiGRU/lib/vse_new.py",
+      "source_sha256": "826cf3e5f78f08d78ef7e496a4ba3ce235c14323fa1c64643a7e38d825c69ee5",
+      "present_in_local_copy": true,
+      "destination_sha256": "826cf3e5f78f08d78ef7e496a4ba3ce235c14323fa1c64643a7e38d825c69ee5",
+      "modified_in_release": false,
+      "included_in_default_git_publication": false
+    },
+    {
+      "source": "RoMa/BiGRU/lib/encoders.py",
+      "destination": "baselines/RoMa/BiGRU/lib/encoders.py",
+      "source_sha256": "1b28353847a751dbabb4d2fb90172978fef2d5f9afb80d2516723e1608ddf4e4",
+      "present_in_local_copy": true,
+      "destination_sha256": "1b28353847a751dbabb4d2fb90172978fef2d5f9afb80d2516723e1608ddf4e4",
+      "modified_in_release": false,
+      "included_in_default_git_publication": false
+    },
+    {
+      "source": "RoMa/BiGRU/lib/vocab.py",
+      "destination": "baselines/RoMa/BiGRU/lib/vocab.py",
+      "source_sha256": "a403c196b9868739124ea3627c4f44ac25e624f728dcf511ded4f28200177c19",
+      "present_in_local_copy": true,
+      "destination_sha256": "a403c196b9868739124ea3627c4f44ac25e624f728dcf511ded4f28200177c19",
+      "modified_in_release": false,
+      "included_in_default_git_publication": false
+    },
+    {
+      "source": "RoMa/BiGRU/lib/loss.py",
+      "destination": "baselines/RoMa/BiGRU/lib/loss.py",
+      "source_sha256": "ef9e33ecedbe94aad449684691c2cba6176199270d18a2bdb38f6883469c16db",
+      "present_in_local_copy": true,
+      "destination_sha256": "ef9e33ecedbe94aad449684691c2cba6176199270d18a2bdb38f6883469c16db",
+      "modified_in_release": false,
+      "included_in_default_git_publication": false
+    },
+    {
+      "source": "RoMa/BiGRU/lib/evaluation.py",
+      "destination": "baselines/RoMa/BiGRU/lib/evaluation.py",
+      "source_sha256": "ab507184cceacf836c3c69baa4382abe8e102ed067835ba6820188f3e9d3282d",
+      "present_in_local_copy": true,
+      "destination_sha256": "ab507184cceacf836c3c69baa4382abe8e102ed067835ba6820188f3e9d3282d",
+      "modified_in_release": false,
+      "included_in_default_git_publication": false
+    },
+    {
+      "source": "RoMa/BiGRU/lib/__init__.py",
+      "destination": "baselines/RoMa/BiGRU/lib/__init__.py",
+      "source_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "present_in_local_copy": true,
+      "destination_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "modified_in_release": false,
+      "included_in_default_git_publication": false
+    },
+    {
+      "source": "RoMa/BiGRU/lib/modules/mlp.py",
+      "destination": "baselines/RoMa/BiGRU/lib/modules/mlp.py",
+      "source_sha256": "fbeb50624b038ebb120591b6ef7ce460f7bbee1c5083f34d78e02ace5d259a1b",
+      "present_in_local_copy": true,
+      "destination_sha256": "fbeb50624b038ebb120591b6ef7ce460f7bbee1c5083f34d78e02ace5d259a1b",
+      "modified_in_release": false,
+      "included_in_default_git_publication": false
+    },
+    {
+      "source": "RoMa/BiGRU/lib/modules/resnet.py",
+      "destination": "baselines/RoMa/BiGRU/lib/modules/resnet.py",
+      "source_sha256": "ba41a4db413ff36c69c9c11242041395d7eae3de63cc8620988fd0341b9332b5",
+      "present_in_local_copy": true,
+      "destination_sha256": "ba41a4db413ff36c69c9c11242041395d7eae3de63cc8620988fd0341b9332b5",
+      "modified_in_release": false,
+      "included_in_default_git_publication": false
+    },
+    {
+      "source": "RoMa/BiGRU/lib/modules/__init__.py",
+      "destination": "baselines/RoMa/BiGRU/lib/modules/__init__.py",
+      "source_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "present_in_local_copy": true,
+      "destination_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "modified_in_release": false,
+      "included_in_default_git_publication": false
+    },
+    {
+      "source": "RoMa/BiGRU/lib/datasets/image_caption.py",
+      "destination": "baselines/RoMa/BiGRU/lib/datasets/image_caption.py",
+      "source_sha256": "57bf38b2a7d28439c5ad15bb048652d31ead76003e0ab6821d93340c1ef2ecd2",
+      "present_in_local_copy": true,
+      "destination_sha256": "57bf38b2a7d28439c5ad15bb048652d31ead76003e0ab6821d93340c1ef2ecd2",
+      "modified_in_release": false,
+      "included_in_default_git_publication": false
+    },
+    {
+      "source": "RoMa/BiGRU/lib/datasets/__init__.py",
+      "destination": "baselines/RoMa/BiGRU/lib/datasets/__init__.py",
+      "source_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "present_in_local_copy": true,
+      "destination_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "modified_in_release": false,
+      "included_in_default_git_publication": false
+    },
+    {
+      "source": "RoMa/BERT/train.py",
+      "destination": "baselines/RoMa/BERT/train.py",
+      "source_sha256": "8cff020417a268f1eb9e60568a0aa53df00dd9f4affbd53c38a3985817d6fa88",
+      "present_in_local_copy": true,
+      "destination_sha256": "8cff020417a268f1eb9e60568a0aa53df00dd9f4affbd53c38a3985817d6fa88",
+      "modified_in_release": false,
+      "included_in_default_git_publication": false
+    },
+    {
+      "source": "RoMa/BERT/test_BERT_scanrefer.py",
+      "destination": "baselines/RoMa/BERT/test_BERT_scanrefer.py",
+      "source_sha256": "3d7d290be0fb41494607aa46d7037a7aafd367a716bf2787611523f794122995",
+      "present_in_local_copy": true,
+      "destination_sha256": "3d7d290be0fb41494607aa46d7037a7aafd367a716bf2787611523f794122995",
+      "modified_in_release": false,
+      "included_in_default_git_publication": false
+    },
+    {
+      "source": "RoMa/BERT/arguments.py",
+      "destination": "baselines/RoMa/BERT/arguments.py",
+      "source_sha256": "ea941d93defe0d0e23ebeff9a8961b809266774187291a0c0c0c4065b99bf62c",
+      "present_in_local_copy": true,
+      "destination_sha256": "ea941d93defe0d0e23ebeff9a8961b809266774187291a0c0c0c4065b99bf62c",
+      "modified_in_release": false,
+      "included_in_default_git_publication": false
+    },
+    {
+      "source": "RoMa/BERT/lib/vse.py",
+      "destination": "baselines/RoMa/BERT/lib/vse.py",
+      "source_sha256": "8b45a47cfb081cb58a44cde448baa2fd1fe736dddf8572ab05776c783aa397a1",
+      "present_in_local_copy": true,
+      "destination_sha256": "8b45a47cfb081cb58a44cde448baa2fd1fe736dddf8572ab05776c783aa397a1",
+      "modified_in_release": false,
+      "included_in_default_git_publication": false
+    },
+    {
+      "source": "RoMa/BERT/lib/_init_paths.py",
+      "destination": "baselines/RoMa/BERT/lib/_init_paths.py",
+      "source_sha256": "a1d951b4ffbb16278f6b3c6691da7f4388ee8f62cc6da1538cc6e5aa70227ce7",
+      "present_in_local_copy": true,
+      "destination_sha256": "a1d951b4ffbb16278f6b3c6691da7f4388ee8f62cc6da1538cc6e5aa70227ce7",
+      "modified_in_release": false,
+      "included_in_default_git_publication": false
+    },
+    {
+      "source": "RoMa/BERT/lib/encoders.py",
+      "destination": "baselines/RoMa/BERT/lib/encoders.py",
+      "source_sha256": "b98f1c308787b48a1ac45948e495a58574f788f50f785abf0f31339fbd121abf",
+      "present_in_local_copy": true,
+      "destination_sha256": "b98f1c308787b48a1ac45948e495a58574f788f50f785abf0f31339fbd121abf",
+      "modified_in_release": false,
+      "included_in_default_git_publication": false
+    },
+    {
+      "source": "RoMa/BERT/lib/loss.py",
+      "destination": "baselines/RoMa/BERT/lib/loss.py",
+      "source_sha256": "e206b9c5f755b22bfc234ca9a1f6efc9a34fcbc71a7f195ac6f2f18b4c9ea603",
+      "present_in_local_copy": true,
+      "destination_sha256": "e206b9c5f755b22bfc234ca9a1f6efc9a34fcbc71a7f195ac6f2f18b4c9ea603",
+      "modified_in_release": false,
+      "included_in_default_git_publication": false
+    },
+    {
+      "source": "RoMa/BERT/lib/evaluation.py",
+      "destination": "baselines/RoMa/BERT/lib/evaluation.py",
+      "source_sha256": "22105b07ae545f2e8424db1be4779f915ef54198651194c25d1d1eced54e9ee9",
+      "present_in_local_copy": true,
+      "destination_sha256": "22105b07ae545f2e8424db1be4779f915ef54198651194c25d1d1eced54e9ee9",
+      "modified_in_release": false,
+      "included_in_default_git_publication": false
+    },
+    {
+      "source": "RoMa/BERT/lib/__init__.py",
+      "destination": "baselines/RoMa/BERT/lib/__init__.py",
+      "source_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "present_in_local_copy": true,
+      "destination_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "modified_in_release": false,
+      "included_in_default_git_publication": false
+    },
+    {
+      "source": "RoMa/BERT/lib/modules/mlp.py",
+      "destination": "baselines/RoMa/BERT/lib/modules/mlp.py",
+      "source_sha256": "64c909d80643c36b002024892d660392b2ec5d640cd485d3e80696600a065ff9",
+      "present_in_local_copy": true,
+      "destination_sha256": "64c909d80643c36b002024892d660392b2ec5d640cd485d3e80696600a065ff9",
+      "modified_in_release": false,
+      "included_in_default_git_publication": false
+    },
+    {
+      "source": "RoMa/BERT/lib/modules/resnet.py",
+      "destination": "baselines/RoMa/BERT/lib/modules/resnet.py",
+      "source_sha256": "469081ab278ceb1f77827f401561c02fcb5c19f85007008f633a30cec2b89629",
+      "present_in_local_copy": true,
+      "destination_sha256": "469081ab278ceb1f77827f401561c02fcb5c19f85007008f633a30cec2b89629",
+      "modified_in_release": false,
+      "included_in_default_git_publication": false
+    },
+    {
+      "source": "RoMa/BERT/lib/modules/__init__.py",
+      "destination": "baselines/RoMa/BERT/lib/modules/__init__.py",
+      "source_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "present_in_local_copy": true,
+      "destination_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "modified_in_release": false,
+      "included_in_default_git_publication": false
+    },
+    {
+      "source": "RoMa/BERT/lib/datasets/image_caption.py",
+      "destination": "baselines/RoMa/BERT/lib/datasets/image_caption.py",
+      "source_sha256": "2d5bbb20cb356a967134e3dc2639c3838eebd7bf4c15b8c7711a34e1578096e8",
+      "present_in_local_copy": true,
+      "destination_sha256": "2d5bbb20cb356a967134e3dc2639c3838eebd7bf4c15b8c7711a34e1578096e8",
+      "modified_in_release": false,
+      "included_in_default_git_publication": false
+    },
+    {
+      "source": "RoMa/BERT/lib/datasets/__init__.py",
+      "destination": "baselines/RoMa/BERT/lib/datasets/__init__.py",
+      "source_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "present_in_local_copy": true,
+      "destination_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "modified_in_release": false,
+      "included_in_default_git_publication": false
+    },
+    {
+      "source": "Comparison/ESA/roma_config.py",
+      "destination": "baselines/Comparison/ESA/roma_config.py",
+      "source_sha256": "dd6d225361ebcdf8931aba770c1d4b0137686c4146d693d3ee2e01fee72a471f",
+      "present_in_local_copy": true,
+      "destination_sha256": "dd6d225361ebcdf8931aba770c1d4b0137686c4146d693d3ee2e01fee72a471f",
+      "modified_in_release": false,
+      "included_in_default_git_publication": true
+    },
+    {
+      "source": "Comparison/ESA/roma.py",
+      "destination": "baselines/Comparison/ESA/roma.py",
+      "source_sha256": "2b75b73b405c34539314d21e99f925876dda1453bc4a44b82af6205487e0c460",
+      "present_in_local_copy": true,
+      "destination_sha256": "2b75b73b405c34539314d21e99f925876dda1453bc4a44b82af6205487e0c460",
+      "modified_in_release": false,
+      "included_in_default_git_publication": true
+    },
+    {
+      "source": "Comparison/ESA/eval_roma.py",
+      "destination": "baselines/Comparison/ESA/eval_roma.py",
+      "source_sha256": "561b18d758619e1cb929bd566cff4d8c9475f4363830e282bae728c69519e7bb",
+      "present_in_local_copy": true,
+      "destination_sha256": "561b18d758619e1cb929bd566cff4d8c9475f4363830e282bae728c69519e7bb",
+      "modified_in_release": false,
+      "included_in_default_git_publication": true
+    },
+    {
+      "source": "Comparison/ESA/LICENSE",
+      "destination": "baselines/Comparison/ESA/LICENSE",
+      "source_sha256": "c4b44d51255019bb8b0118a5d77792eee530ebed2cee9a005ebefb6ca960f2af",
+      "present_in_local_copy": true,
+      "destination_sha256": "c4b44d51255019bb8b0118a5d77792eee530ebed2cee9a005ebefb6ca960f2af",
+      "modified_in_release": false,
+      "included_in_default_git_publication": true
+    },
+    {
+      "source": "Comparison/ESA/roma_evaluation.py",
+      "destination": "baselines/Comparison/ESA/roma_evaluation.py",
+      "source_sha256": "2459d348c6b48e288bd2cc8ffe01e7a41bd52b8adec4949a9737a8083495d0a8",
+      "present_in_local_copy": true,
+      "destination_sha256": "2459d348c6b48e288bd2cc8ffe01e7a41bd52b8adec4949a9737a8083495d0a8",
+      "modified_in_release": false,
+      "included_in_default_git_publication": true
+    },
+    {
+      "source": "Comparison/ESA/roma_runs.py",
+      "destination": "baselines/Comparison/ESA/roma_runs.py",
+      "source_sha256": "f8e0e30017fa15c0e00093477758ebfc995d8577caba04c8dc355f37d0ca7065",
+      "present_in_local_copy": true,
+      "destination_sha256": "f8e0e30017fa15c0e00093477758ebfc995d8577caba04c8dc355f37d0ca7065",
+      "modified_in_release": false,
+      "included_in_default_git_publication": true
+    },
+    {
+      "source": "Comparison/ESA/ESA_BIGRU/roma.py",
+      "destination": "baselines/Comparison/ESA/ESA_BIGRU/roma.py",
+      "source_sha256": "fd85cb148fa96813edc684f039640583bf3b77e3f76cf1b686293bfc07d6c70b",
+      "present_in_local_copy": true,
+      "destination_sha256": "fd85cb148fa96813edc684f039640583bf3b77e3f76cf1b686293bfc07d6c70b",
+      "modified_in_release": false,
+      "included_in_default_git_publication": true
+    },
+    {
+      "source": "Comparison/ESA/ESA_BIGRU/train.py",
+      "destination": "baselines/Comparison/ESA/ESA_BIGRU/train.py",
+      "source_sha256": "a0a979aa18e3bcc96ea190791b83b3b16215cf43eb093ab30b8e33b22d15720b",
+      "present_in_local_copy": true,
+      "destination_sha256": "a0a979aa18e3bcc96ea190791b83b3b16215cf43eb093ab30b8e33b22d15720b",
+      "modified_in_release": false,
+      "included_in_default_git_publication": true
+    },
+    {
+      "source": "Comparison/ESA/ESA_BIGRU/eval.py",
+      "destination": "baselines/Comparison/ESA/ESA_BIGRU/eval.py",
+      "source_sha256": "50261db4dcb0ff1e919f132bf6e95ebeaf7583be873d30664a3aa629a5e7864d",
+      "present_in_local_copy": true,
+      "destination_sha256": "50261db4dcb0ff1e919f132bf6e95ebeaf7583be873d30664a3aa629a5e7864d",
+      "modified_in_release": false,
+      "included_in_default_git_publication": true
+    },
+    {
+      "source": "Comparison/ESA/ESA_BIGRU/roma_evaluation.py",
+      "destination": "baselines/Comparison/ESA/ESA_BIGRU/roma_evaluation.py",
+      "source_sha256": "abc3a738c2a6645ad50591a35e3619c13d1c3229c62d6dfc275853b8adcfd923",
+      "present_in_local_copy": true,
+      "destination_sha256": "abc3a738c2a6645ad50591a35e3619c13d1c3229c62d6dfc275853b8adcfd923",
+      "modified_in_release": false,
+      "included_in_default_git_publication": true
+    },
+    {
+      "source": "Comparison/ESA/ESA_BIGRU/eval_ensemble.py",
+      "destination": "baselines/Comparison/ESA/ESA_BIGRU/eval_ensemble.py",
+      "source_sha256": "6ef4d23e0e224185c61190c4a82df785636e15264555a3a3d26c5415ad33d878",
+      "present_in_local_copy": true,
+      "destination_sha256": "6ef4d23e0e224185c61190c4a82df785636e15264555a3a3d26c5415ad33d878",
+      "modified_in_release": false,
+      "included_in_default_git_publication": true
+    },
+    {
+      "source": "Comparison/ESA/ESA_BIGRU/arguments.py",
+      "destination": "baselines/Comparison/ESA/ESA_BIGRU/arguments.py",
+      "source_sha256": "2475c7f2b29852372e1e91840e1035e44f657d501a8e511ed35130d81850797e",
+      "present_in_local_copy": true,
+      "destination_sha256": "2475c7f2b29852372e1e91840e1035e44f657d501a8e511ed35130d81850797e",
+      "modified_in_release": false,
+      "included_in_default_git_publication": true
+    },
+    {
+      "source": "Comparison/ESA/ESA_BIGRU/export_hoar_coarse.py",
+      "destination": "baselines/Comparison/ESA/ESA_BIGRU/export_hoar_coarse.py",
+      "source_sha256": "87f33606bede449c1ddb051c3c75718c034170f3d8ed429bcda5796f76247ddd",
+      "present_in_local_copy": true,
+      "destination_sha256": "87f33606bede449c1ddb051c3c75718c034170f3d8ed429bcda5796f76247ddd",
+      "modified_in_release": false,
+      "included_in_default_git_publication": true
+    },
+    {
+      "source": "Comparison/ESA/ESA_BIGRU/lib/vse.py",
+      "destination": "baselines/Comparison/ESA/ESA_BIGRU/lib/vse.py",
+      "source_sha256": "bb2eeb13d9800d2153159ad6262ce915b1984ec2fd8c2f9a5867adc4494c6032",
+      "present_in_local_copy": true,
+      "destination_sha256": "bb2eeb13d9800d2153159ad6262ce915b1984ec2fd8c2f9a5867adc4494c6032",
+      "modified_in_release": false,
+      "included_in_default_git_publication": true
+    },
+    {
+      "source": "Comparison/ESA/ESA_BIGRU/lib/_init_paths.py",
+      "destination": "baselines/Comparison/ESA/ESA_BIGRU/lib/_init_paths.py",
+      "source_sha256": "a1d951b4ffbb16278f6b3c6691da7f4388ee8f62cc6da1538cc6e5aa70227ce7",
+      "present_in_local_copy": true,
+      "destination_sha256": "a1d951b4ffbb16278f6b3c6691da7f4388ee8f62cc6da1538cc6e5aa70227ce7",
+      "modified_in_release": false,
+      "included_in_default_git_publication": true
+    },
+    {
+      "source": "Comparison/ESA/ESA_BIGRU/lib/encoders.py",
+      "destination": "baselines/Comparison/ESA/ESA_BIGRU/lib/encoders.py",
+      "source_sha256": "889183f96b5a8b2c6ad248f17aaf10c107a71a13d21e1a05a70a1abbe014db7b",
+      "present_in_local_copy": true,
+      "destination_sha256": "889183f96b5a8b2c6ad248f17aaf10c107a71a13d21e1a05a70a1abbe014db7b",
+      "modified_in_release": false,
+      "included_in_default_git_publication": true
+    },
+    {
+      "source": "Comparison/ESA/ESA_BIGRU/lib/vocab.py",
+      "destination": "baselines/Comparison/ESA/ESA_BIGRU/lib/vocab.py",
+      "source_sha256": "a403c196b9868739124ea3627c4f44ac25e624f728dcf511ded4f28200177c19",
+      "present_in_local_copy": true,
+      "destination_sha256": "a403c196b9868739124ea3627c4f44ac25e624f728dcf511ded4f28200177c19",
+      "modified_in_release": false,
+      "included_in_default_git_publication": true
+    },
+    {
+      "source": "Comparison/ESA/ESA_BIGRU/lib/loss.py",
+      "destination": "baselines/Comparison/ESA/ESA_BIGRU/lib/loss.py",
+      "source_sha256": "b5b5391fd201c939ef29927df24afed998007ca9d76495ef16e06eccf390af24",
+      "present_in_local_copy": true,
+      "destination_sha256": "b5b5391fd201c939ef29927df24afed998007ca9d76495ef16e06eccf390af24",
+      "modified_in_release": false,
+      "included_in_default_git_publication": true
+    },
+    {
+      "source": "Comparison/ESA/ESA_BIGRU/lib/evaluation.py",
+      "destination": "baselines/Comparison/ESA/ESA_BIGRU/lib/evaluation.py",
+      "source_sha256": "b25698e8cddad0651c6ff353cc7094b130b9ecb3d03484e35648603558c96f8b",
+      "present_in_local_copy": true,
+      "destination_sha256": "b25698e8cddad0651c6ff353cc7094b130b9ecb3d03484e35648603558c96f8b",
+      "modified_in_release": false,
+      "included_in_default_git_publication": true
+    },
+    {
+      "source": "Comparison/ESA/ESA_BIGRU/lib/__init__.py",
+      "destination": "baselines/Comparison/ESA/ESA_BIGRU/lib/__init__.py",
+      "source_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "present_in_local_copy": true,
+      "destination_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "modified_in_release": false,
+      "included_in_default_git_publication": true
+    },
+    {
+      "source": "Comparison/ESA/ESA_BIGRU/lib/modules/mlp.py",
+      "destination": "baselines/Comparison/ESA/ESA_BIGRU/lib/modules/mlp.py",
+      "source_sha256": "fbeb50624b038ebb120591b6ef7ce460f7bbee1c5083f34d78e02ace5d259a1b",
+      "present_in_local_copy": true,
+      "destination_sha256": "fbeb50624b038ebb120591b6ef7ce460f7bbee1c5083f34d78e02ace5d259a1b",
+      "modified_in_release": false,
+      "included_in_default_git_publication": true
+    },
+    {
+      "source": "Comparison/ESA/ESA_BIGRU/lib/modules/resnet.py",
+      "destination": "baselines/Comparison/ESA/ESA_BIGRU/lib/modules/resnet.py",
+      "source_sha256": "ba41a4db413ff36c69c9c11242041395d7eae3de63cc8620988fd0341b9332b5",
+      "present_in_local_copy": true,
+      "destination_sha256": "ba41a4db413ff36c69c9c11242041395d7eae3de63cc8620988fd0341b9332b5",
+      "modified_in_release": false,
+      "included_in_default_git_publication": true
+    },
+    {
+      "source": "Comparison/ESA/ESA_BIGRU/lib/modules/__init__.py",
+      "destination": "baselines/Comparison/ESA/ESA_BIGRU/lib/modules/__init__.py",
+      "source_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "present_in_local_copy": true,
+      "destination_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "modified_in_release": false,
+      "included_in_default_git_publication": true
+    },
+    {
+      "source": "Comparison/ESA/ESA_BIGRU/lib/datasets/image_caption.py",
+      "destination": "baselines/Comparison/ESA/ESA_BIGRU/lib/datasets/image_caption.py",
+      "source_sha256": "97935ab30d21c530fb39996ab1a3617f35cdd770e781bedc6980399dbcdbc889",
+      "present_in_local_copy": true,
+      "destination_sha256": "97935ab30d21c530fb39996ab1a3617f35cdd770e781bedc6980399dbcdbc889",
+      "modified_in_release": false,
+      "included_in_default_git_publication": true
+    },
+    {
+      "source": "Comparison/ESA/ESA_BIGRU/lib/datasets/__init__.py",
+      "destination": "baselines/Comparison/ESA/ESA_BIGRU/lib/datasets/__init__.py",
+      "source_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "present_in_local_copy": true,
+      "destination_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "modified_in_release": false,
+      "included_in_default_git_publication": true
+    },
+    {
+      "source": "Comparison/ESA/ESA_BERT/roma.py",
+      "destination": "baselines/Comparison/ESA/ESA_BERT/roma.py",
+      "source_sha256": "fd85cb148fa96813edc684f039640583bf3b77e3f76cf1b686293bfc07d6c70b",
+      "present_in_local_copy": true,
+      "destination_sha256": "fd85cb148fa96813edc684f039640583bf3b77e3f76cf1b686293bfc07d6c70b",
+      "modified_in_release": false,
+      "included_in_default_git_publication": true
+    },
+    {
+      "source": "Comparison/ESA/ESA_BERT/train.py",
+      "destination": "baselines/Comparison/ESA/ESA_BERT/train.py",
+      "source_sha256": "fe1b027deee36badf39abf2e124f412e7f5552363be2927f0dcf18ee57d9f7be",
+      "present_in_local_copy": true,
+      "destination_sha256": "fe1b027deee36badf39abf2e124f412e7f5552363be2927f0dcf18ee57d9f7be",
+      "modified_in_release": false,
+      "included_in_default_git_publication": true
+    },
+    {
+      "source": "Comparison/ESA/ESA_BERT/eval.py",
+      "destination": "baselines/Comparison/ESA/ESA_BERT/eval.py",
+      "source_sha256": "99d921f0633947c84000d78836891e5bf73231cf59cdb3ce4bbde9fe2b552a89",
+      "present_in_local_copy": true,
+      "destination_sha256": "99d921f0633947c84000d78836891e5bf73231cf59cdb3ce4bbde9fe2b552a89",
+      "modified_in_release": false,
+      "included_in_default_git_publication": true
+    },
+    {
+      "source": "Comparison/ESA/ESA_BERT/roma_evaluation.py",
+      "destination": "baselines/Comparison/ESA/ESA_BERT/roma_evaluation.py",
+      "source_sha256": "abc3a738c2a6645ad50591a35e3619c13d1c3229c62d6dfc275853b8adcfd923",
+      "present_in_local_copy": true,
+      "destination_sha256": "abc3a738c2a6645ad50591a35e3619c13d1c3229c62d6dfc275853b8adcfd923",
+      "modified_in_release": false,
+      "included_in_default_git_publication": true
+    },
+    {
+      "source": "Comparison/ESA/ESA_BERT/eval_ensemble.py",
+      "destination": "baselines/Comparison/ESA/ESA_BERT/eval_ensemble.py",
+      "source_sha256": "18c75b7d7a6a0637ed2c62d531586ae13ffa8aff82cbb06b8c02e986cf99fbd4",
+      "present_in_local_copy": true,
+      "destination_sha256": "18c75b7d7a6a0637ed2c62d531586ae13ffa8aff82cbb06b8c02e986cf99fbd4",
+      "modified_in_release": false,
+      "included_in_default_git_publication": true
+    },
+    {
+      "source": "Comparison/ESA/ESA_BERT/arguments.py",
+      "destination": "baselines/Comparison/ESA/ESA_BERT/arguments.py",
+      "source_sha256": "c22e7e0e96eaf6010345eb65ea2f172bea35f11bee3197eb35cec6bdbbc0eaee",
+      "present_in_local_copy": true,
+      "destination_sha256": "c22e7e0e96eaf6010345eb65ea2f172bea35f11bee3197eb35cec6bdbbc0eaee",
+      "modified_in_release": false,
+      "included_in_default_git_publication": true
+    },
+    {
+      "source": "Comparison/ESA/ESA_BERT/export_hoar_coarse.py",
+      "destination": "baselines/Comparison/ESA/ESA_BERT/export_hoar_coarse.py",
+      "source_sha256": "6633ba7efed7f4f394e9b68d6010dd923d317b346aff76784b02ded700894eda",
+      "present_in_local_copy": true,
+      "destination_sha256": "6633ba7efed7f4f394e9b68d6010dd923d317b346aff76784b02ded700894eda",
+      "modified_in_release": false,
+      "included_in_default_git_publication": true
+    },
+    {
+      "source": "Comparison/ESA/ESA_BERT/eval_ensemble_coco.py",
+      "destination": "baselines/Comparison/ESA/ESA_BERT/eval_ensemble_coco.py",
+      "source_sha256": "435492e99fd3d1fe7c7d551251abc150b0dfa77ad8875dfc254d44fc96e58a87",
+      "present_in_local_copy": true,
+      "destination_sha256": "435492e99fd3d1fe7c7d551251abc150b0dfa77ad8875dfc254d44fc96e58a87",
+      "modified_in_release": false,
+      "included_in_default_git_publication": true
+    },
+    {
+      "source": "Comparison/ESA/ESA_BERT/lib/vse.py",
+      "destination": "baselines/Comparison/ESA/ESA_BERT/lib/vse.py",
+      "source_sha256": "ba7efc261a078d77ac245cfa91ce6589b84a7be1f493ef16fdaa0107609739fb",
+      "present_in_local_copy": true,
+      "destination_sha256": "ba7efc261a078d77ac245cfa91ce6589b84a7be1f493ef16fdaa0107609739fb",
+      "modified_in_release": false,
+      "included_in_default_git_publication": true
+    },
+    {
+      "source": "Comparison/ESA/ESA_BERT/lib/_init_paths.py",
+      "destination": "baselines/Comparison/ESA/ESA_BERT/lib/_init_paths.py",
+      "source_sha256": "a1d951b4ffbb16278f6b3c6691da7f4388ee8f62cc6da1538cc6e5aa70227ce7",
+      "present_in_local_copy": true,
+      "destination_sha256": "a1d951b4ffbb16278f6b3c6691da7f4388ee8f62cc6da1538cc6e5aa70227ce7",
+      "modified_in_release": false,
+      "included_in_default_git_publication": true
+    },
+    {
+      "source": "Comparison/ESA/ESA_BERT/lib/encoders.py",
+      "destination": "baselines/Comparison/ESA/ESA_BERT/lib/encoders.py",
+      "source_sha256": "91f9e17b9117a02c1daaa26a5357239628b0ab2bdf1880c98cdbe7b53291b1f5",
+      "present_in_local_copy": true,
+      "destination_sha256": "91f9e17b9117a02c1daaa26a5357239628b0ab2bdf1880c98cdbe7b53291b1f5",
+      "modified_in_release": false,
+      "included_in_default_git_publication": true
+    },
+    {
+      "source": "Comparison/ESA/ESA_BERT/lib/loss.py",
+      "destination": "baselines/Comparison/ESA/ESA_BERT/lib/loss.py",
+      "source_sha256": "a13b0e6ae434180712aae5ceeab5144ebb970e39f804c1523638ff58f25df1c2",
+      "present_in_local_copy": true,
+      "destination_sha256": "a13b0e6ae434180712aae5ceeab5144ebb970e39f804c1523638ff58f25df1c2",
+      "modified_in_release": false,
+      "included_in_default_git_publication": true
+    },
+    {
+      "source": "Comparison/ESA/ESA_BERT/lib/evaluation.py",
+      "destination": "baselines/Comparison/ESA/ESA_BERT/lib/evaluation.py",
+      "source_sha256": "75a931b704b40aed3f957c326de587a91aba7143baad2fc175bbf52e3d5b5127",
+      "present_in_local_copy": true,
+      "destination_sha256": "75a931b704b40aed3f957c326de587a91aba7143baad2fc175bbf52e3d5b5127",
+      "modified_in_release": false,
+      "included_in_default_git_publication": true
+    },
+    {
+      "source": "Comparison/ESA/ESA_BERT/lib/__init__.py",
+      "destination": "baselines/Comparison/ESA/ESA_BERT/lib/__init__.py",
+      "source_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "present_in_local_copy": true,
+      "destination_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "modified_in_release": false,
+      "included_in_default_git_publication": true
+    },
+    {
+      "source": "Comparison/ESA/ESA_BERT/lib/modules/mlp.py",
+      "destination": "baselines/Comparison/ESA/ESA_BERT/lib/modules/mlp.py",
+      "source_sha256": "64c909d80643c36b002024892d660392b2ec5d640cd485d3e80696600a065ff9",
+      "present_in_local_copy": true,
+      "destination_sha256": "64c909d80643c36b002024892d660392b2ec5d640cd485d3e80696600a065ff9",
+      "modified_in_release": false,
+      "included_in_default_git_publication": true
+    },
+    {
+      "source": "Comparison/ESA/ESA_BERT/lib/modules/resnet.py",
+      "destination": "baselines/Comparison/ESA/ESA_BERT/lib/modules/resnet.py",
+      "source_sha256": "469081ab278ceb1f77827f401561c02fcb5c19f85007008f633a30cec2b89629",
+      "present_in_local_copy": true,
+      "destination_sha256": "469081ab278ceb1f77827f401561c02fcb5c19f85007008f633a30cec2b89629",
+      "modified_in_release": false,
+      "included_in_default_git_publication": true
+    },
+    {
+      "source": "Comparison/ESA/ESA_BERT/lib/modules/__init__.py",
+      "destination": "baselines/Comparison/ESA/ESA_BERT/lib/modules/__init__.py",
+      "source_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "present_in_local_copy": true,
+      "destination_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "modified_in_release": false,
+      "included_in_default_git_publication": true
+    },
+    {
+      "source": "Comparison/ESA/ESA_BERT/lib/datasets/image_caption.py",
+      "destination": "baselines/Comparison/ESA/ESA_BERT/lib/datasets/image_caption.py",
+      "source_sha256": "6a4b6b133826e54c96c458352dcc1eb88e9ead9bfcdaf50c6939f53051f1fb56",
+      "present_in_local_copy": true,
+      "destination_sha256": "6a4b6b133826e54c96c458352dcc1eb88e9ead9bfcdaf50c6939f53051f1fb56",
+      "modified_in_release": false,
+      "included_in_default_git_publication": true
+    },
+    {
+      "source": "Comparison/ESA/ESA_BERT/lib/datasets/__init__.py",
+      "destination": "baselines/Comparison/ESA/ESA_BERT/lib/datasets/__init__.py",
+      "source_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "present_in_local_copy": true,
+      "destination_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "modified_in_release": false,
+      "included_in_default_git_publication": true
+    },
+    {
+      "source": "Comparison/ESA/scripts/train_roma.sh",
+      "destination": "baselines/Comparison/ESA/scripts/train_roma.sh",
+      "source_sha256": "d191eff098cd6e05b6cc893154a4f12bf0e9493e38cc1e7b3700ac03ad9a3b11",
+      "present_in_local_copy": true,
+      "destination_sha256": "15176d68c42eb63df8776f843cbdf21fed0196ed2607f560b295541f66fbcd3e",
+      "modified_in_release": true,
+      "included_in_default_git_publication": true
+    },
+    {
+      "source": "Comparison/vsepp/roma_config.py",
+      "destination": "baselines/Comparison/vsepp/roma_config.py",
+      "source_sha256": "5151be118ab673e741541c4f94e9a74ab6ecdd8d96594581a9e86f45625e40fc",
+      "present_in_local_copy": true,
+      "destination_sha256": "5151be118ab673e741541c4f94e9a74ab6ecdd8d96594581a9e86f45625e40fc",
+      "modified_in_release": false,
+      "included_in_default_git_publication": true
+    },
+    {
+      "source": "Comparison/vsepp/checkpointing.py",
+      "destination": "baselines/Comparison/vsepp/checkpointing.py",
+      "source_sha256": "2b82347a3e142d0b497f5f1f8068512714da60956de196a5b3f5a15e3f7c1d16",
+      "present_in_local_copy": true,
+      "destination_sha256": "2b82347a3e142d0b497f5f1f8068512714da60956de196a5b3f5a15e3f7c1d16",
+      "modified_in_release": false,
+      "included_in_default_git_publication": true
+    },
+    {
+      "source": "Comparison/vsepp/roma.py",
+      "destination": "baselines/Comparison/vsepp/roma.py",
+      "source_sha256": "025216f9695e41b6863c732420adffb073f1ecb747c419031c25c74a059de68b",
+      "present_in_local_copy": true,
+      "destination_sha256": "025216f9695e41b6863c732420adffb073f1ecb747c419031c25c74a059de68b",
+      "modified_in_release": false,
+      "included_in_default_git_publication": true
+    },
+    {
+      "source": "Comparison/vsepp/eval_roma.py",
+      "destination": "baselines/Comparison/vsepp/eval_roma.py",
+      "source_sha256": "9fe24978785f04b6fdf4c5efdaba8d113b987bf1244987bd3ae36d428f7dd294",
+      "present_in_local_copy": true,
+      "destination_sha256": "9fe24978785f04b6fdf4c5efdaba8d113b987bf1244987bd3ae36d428f7dd294",
+      "modified_in_release": false,
+      "included_in_default_git_publication": true
+    },
+    {
+      "source": "Comparison/vsepp/train.py",
+      "destination": "baselines/Comparison/vsepp/train.py",
+      "source_sha256": "31ab69bbc1ef45cd777bbf7c415b3dfe62f2a1499a8bef8be11b9135b364e433",
+      "present_in_local_copy": true,
+      "destination_sha256": "31ab69bbc1ef45cd777bbf7c415b3dfe62f2a1499a8bef8be11b9135b364e433",
+      "modified_in_release": false,
+      "included_in_default_git_publication": true
+    },
+    {
+      "source": "Comparison/vsepp/model.py",
+      "destination": "baselines/Comparison/vsepp/model.py",
+      "source_sha256": "6764b8816b61449d64a51046c246f48d9adc80de42b14b92d9e635d134bbaaf8",
+      "present_in_local_copy": true,
+      "destination_sha256": "6764b8816b61449d64a51046c246f48d9adc80de42b14b92d9e635d134bbaaf8",
+      "modified_in_release": false,
+      "included_in_default_git_publication": true
+    },
+    {
+      "source": "Comparison/vsepp/data.py",
+      "destination": "baselines/Comparison/vsepp/data.py",
+      "source_sha256": "bfef0a5c893d0e796ef5d62def3923d91590b9dca9505d47b843d3651f8db71e",
+      "present_in_local_copy": true,
+      "destination_sha256": "bfef0a5c893d0e796ef5d62def3923d91590b9dca9505d47b843d3651f8db71e",
+      "modified_in_release": false,
+      "included_in_default_git_publication": true
+    },
+    {
+      "source": "Comparison/vsepp/train_roma.py",
+      "destination": "baselines/Comparison/vsepp/train_roma.py",
+      "source_sha256": "1679eef05ff0f50d3ff1337c484c84c83de327a969e339aa70ae6b5b98ab78dc",
+      "present_in_local_copy": true,
+      "destination_sha256": "1679eef05ff0f50d3ff1337c484c84c83de327a969e339aa70ae6b5b98ab78dc",
+      "modified_in_release": false,
+      "included_in_default_git_publication": true
+    },
+    {
+      "source": "Comparison/vsepp/LICENSE",
+      "destination": "baselines/Comparison/vsepp/LICENSE",
+      "source_sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+      "present_in_local_copy": true,
+      "destination_sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+      "modified_in_release": false,
+      "included_in_default_git_publication": true
+    },
+    {
+      "source": "Comparison/vsepp/vocab.py",
+      "destination": "baselines/Comparison/vsepp/vocab.py",
+      "source_sha256": "9077618985afea22d8cdbf442a63c7f16c575751bf70f64f07c44ab6ca111fd2",
+      "present_in_local_copy": true,
+      "destination_sha256": "9077618985afea22d8cdbf442a63c7f16c575751bf70f64f07c44ab6ca111fd2",
+      "modified_in_release": false,
+      "included_in_default_git_publication": true
+    },
+    {
+      "source": "Comparison/vsepp/roma_evaluation.py",
+      "destination": "baselines/Comparison/vsepp/roma_evaluation.py",
+      "source_sha256": "abc3a738c2a6645ad50591a35e3619c13d1c3229c62d6dfc275853b8adcfd923",
+      "present_in_local_copy": true,
+      "destination_sha256": "abc3a738c2a6645ad50591a35e3619c13d1c3229c62d6dfc275853b8adcfd923",
+      "modified_in_release": false,
+      "included_in_default_git_publication": true
+    },
+    {
+      "source": "Comparison/vsepp/roma_runs.py",
+      "destination": "baselines/Comparison/vsepp/roma_runs.py",
+      "source_sha256": "3b40a5e67f82a9f631c703eab19aa9fc070c995ee131f2cb7a32402bb9e15f08",
+      "present_in_local_copy": true,
+      "destination_sha256": "3b40a5e67f82a9f631c703eab19aa9fc070c995ee131f2cb7a32402bb9e15f08",
+      "modified_in_release": false,
+      "included_in_default_git_publication": true
+    },
+    {
+      "source": "Comparison/vsepp/export_hoar_coarse.py",
+      "destination": "baselines/Comparison/vsepp/export_hoar_coarse.py",
+      "source_sha256": "af7d1e33bd9334e6c2a33a717474d3f1f085dc9424f43f331c748876f2571317",
+      "present_in_local_copy": true,
+      "destination_sha256": "af7d1e33bd9334e6c2a33a717474d3f1f085dc9424f43f331c748876f2571317",
+      "modified_in_release": false,
+      "included_in_default_git_publication": true
+    },
+    {
+      "source": "Comparison/vsepp/manifest.py",
+      "destination": "baselines/Comparison/vsepp/manifest.py",
+      "source_sha256": "51b74d55b02e7f9bbf85fe119420389564d1ad49b3a21085e6c137343901813a",
+      "present_in_local_copy": true,
+      "destination_sha256": "51b74d55b02e7f9bbf85fe119420389564d1ad49b3a21085e6c137343901813a",
+      "modified_in_release": false,
+      "included_in_default_git_publication": true
+    },
+    {
+      "source": "Comparison/vsepp/evaluation.py",
+      "destination": "baselines/Comparison/vsepp/evaluation.py",
+      "source_sha256": "c2b892b8fb26dd717d33ab812b5e5c89b0058a8d58a33de100568aaffb5982cd",
+      "present_in_local_copy": true,
+      "destination_sha256": "c2b892b8fb26dd717d33ab812b5e5c89b0058a8d58a33de100568aaffb5982cd",
+      "modified_in_release": false,
+      "included_in_default_git_publication": true
+    },
+    {
+      "source": "Comparison/vsepp/scripts/train_roma.sh",
+      "destination": "baselines/Comparison/vsepp/scripts/train_roma.sh",
+      "source_sha256": "e24bfee5a4ef22bd1ac4b331e5b14e5083a4252f576f8a1a8373f679b66e8371",
+      "present_in_local_copy": true,
+      "destination_sha256": "10a92dc1c1185b0af821787b36d5ff1ef33a884729aac5cabfc8f3a2873828f9",
+      "modified_in_release": true,
+      "included_in_default_git_publication": true
+    },
+    {
+      "source": "Comparison/vse_infty/roma_config.py",
+      "destination": "baselines/Comparison/vse_infty/roma_config.py",
+      "source_sha256": "dd6d225361ebcdf8931aba770c1d4b0137686c4146d693d3ee2e01fee72a471f",
+      "present_in_local_copy": true,
+      "destination_sha256": "dd6d225361ebcdf8931aba770c1d4b0137686c4146d693d3ee2e01fee72a471f",
+      "modified_in_release": false,
+      "included_in_default_git_publication": true
+    },
+    {
+      "source": "Comparison/vse_infty/roma.py",
+      "destination": "baselines/Comparison/vse_infty/roma.py",
+      "source_sha256": "bb9d0d94c2678f9cfd0af78c51856311b1a690fdab7c46fe923ab67a5f5c845b",
+      "present_in_local_copy": true,
+      "destination_sha256": "bb9d0d94c2678f9cfd0af78c51856311b1a690fdab7c46fe923ab67a5f5c845b",
+      "modified_in_release": false,
+      "included_in_default_git_publication": true
+    },
+    {
+      "source": "Comparison/vse_infty/eval_roma.py",
+      "destination": "baselines/Comparison/vse_infty/eval_roma.py",
+      "source_sha256": "d3e8a17f7880ee7ea0ea4e4942f373d574847f117c1dfdad57bc74625940d7a0",
+      "present_in_local_copy": true,
+      "destination_sha256": "d3e8a17f7880ee7ea0ea4e4942f373d574847f117c1dfdad57bc74625940d7a0",
+      "modified_in_release": false,
+      "included_in_default_git_publication": true
+    },
+    {
+      "source": "Comparison/vse_infty/requirements.txt",
+      "destination": "baselines/Comparison/vse_infty/requirements.txt",
+      "source_sha256": "2a407ecddb175c94f269ce7a5665f54f5bff3d474d110ef67a23a6039c4ec0b1",
+      "present_in_local_copy": true,
+      "destination_sha256": "2a407ecddb175c94f269ce7a5665f54f5bff3d474d110ef67a23a6039c4ec0b1",
+      "modified_in_release": false,
+      "included_in_default_git_publication": true
+    },
+    {
+      "source": "Comparison/vse_infty/train.py",
+      "destination": "baselines/Comparison/vse_infty/train.py",
+      "source_sha256": "17b0ed8b9589146c9f702accfe11cd44cb58e463eb8583da77f23d4b160fedb3",
+      "present_in_local_copy": true,
+      "destination_sha256": "17b0ed8b9589146c9f702accfe11cd44cb58e463eb8583da77f23d4b160fedb3",
+      "modified_in_release": false,
+      "included_in_default_git_publication": true
+    },
+    {
+      "source": "Comparison/vse_infty/LICENSE",
+      "destination": "baselines/Comparison/vse_infty/LICENSE",
+      "source_sha256": "2891fccaf22c5f1a87e2f79ca30a431f326970a2c2e04800193bef63666c7358",
+      "present_in_local_copy": true,
+      "destination_sha256": "2891fccaf22c5f1a87e2f79ca30a431f326970a2c2e04800193bef63666c7358",
+      "modified_in_release": false,
+      "included_in_default_git_publication": true
+    },
+    {
+      "source": "Comparison/vse_infty/eval.py",
+      "destination": "baselines/Comparison/vse_infty/eval.py",
+      "source_sha256": "a12cb37c052eab541b519e9d0af8821815ba5b8e4359287d2f86ecfba03d84f0",
+      "present_in_local_copy": true,
+      "destination_sha256": "a12cb37c052eab541b519e9d0af8821815ba5b8e4359287d2f86ecfba03d84f0",
+      "modified_in_release": false,
+      "included_in_default_git_publication": true
+    },
+    {
+      "source": "Comparison/vse_infty/roma_evaluation.py",
+      "destination": "baselines/Comparison/vse_infty/roma_evaluation.py",
+      "source_sha256": "abc3a738c2a6645ad50591a35e3619c13d1c3229c62d6dfc275853b8adcfd923",
+      "present_in_local_copy": true,
+      "destination_sha256": "abc3a738c2a6645ad50591a35e3619c13d1c3229c62d6dfc275853b8adcfd923",
+      "modified_in_release": false,
+      "included_in_default_git_publication": true
+    },
+    {
+      "source": "Comparison/vse_infty/roma_runs.py",
+      "destination": "baselines/Comparison/vse_infty/roma_runs.py",
+      "source_sha256": "ad206d4b5d87a8eaa00379cbf8f559e22d73060567289ad64f73420aecda08d8",
+      "present_in_local_copy": true,
+      "destination_sha256": "ad206d4b5d87a8eaa00379cbf8f559e22d73060567289ad64f73420aecda08d8",
+      "modified_in_release": false,
+      "included_in_default_git_publication": true
+    },
+    {
+      "source": "Comparison/vse_infty/eval_ensemble.py",
+      "destination": "baselines/Comparison/vse_infty/eval_ensemble.py",
+      "source_sha256": "95cffc51e630ad38684cb9e682287c78836494b76ccb09b95b33d9fbc80e2f11",
+      "present_in_local_copy": true,
+      "destination_sha256": "95cffc51e630ad38684cb9e682287c78836494b76ccb09b95b33d9fbc80e2f11",
+      "modified_in_release": false,
+      "included_in_default_git_publication": true
+    },
+    {
+      "source": "Comparison/vse_infty/arguments.py",
+      "destination": "baselines/Comparison/vse_infty/arguments.py",
+      "source_sha256": "bf2c3e098e7a08a59dacf5309087c51acfb38536e352611d80dd7c3552e9e78f",
+      "present_in_local_copy": true,
+      "destination_sha256": "bf2c3e098e7a08a59dacf5309087c51acfb38536e352611d80dd7c3552e9e78f",
+      "modified_in_release": false,
+      "included_in_default_git_publication": true
+    },
+    {
+      "source": "Comparison/vse_infty/export_hoar_coarse.py",
+      "destination": "baselines/Comparison/vse_infty/export_hoar_coarse.py",
+      "source_sha256": "d0b56a994a5b0046a55d44136fbedbe7f6daaffb9b419fc7f6e7bba7f6590e68",
+      "present_in_local_copy": true,
+      "destination_sha256": "d0b56a994a5b0046a55d44136fbedbe7f6daaffb9b419fc7f6e7bba7f6590e68",
+      "modified_in_release": false,
+      "included_in_default_git_publication": true
+    },
+    {
+      "source": "Comparison/vse_infty/lib/vse.py",
+      "destination": "baselines/Comparison/vse_infty/lib/vse.py",
+      "source_sha256": "2ea57f19112225c9aee8b6ca196ba69bf68c376a78ca1090d54d8e51c5b4fa84",
+      "present_in_local_copy": true,
+      "destination_sha256": "2ea57f19112225c9aee8b6ca196ba69bf68c376a78ca1090d54d8e51c5b4fa84",
+      "modified_in_release": false,
+      "included_in_default_git_publication": true
+    },
+    {
+      "source": "Comparison/vse_infty/lib/_init_paths.py",
+      "destination": "baselines/Comparison/vse_infty/lib/_init_paths.py",
+      "source_sha256": "a1d951b4ffbb16278f6b3c6691da7f4388ee8f62cc6da1538cc6e5aa70227ce7",
+      "present_in_local_copy": true,
+      "destination_sha256": "a1d951b4ffbb16278f6b3c6691da7f4388ee8f62cc6da1538cc6e5aa70227ce7",
+      "modified_in_release": false,
+      "included_in_default_git_publication": true
+    },
+    {
+      "source": "Comparison/vse_infty/lib/encoders.py",
+      "destination": "baselines/Comparison/vse_infty/lib/encoders.py",
+      "source_sha256": "ba593d6bce4dd1ca312fd690d9dffdab5518641c7a5f56a2f20b7e11f9f42ff8",
+      "present_in_local_copy": true,
+      "destination_sha256": "ba593d6bce4dd1ca312fd690d9dffdab5518641c7a5f56a2f20b7e11f9f42ff8",
+      "modified_in_release": false,
+      "included_in_default_git_publication": true
+    },
+    {
+      "source": "Comparison/vse_infty/lib/vocab.py",
+      "destination": "baselines/Comparison/vse_infty/lib/vocab.py",
+      "source_sha256": "0154707cc346365c69e5d3c16a47aeb05398ca7c6cb954d1d3fa0501faeba41b",
+      "present_in_local_copy": true,
+      "destination_sha256": "0154707cc346365c69e5d3c16a47aeb05398ca7c6cb954d1d3fa0501faeba41b",
+      "modified_in_release": false,
+      "included_in_default_git_publication": true
+    },
+    {
+      "source": "Comparison/vse_infty/lib/loss.py",
+      "destination": "baselines/Comparison/vse_infty/lib/loss.py",
+      "source_sha256": "102464029effb53694391ce7828f62130dbd8430ab28278254ae2507f9174454",
+      "present_in_local_copy": true,
+      "destination_sha256": "102464029effb53694391ce7828f62130dbd8430ab28278254ae2507f9174454",
+      "modified_in_release": false,
+      "included_in_default_git_publication": true
+    },
+    {
+      "source": "Comparison/vse_infty/lib/evaluation.py",
+      "destination": "baselines/Comparison/vse_infty/lib/evaluation.py",
+      "source_sha256": "c88f2e43dcd963f4a222b6c6eb8688b846d3887f922b8fd9d53e3befe46f6733",
+      "present_in_local_copy": true,
+      "destination_sha256": "c88f2e43dcd963f4a222b6c6eb8688b846d3887f922b8fd9d53e3befe46f6733",
+      "modified_in_release": false,
+      "included_in_default_git_publication": true
+    },
+    {
+      "source": "Comparison/vse_infty/lib/__init__.py",
+      "destination": "baselines/Comparison/vse_infty/lib/__init__.py",
+      "source_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "present_in_local_copy": true,
+      "destination_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "modified_in_release": false,
+      "included_in_default_git_publication": true
+    },
+    {
+      "source": "Comparison/vse_infty/lib/modules/mlp.py",
+      "destination": "baselines/Comparison/vse_infty/lib/modules/mlp.py",
+      "source_sha256": "64c909d80643c36b002024892d660392b2ec5d640cd485d3e80696600a065ff9",
+      "present_in_local_copy": true,
+      "destination_sha256": "64c909d80643c36b002024892d660392b2ec5d640cd485d3e80696600a065ff9",
+      "modified_in_release": false,
+      "included_in_default_git_publication": true
+    },
+    {
+      "source": "Comparison/vse_infty/lib/modules/resnet.py",
+      "destination": "baselines/Comparison/vse_infty/lib/modules/resnet.py",
+      "source_sha256": "ba41a4db413ff36c69c9c11242041395d7eae3de63cc8620988fd0341b9332b5",
+      "present_in_local_copy": true,
+      "destination_sha256": "ba41a4db413ff36c69c9c11242041395d7eae3de63cc8620988fd0341b9332b5",
+      "modified_in_release": false,
+      "included_in_default_git_publication": true
+    },
+    {
+      "source": "Comparison/vse_infty/lib/modules/__init__.py",
+      "destination": "baselines/Comparison/vse_infty/lib/modules/__init__.py",
+      "source_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "present_in_local_copy": true,
+      "destination_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "modified_in_release": false,
+      "included_in_default_git_publication": true
+    },
+    {
+      "source": "Comparison/vse_infty/lib/modules/aggr/gpo.py",
+      "destination": "baselines/Comparison/vse_infty/lib/modules/aggr/gpo.py",
+      "source_sha256": "64efbdcc9a9d6c30f4788b47414fbcf322bbe9e425281625bf4bf1cbdc3c33f1",
+      "present_in_local_copy": true,
+      "destination_sha256": "64efbdcc9a9d6c30f4788b47414fbcf322bbe9e425281625bf4bf1cbdc3c33f1",
+      "modified_in_release": false,
+      "included_in_default_git_publication": true
+    },
+    {
+      "source": "Comparison/vse_infty/lib/modules/aggr/__init__.py",
+      "destination": "baselines/Comparison/vse_infty/lib/modules/aggr/__init__.py",
+      "source_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "present_in_local_copy": true,
+      "destination_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "modified_in_release": false,
+      "included_in_default_git_publication": true
+    },
+    {
+      "source": "Comparison/vse_infty/lib/datasets/image_caption.py",
+      "destination": "baselines/Comparison/vse_infty/lib/datasets/image_caption.py",
+      "source_sha256": "1147504ff78dbea456d2100719f9e52407d275b96eb28d4d5603e32cb0d29bbf",
+      "present_in_local_copy": true,
+      "destination_sha256": "1147504ff78dbea456d2100719f9e52407d275b96eb28d4d5603e32cb0d29bbf",
+      "modified_in_release": false,
+      "included_in_default_git_publication": true
+    },
+    {
+      "source": "Comparison/vse_infty/lib/datasets/__init__.py",
+      "destination": "baselines/Comparison/vse_infty/lib/datasets/__init__.py",
+      "source_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "present_in_local_copy": true,
+      "destination_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "modified_in_release": false,
+      "included_in_default_git_publication": true
+    },
+    {
+      "source": "Comparison/vse_infty/scripts/train_roma.sh",
+      "destination": "baselines/Comparison/vse_infty/scripts/train_roma.sh",
+      "source_sha256": "863440c2c1bb9bead3a33a83c7c63f5437302248a1f57c471bacf50aae494044",
+      "present_in_local_copy": true,
+      "destination_sha256": "6c131e4af82a322d67353382f52b0ae686a353bf753701cf3b820f719587067a",
+      "modified_in_release": true,
+      "included_in_default_git_publication": true
+    },
+    {
+      "source": "oneformer3d/tools/test.py",
+      "destination": "third_party/oneformer3d_overlay/tools/test.py",
+      "source_sha256": "6f632f18ca4d840ec2f5652c2fbb18bc36cf93c0f056d6c36e468ec11336c966",
+      "present_in_local_copy": true,
+      "destination_sha256": "51a152be0714710fc9a03ae4c04d381a7f8dc6927dc36ffb2388e1c29cf1bded",
+      "modified_in_release": true,
+      "included_in_default_git_publication": true
+    },
+    {
+      "source": "oneformer3d/LICENSE",
+      "destination": "third_party/oneformer3d_overlay/LICENSE",
+      "source_sha256": "2b275bb77aa698dcc5f2d05e2c02d5669da12f55459f26dc68995e5adcf22f9d",
+      "present_in_local_copy": true,
+      "destination_sha256": "2b275bb77aa698dcc5f2d05e2c02d5669da12f55459f26dc68995e5adcf22f9d",
+      "modified_in_release": false,
+      "included_in_default_git_publication": true
+    },
+    {
+      "source": "oneformer3d/configs/oneformer3d_1xb4_scannet.py",
+      "destination": "third_party/oneformer3d_overlay/configs/oneformer3d_1xb4_scannet.py",
+      "source_sha256": "ccb5d7f6ff0104c9bad75209988666b226d227c8c2ed6add6345229f9311ab87",
+      "present_in_local_copy": true,
+      "destination_sha256": "ccb5d7f6ff0104c9bad75209988666b226d227c8c2ed6add6345229f9311ab87",
+      "modified_in_release": false,
+      "included_in_default_git_publication": true
+    },
+    {
+      "source": "oneformer3d/configs/oneformer3d_1xb4_scannet200.py",
+      "destination": "third_party/oneformer3d_overlay/configs/oneformer3d_1xb4_scannet200.py",
+      "source_sha256": "1140f28bebcae32610b06b849e41b01a654b7412698a563255565903b7b80bd0",
+      "present_in_local_copy": true,
+      "destination_sha256": "1140f28bebcae32610b06b849e41b01a654b7412698a563255565903b7b80bd0",
+      "modified_in_release": false,
+      "included_in_default_git_publication": true
+    },
+    {
+      "source": "oneformer3d/configs/instance-only-oneformer3d_1xb2_scannet-and-structured3d.py",
+      "destination": "third_party/oneformer3d_overlay/configs/instance-only-oneformer3d_1xb2_scannet-and-structured3d.py",
+      "source_sha256": "ae37cfb78dd20bd7bf9d2e1e23f1dcee66c5c8a6354821924484b37efaef7eec",
+      "present_in_local_copy": true,
+      "destination_sha256": "ae37cfb78dd20bd7bf9d2e1e23f1dcee66c5c8a6354821924484b37efaef7eec",
+      "modified_in_release": false,
+      "included_in_default_git_publication": true
+    },
+    {
+      "source": "tools/export_chan_coarse_to_jsonl.py",
+      "destination": "tools/export_chan_coarse_to_jsonl.py",
+      "source_sha256": "f42305061b503448e0cc54d5252d5792b8304891379943f0445b87382f1ac543",
+      "present_in_local_copy": true,
+      "destination_sha256": "16af5ad26b3f7da011703999c77321a1605dcfe1c0c2ee172fe02e372886903b",
+      "modified_in_release": true,
+      "included_in_default_git_publication": true
+    },
+    {
+      "source": "tools/align_coarse_keys_to_queries.py",
+      "destination": "tools/align_coarse_keys_to_queries.py",
+      "source_sha256": "96c83f6ef7b23fed69692dee2711b52f22b0557e4670f9ee0fcfec116444cd9a",
+      "present_in_local_copy": true,
+      "destination_sha256": "96c83f6ef7b23fed69692dee2711b52f22b0557e4670f9ee0fcfec116444cd9a",
+      "modified_in_release": false,
+      "included_in_default_git_publication": true
+    },
+    {
+      "source": "tools/build_scene_disjoint_object_bank.py",
+      "destination": "preprocess/build_scene_disjoint_object_bank.py",
+      "source_sha256": "70888175843bbc1ca816edfd82f5938847e8491a8510235da13b421e362e4685",
+      "present_in_local_copy": true,
+      "destination_sha256": "69f4dd628de6b931f02fb0742dfd7df09929386194e590ba40b19d234b032345",
+      "modified_in_release": true,
+      "included_in_default_git_publication": true
+    }
+  ],
+  "notes": [
+    "Source hashes captured before portability edits. Destination hashes identify final copied files; new release tooling is described in MIGRATION.md.",
+    "Source opt records were deserialized on CPU; full model files and source datasets are not bundled."
+  ]
+}

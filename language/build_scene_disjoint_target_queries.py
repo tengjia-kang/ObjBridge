@@ -32,7 +32,7 @@ def target_from_parse(record: dict, description: str) -> tuple[dict, bool, str]:
                 attrs = obj.get("attrs", [])
                 return {"id": "t0", "role": "target", "phrase": phrase,
                         "attrs": [str(v) for v in attrs] if isinstance(attrs, list) else []}, False, "ok"
-    # A fallback remains visible to G1, which will keep the coarse ranking.
+    # Fallback uses the original description and is explicitly recorded.
     return {"id": "t0", "role": "target", "phrase": description.strip(), "attrs": []}, True, str(record.get("status") or "fallback")
 
 

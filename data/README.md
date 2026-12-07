@@ -1,6 +1,3 @@
-# External benchmark inputs
+# External resources / 外部资源
 
-Raw datasets and fixed split/query manifests must be supplied externally.
-The cache-only reproduction path does not require raw point clouds.
-See [path setup](../docs/PATHS.md) for layouts and the distinction between
-RoMa-formatted inputs, prepared ScanNet data, predictions and score caches.
+Payload files are not bundled. See [resource guide](../docs/ASSETS.md) / [中文](../docs/ASSETS.zh-CN.md). Cloud links and exact file inventories are in `artifacts/resources.json`. Put large local payloads under this directory’s ignored `payload/` subdirectory or outside this repository.

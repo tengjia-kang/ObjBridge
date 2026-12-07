@@ -1,0 +1,617 @@
+{
+  "schema_version": 1,
+  "resources": [
+    {
+      "id": "main-caches",
+      "description": "Historical original-paper full-gallery scores",
+      "layout": "caches/{dataset}/{method}/{encoder}/{val,test}_{full,target}.jsonl; galleries/{dataset}/{val,test}.json",
+      "url": null,
+      "access_code": null,
+      "status": "pending_upload",
+      "files": []
+    },
+    {
+      "id": "prepared-data",
+      "description": "Fixed scene-disjoint annotations and global scene grid/position features",
+      "layout": "split JSON/JSONL; grid (scenes,200,1024), positions (scenes,200,3), manifests/",
+      "url": null,
+      "access_code": null,
+      "status": "pending_upload",
+      "files": []
+    },
+    {
+      "id": "raw-scannet",
+      "description": "Licensed ScanNet assets and prepared OneFormer data",
+      "layout": "User obtains from dataset owner; not automatically redistributed",
+      "url": null,
+      "access_code": null,
+      "status": "pending_upload",
+      "files": []
+    },
+    {
+      "id": "vocabulary",
+      "description": "Exact BiGRU vocabularies",
+      "layout": "my_data_vocab.json; nr3d_vocab.json",
+      "url": null,
+      "access_code": null,
+      "status": "pending_upload",
+      "files": []
+    },
+    {
+      "id": "canonical-targets",
+      "description": "Canonical parsed targets, including SceneDepict focal-v1",
+      "layout": "{dataset}/{val,test}/target.jsonl",
+      "url": null,
+      "access_code": null,
+      "status": "pending_upload",
+      "files": []
+    },
+    {
+      "id": "object-features",
+      "description": "Split-scoped OneFormer3D/OpenShape object banks",
+      "layout": "{dataset}/{split}/scene_objects.jsonl and scene_embeddings.npy",
+      "url": null,
+      "access_code": null,
+      "status": "pending_upload",
+      "files": []
+    },
+    {
+      "id": "sampling-seeds",
+      "description": "Path-independent replay of historical path-derived seeds",
+      "layout": "relative_instance_path -> integer seed JSON",
+      "url": null,
+      "access_code": null,
+      "status": "pending_upload",
+      "files": []
+    },
+    {
+      "id": "oneformer3d",
+      "description": "Frozen instance proposal weights and effective inference config",
+      "layout": "epoch_104.pth; inference_config.py; preprocessing metadata",
+      "url": null,
+      "access_code": null,
+      "status": "pending_upload",
+      "files": []
+    },
+    {
+      "id": "openshape",
+      "description": "Frozen OpenShape PointBERT RGB weights",
+      "layout": "model.pt",
+      "url": null,
+      "access_code": null,
+      "status": "pending_upload",
+      "files": []
+    },
+    {
+      "id": "openclip",
+      "description": "Paired ViT-bigG-14 text weights",
+      "layout": "open_clip_pytorch_model.bin",
+      "url": null,
+      "access_code": null,
+      "status": "pending_upload",
+      "files": []
+    },
+    {
+      "id": "bert",
+      "description": "Global BERT encoder tokenizer and pretrained weights",
+      "layout": "config.json; tokenizer assets; model weights",
+      "url": null,
+      "access_code": null,
+      "status": "pending_upload",
+      "files": []
+    },
+    {
+      "id": "qwen",
+      "description": "Frozen Qwen2.5-7B-Instruct parser",
+      "layout": "config/tokenizer and model shards",
+      "url": null,
+      "access_code": null,
+      "status": "pending_upload",
+      "files": []
+    },
+    {
+      "id": "global-scanrefer-vsepp-bigru",
+      "description": "Frozen global retriever checkpoint",
+      "layout": "global/scanrefer/vsepp/bigru/model_best.pth.tar",
+      "url": null,
+      "access_code": null,
+      "status": "pending_upload",
+      "files": []
+    },
+    {
+      "id": "global-scanrefer-vsepp-bert",
+      "description": "Frozen global retriever checkpoint",
+      "layout": "global/scanrefer/vsepp/bert/model_best.pth.tar",
+      "url": null,
+      "access_code": null,
+      "status": "pending_upload",
+      "files": []
+    },
+    {
+      "id": "global-scanrefer-vse_infty-bigru",
+      "description": "Frozen global retriever checkpoint",
+      "layout": "global/scanrefer/vse_infty/bigru/model_best.pth",
+      "url": null,
+      "access_code": null,
+      "status": "pending_upload",
+      "files": []
+    },
+    {
+      "id": "global-scanrefer-vse_infty-bert",
+      "description": "Frozen global retriever checkpoint",
+      "layout": "global/scanrefer/vse_infty/bert/model_best.pth",
+      "url": null,
+      "access_code": null,
+      "status": "pending_upload",
+      "files": []
+    },
+    {
+      "id": "global-scanrefer-chan-bigru",
+      "description": "Frozen global retriever checkpoint",
+      "layout": "global/scanrefer/chan/bigru/model_best.pth",
+      "url": null,
+      "access_code": null,
+      "status": "pending_upload",
+      "files": []
+    },
+    {
+      "id": "global-scanrefer-chan-bert",
+      "description": "Frozen global retriever checkpoint",
+      "layout": "global/scanrefer/chan/bert/model_best.pth",
+      "url": null,
+      "access_code": null,
+      "status": "pending_upload",
+      "files": []
+    },
+    {
+      "id": "global-scanrefer-esa-bigru",
+      "description": "Frozen global retriever checkpoint",
+      "layout": "global/scanrefer/esa/bigru/model_best.pth",
+      "url": null,
+      "access_code": null,
+      "status": "pending_upload",
+      "files": []
+    },
+    {
+      "id": "global-scanrefer-esa-bert",
+      "description": "Frozen global retriever checkpoint",
+      "layout": "global/scanrefer/esa/bert/model_best.pth",
+      "url": null,
+      "access_code": null,
+      "status": "pending_upload",
+      "files": []
+    },
+    {
+      "id": "global-scanrefer-rcl_sgraf-bigru",
+      "description": "Frozen global retriever checkpoint",
+      "layout": "global/scanrefer/rcl_sgraf/bigru/scanrefer_SGR_model_best_0.2_0.05_log_0.2.pth.tar",
+      "url": null,
+      "access_code": null,
+      "status": "pending_upload",
+      "files": []
+    },
+    {
+      "id": "global-scanrefer-rcl_sgraf-bert",
+      "description": "Frozen global retriever checkpoint",
+      "layout": "global/scanrefer/rcl_sgraf/bert/scanrefer_SGR_model_best_0.2_0.05_log_0.2.pth.tar",
+      "url": null,
+      "access_code": null,
+      "status": "pending_upload",
+      "files": []
+    },
+    {
+      "id": "global-scanrefer-crcl-bigru",
+      "description": "Frozen global retriever checkpoint",
+      "layout": "global/scanrefer/crcl/bigru/model_best.pth.tar",
+      "url": null,
+      "access_code": null,
+      "status": "pending_upload",
+      "files": []
+    },
+    {
+      "id": "global-scanrefer-crcl-bert",
+      "description": "Frozen global retriever checkpoint",
+      "layout": "global/scanrefer/crcl/bert/model_best.pth.tar",
+      "url": null,
+      "access_code": null,
+      "status": "pending_upload",
+      "files": []
+    },
+    {
+      "id": "global-scanrefer-roma-bigru",
+      "description": "Frozen global retriever checkpoint",
+      "layout": "global/scanrefer/roma/bigru/model_best.pth",
+      "url": null,
+      "access_code": null,
+      "status": "pending_upload",
+      "files": []
+    },
+    {
+      "id": "global-scanrefer-roma-bert",
+      "description": "Frozen global retriever checkpoint",
+      "layout": "global/scanrefer/roma/bert/model_best.pth",
+      "url": null,
+      "access_code": null,
+      "status": "pending_upload",
+      "files": []
+    },
+    {
+      "id": "global-nr3d-vsepp-bigru",
+      "description": "Frozen global retriever checkpoint",
+      "layout": "global/nr3d/vsepp/bigru/model_best.pth.tar",
+      "url": null,
+      "access_code": null,
+      "status": "pending_upload",
+      "files": []
+    },
+    {
+      "id": "global-nr3d-vsepp-bert",
+      "description": "Frozen global retriever checkpoint",
+      "layout": "global/nr3d/vsepp/bert/model_best.pth.tar",
+      "url": null,
+      "access_code": null,
+      "status": "pending_upload",
+      "files": []
+    },
+    {
+      "id": "global-nr3d-vse_infty-bigru",
+      "description": "Frozen global retriever checkpoint",
+      "layout": "global/nr3d/vse_infty/bigru/model_best.pth",
+      "url": null,
+      "access_code": null,
+      "status": "pending_upload",
+      "files": []
+    },
+    {
+      "id": "global-nr3d-vse_infty-bert",
+      "description": "Frozen global retriever checkpoint",
+      "layout": "global/nr3d/vse_infty/bert/model_best.pth",
+      "url": null,
+      "access_code": null,
+      "status": "pending_upload",
+      "files": []
+    },
+    {
+      "id": "global-nr3d-chan-bigru",
+      "description": "Frozen global retriever checkpoint",
+      "layout": "global/nr3d/chan/bigru/model_best.pth",
+      "url": null,
+      "access_code": null,
+      "status": "pending_upload",
+      "files": []
+    },
+    {
+      "id": "global-nr3d-chan-bert",
+      "description": "Frozen global retriever checkpoint",
+      "layout": "global/nr3d/chan/bert/model_best.pth",
+      "url": null,
+      "access_code": null,
+      "status": "pending_upload",
+      "files": []
+    },
+    {
+      "id": "global-nr3d-esa-bigru",
+      "description": "Frozen global retriever checkpoint",
+      "layout": "global/nr3d/esa/bigru/model_best.pth",
+      "url": null,
+      "access_code": null,
+      "status": "pending_upload",
+      "files": []
+    },
+    {
+      "id": "global-nr3d-esa-bert",
+      "description": "Frozen global retriever checkpoint",
+      "layout": "global/nr3d/esa/bert/model_best.pth",
+      "url": null,
+      "access_code": null,
+      "status": "pending_upload",
+      "files": []
+    },
+    {
+      "id": "global-nr3d-rcl_sgraf-bigru",
+      "description": "Frozen global retriever checkpoint",
+      "layout": "global/nr3d/rcl_sgraf/bigru/nr3d_SGR_model_best_0.2_0.05_log_0.2.pth.tar",
+      "url": null,
+      "access_code": null,
+      "status": "pending_upload",
+      "files": []
+    },
+    {
+      "id": "global-nr3d-rcl_sgraf-bert",
+      "description": "Frozen global retriever checkpoint",
+      "layout": "global/nr3d/rcl_sgraf/bert/nr3d_SGR_model_best_0.2_0.05_log_0.2.pth.tar",
+      "url": null,
+      "access_code": null,
+      "status": "pending_upload",
+      "files": []
+    },
+    {
+      "id": "global-nr3d-crcl-bigru",
+      "description": "Frozen global retriever checkpoint",
+      "layout": "global/nr3d/crcl/bigru/model_best.pth.tar",
+      "url": null,
+      "access_code": null,
+      "status": "pending_upload",
+      "files": []
+    },
+    {
+      "id": "global-nr3d-crcl-bert",
+      "description": "Frozen global retriever checkpoint",
+      "layout": "global/nr3d/crcl/bert/model_best.pth.tar",
+      "url": null,
+      "access_code": null,
+      "status": "pending_upload",
+      "files": []
+    },
+    {
+      "id": "global-nr3d-roma-bigru",
+      "description": "Frozen global retriever checkpoint",
+      "layout": "global/nr3d/roma/bigru/model_best.pth",
+      "url": null,
+      "access_code": null,
+      "status": "pending_upload",
+      "files": []
+    },
+    {
+      "id": "global-nr3d-roma-bert",
+      "description": "Frozen global retriever checkpoint",
+      "layout": "global/nr3d/roma/bert/model_best.pth",
+      "url": null,
+      "access_code": null,
+      "status": "pending_upload",
+      "files": []
+    },
+    {
+      "id": "global-sr3d-vsepp-bigru",
+      "description": "Frozen global retriever checkpoint",
+      "layout": "global/sr3d/vsepp/bigru/model_best.pth.tar",
+      "url": null,
+      "access_code": null,
+      "status": "pending_upload",
+      "files": []
+    },
+    {
+      "id": "global-sr3d-vsepp-bert",
+      "description": "Frozen global retriever checkpoint",
+      "layout": "global/sr3d/vsepp/bert/model_best.pth.tar",
+      "url": null,
+      "access_code": null,
+      "status": "pending_upload",
+      "files": []
+    },
+    {
+      "id": "global-sr3d-vse_infty-bigru",
+      "description": "Frozen global retriever checkpoint",
+      "layout": "global/sr3d/vse_infty/bigru/model_best.pth",
+      "url": null,
+      "access_code": null,
+      "status": "pending_upload",
+      "files": []
+    },
+    {
+      "id": "global-sr3d-vse_infty-bert",
+      "description": "Frozen global retriever checkpoint",
+      "layout": "global/sr3d/vse_infty/bert/model_best.pth",
+      "url": null,
+      "access_code": null,
+      "status": "pending_upload",
+      "files": []
+    },
+    {
+      "id": "global-sr3d-chan-bigru",
+      "description": "Frozen global retriever checkpoint",
+      "layout": "global/sr3d/chan/bigru/model_best.pth",
+      "url": null,
+      "access_code": null,
+      "status": "pending_upload",
+      "files": []
+    },
+    {
+      "id": "global-sr3d-chan-bert",
+      "description": "Frozen global retriever checkpoint",
+      "layout": "global/sr3d/chan/bert/model_best.pth",
+      "url": null,
+      "access_code": null,
+      "status": "pending_upload",
+      "files": []
+    },
+    {
+      "id": "global-sr3d-esa-bigru",
+      "description": "Frozen global retriever checkpoint",
+      "layout": "global/sr3d/esa/bigru/model_best.pth",
+      "url": null,
+      "access_code": null,
+      "status": "pending_upload",
+      "files": []
+    },
+    {
+      "id": "global-sr3d-esa-bert",
+      "description": "Frozen global retriever checkpoint",
+      "layout": "global/sr3d/esa/bert/model_best.pth",
+      "url": null,
+      "access_code": null,
+      "status": "pending_upload",
+      "files": []
+    },
+    {
+      "id": "global-sr3d-rcl_sgraf-bigru",
+      "description": "Frozen global retriever checkpoint",
+      "layout": "global/sr3d/rcl_sgraf/bigru/scenedepict_SGR_model_best_0.2_0.05_log_0.2.pth.tar",
+      "url": null,
+      "access_code": null,
+      "status": "pending_upload",
+      "files": []
+    },
+    {
+      "id": "global-sr3d-rcl_sgraf-bert",
+      "description": "Frozen global retriever checkpoint",
+      "layout": "global/sr3d/rcl_sgraf/bert/scenedepict_SGR_model_best_0.2_0.05_log_0.2.pth.tar",
+      "url": null,
+      "access_code": null,
+      "status": "pending_upload",
+      "files": []
+    },
+    {
+      "id": "global-sr3d-crcl-bigru",
+      "description": "Frozen global retriever checkpoint",
+      "layout": "global/sr3d/crcl/bigru/model_best.pth.tar",
+      "url": null,
+      "access_code": null,
+      "status": "pending_upload",
+      "files": []
+    },
+    {
+      "id": "global-sr3d-crcl-bert",
+      "description": "Frozen global retriever checkpoint",
+      "layout": "global/sr3d/crcl/bert/model_best.pth.tar",
+      "url": null,
+      "access_code": null,
+      "status": "pending_upload",
+      "files": []
+    },
+    {
+      "id": "global-sr3d-roma-bigru",
+      "description": "Frozen global retriever checkpoint",
+      "layout": "global/sr3d/roma/bigru/model_best.pth",
+      "url": null,
+      "access_code": null,
+      "status": "pending_upload",
+      "files": []
+    },
+    {
+      "id": "global-sr3d-roma-bert",
+      "description": "Frozen global retriever checkpoint",
+      "layout": "global/sr3d/roma/bert/model_best.pth",
+      "url": null,
+      "access_code": null,
+      "status": "pending_upload",
+      "files": []
+    },
+    {
+      "id": "global-scenedepict-vsepp-bigru",
+      "description": "Frozen global retriever checkpoint",
+      "layout": "global/scenedepict/vsepp/bigru/model_best.pth.tar",
+      "url": null,
+      "access_code": null,
+      "status": "pending_upload",
+      "files": []
+    },
+    {
+      "id": "global-scenedepict-vsepp-bert",
+      "description": "Frozen global retriever checkpoint",
+      "layout": "global/scenedepict/vsepp/bert/model_best.pth.tar",
+      "url": null,
+      "access_code": null,
+      "status": "pending_upload",
+      "files": []
+    },
+    {
+      "id": "global-scenedepict-vse_infty-bigru",
+      "description": "Frozen global retriever checkpoint",
+      "layout": "global/scenedepict/vse_infty/bigru/model_best.pth",
+      "url": null,
+      "access_code": null,
+      "status": "pending_upload",
+      "files": []
+    },
+    {
+      "id": "global-scenedepict-vse_infty-bert",
+      "description": "Frozen global retriever checkpoint",
+      "layout": "global/scenedepict/vse_infty/bert/model_best.pth",
+      "url": null,
+      "access_code": null,
+      "status": "pending_upload",
+      "files": []
+    },
+    {
+      "id": "global-scenedepict-chan-bigru",
+      "description": "Frozen global retriever checkpoint",
+      "layout": "global/scenedepict/chan/bigru/model_best.pth",
+      "url": null,
+      "access_code": null,
+      "status": "pending_upload",
+      "files": []
+    },
+    {
+      "id": "global-scenedepict-chan-bert",
+      "description": "Frozen global retriever checkpoint",
+      "layout": "global/scenedepict/chan/bert/model_best.pth",
+      "url": null,
+      "access_code": null,
+      "status": "pending_upload",
+      "files": []
+    },
+    {
+      "id": "global-scenedepict-esa-bigru",
+      "description": "Frozen global retriever checkpoint",
+      "layout": "global/scenedepict/esa/bigru/model_best.pth",
+      "url": null,
+      "access_code": null,
+      "status": "pending_upload",
+      "files": []
+    },
+    {
+      "id": "global-scenedepict-esa-bert",
+      "description": "Frozen global retriever checkpoint",
+      "layout": "global/scenedepict/esa/bert/model_best.pth",
+      "url": null,
+      "access_code": null,
+      "status": "pending_upload",
+      "files": []
+    },
+    {
+      "id": "global-scenedepict-rcl_sgraf-bigru",
+      "description": "Frozen global retriever checkpoint",
+      "layout": "global/scenedepict/rcl_sgraf/bigru/scenedepict_SGR_model_best_0.2_0.05_log_0.2.pth.tar",
+      "url": null,
+      "access_code": null,
+      "status": "pending_upload",
+      "files": []
+    },
+    {
+      "id": "global-scenedepict-rcl_sgraf-bert",
+      "description": "Frozen global retriever checkpoint",
+      "layout": "global/scenedepict/rcl_sgraf/bert/scenedepict_SGR_model_best_0.2_0.05_log_0.2.pth.tar",
+      "url": null,
+      "access_code": null,
+      "status": "pending_upload",
+      "files": []
+    },
+    {
+      "id": "global-scenedepict-crcl-bigru",
+      "description": "Frozen global retriever checkpoint",
+      "layout": "global/scenedepict/crcl/bigru/model_best.pth.tar",
+      "url": null,
+      "access_code": null,
+      "status": "pending_upload",
+      "files": []
+    },
+    {
+      "id": "global-scenedepict-crcl-bert",
+      "description": "Frozen global retriever checkpoint",
+      "layout": "global/scenedepict/crcl/bert/model_best.pth.tar",
+      "url": null,
+      "access_code": null,
+      "status": "pending_upload",
+      "files": []
+    },
+    {
+      "id": "global-scenedepict-roma-bigru",
+      "description": "Frozen global retriever checkpoint",
+      "layout": "global/scenedepict/roma/bigru/model_best.pth",
+      "url": null,
+      "access_code": null,
+      "status": "pending_upload",
+      "files": []
+    },
+    {
+      "id": "global-scenedepict-roma-bert",
+      "description": "Frozen global retriever checkpoint",
+      "layout": "global/scenedepict/roma/bert/model_best.pth",
+      "url": null,
+      "access_code": null,
+      "status": "pending_upload",
+      "files": []
+    }
+  ]
+}

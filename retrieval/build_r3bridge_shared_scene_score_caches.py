@@ -37,9 +37,18 @@ def shared_scores(
     queries = np.asarray(np.load(query_npy), dtype=np.float32)
     if len(query_rows) != len(queries):
         raise ValueError("query records and embeddings differ")
+    if queries.ndim != 2 or not np.isfinite(queries).all():
+        raise ValueError("invalid query embeddings")
+    if len({row['key'] for row in query_rows}) != len(query_rows):
+        raise ValueError("duplicate query keys")
     queries /= np.maximum(np.linalg.norm(queries, axis=1, keepdims=True), 1e-12)
     scene_rows = jsonl(scene_jsonl)
     bank = np.asarray(np.load(scene_npy), dtype=np.float32)
+    if bank.ndim != 2 or bank.shape[1] != queries.shape[1] or not np.isfinite(bank).all():
+        raise ValueError("invalid or incompatible object embeddings")
+    indices = [int(row['embedding_idx']) for row in scene_rows]
+    if len(indices) != len(set(indices)) or any(i < 0 or i >= len(bank) for i in indices):
+        raise ValueError("invalid or duplicate object embedding indices")
     bank /= np.maximum(np.linalg.norm(bank, axis=1, keepdims=True), 1e-12)
     by_scene: dict[str, list[int]] = {}
     scenes = []
@@ -71,6 +80,8 @@ def build_one(
     for query_index, (coarse, query) in enumerate(zip(coarse_rows, query_rows)):
         if str(coarse["key"]) != str(query["key"]):
             raise ValueError(f"{coarse_path}: coarse/query key mismatch")
+        if str(coarse.get("scene_id") or coarse.get("gt_scene_id") or "") != str(query.get("scene_id") or ""):
+            raise ValueError(f"{coarse_path}: ground-truth scene alignment differs")
         candidates = coarse["candidates"]
         candidate_scenes = [str(item["scene_id"]) for item in candidates]
         if len(candidates) != candidate_count or set(candidate_scenes) != set(scenes):
@@ -120,7 +131,10 @@ def build_one(
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--dataset", required=True)
+    parser.add_argument("--dataset", choices=("scanrefer", "scenedepict", "sr3d", "nr3d"), required=True)
+    parser.add_argument("--gallery-json", type=Path, required=True)
+    parser.add_argument("--method", choices=METHODS)
+    parser.add_argument("--encoder", choices=ENCODERS)
     parser.add_argument("--split", choices=("val", "test"), required=True)
     parser.add_argument("--view", choices=("full", "target"), required=True)
     parser.add_argument("--coarse-root", type=Path, required=True)
@@ -133,6 +147,14 @@ def main() -> None:
     query_rows, scenes, scores = shared_scores(
         args.scene_jsonl, args.scene_npy, args.query_jsonl, args.query_npy
     )
+    gallery = json.loads(args.gallery_json.read_text())
+    if not gallery or len(gallery) != len(set(gallery)) or set(gallery) != set(scenes):
+        raise ValueError("object bank must cover exactly the declared gallery; empty scenes are not silently dropped")
+    gallery_out = args.output_root / "galleries" / args.dataset / f"{args.split}.json"
+    gallery_out.parent.mkdir(parents=True, exist_ok=True)
+    if gallery_out.exists() and json.loads(gallery_out.read_text()) != gallery:
+        raise ValueError("existing gallery differs")
+    gallery_out.write_text(json.dumps(gallery, indent=2)+"\n")
     shared_path = (
         args.output_root
         / "shared_scores"
@@ -143,8 +165,8 @@ def main() -> None:
     shared_path.parent.mkdir(parents=True, exist_ok=True)
     np.save(shared_path, scores)
     records = []
-    for method in METHODS:
-        for encoder in ENCODERS:
+    for method in ([args.method] if args.method else METHODS):
+        for encoder in ([args.encoder] if args.encoder else ENCODERS):
             coarse = (
                 args.coarse_root
                 / args.dataset

@@ -1,0 +1,10 @@
+ObjBridge original method release tooling
+Copyright 2026 ObjBridge contributors
+
+Includes modified source from the research Cross-Modality-Learning workspace.
+File origins and hashes: docs/SOURCE_MANIFEST.json.
+ESA, VSE++, and VSE-Infinity retain the MIT notices in their source directories.
+OneFormer3D's export overlay retains its MIT license and MMDetection3D's
+Apache-2.0 ancestry notice. Modifications: external root binding and instance
+export integration. No upstream trademark or model/data license is granted.
+See docs/THIRD_PARTY.md for separately fetched dependencies.

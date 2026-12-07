@@ -20,7 +20,7 @@ class PromptSpec:
     user_template: str
 
 
-def _sha256(text: str) -> str:
+def _sha256(text: str) -> str:  
     return hashlib.sha256(text.encode("utf-8")).hexdigest()
 
 

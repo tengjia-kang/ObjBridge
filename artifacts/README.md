@@ -1,6 +1,3 @@
-# Local artifact bundle
+# External resources / 外部资源
 
-The Level-1 artifact bundle is intentionally stored outside the Git repository.
-Set `OBJBRIDGE_ARTIFACTS` to its directory before running the reproduction
-script. The bundle contains score caches and manifests, not raw benchmark data,
-third-party model weights, or training checkpoints.
+Payload files are not bundled. See [resource guide](../docs/ASSETS.md) / [中文](../docs/ASSETS.zh-CN.md). Cloud links and exact file inventories are in `artifacts/resources.json`. Put large local payloads under this directory’s ignored `payload/` subdirectory or outside this repository.
