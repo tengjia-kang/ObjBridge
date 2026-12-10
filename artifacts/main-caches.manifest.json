@@ -1,0 +1,966 @@
+{
+  "schema_version": 1,
+  "protocol": "scene_disjoint_v2_nr3d_fixed",
+  "files": [
+    {
+      "path": "caches/nr3d/chan/bert/test_full.jsonl",
+      "sha256": "6944731befe3e93aef13d9d562343311baabfacb9aaf6be2445a48b6e0086364"
+    },
+    {
+      "path": "caches/nr3d/chan/bert/test_target.jsonl",
+      "sha256": "dd4832d738e1a1755b89997713bcc08fc1f964d5588355632065c5a3d9ff4721"
+    },
+    {
+      "path": "caches/nr3d/chan/bert/val_full.jsonl",
+      "sha256": "e29d5568abd28da85b45243b07491a99105f424f3002c98a7e64284fcbe11d38"
+    },
+    {
+      "path": "caches/nr3d/chan/bert/val_target.jsonl",
+      "sha256": "9581c89d1af29fdc4e84660c56bd5f581391b2380b961a7f34b12680f452d45e"
+    },
+    {
+      "path": "caches/nr3d/chan/bigru/test_full.jsonl",
+      "sha256": "b7bda6e07afae82b87ecef4f007f5a32bdfa7e07aae0581812bd14fcf518c8cd"
+    },
+    {
+      "path": "caches/nr3d/chan/bigru/test_target.jsonl",
+      "sha256": "81f5c3b621243dc7d7e117630f8fe03ab1b0da11ee465a1d12b6b957f02e849f"
+    },
+    {
+      "path": "caches/nr3d/chan/bigru/val_full.jsonl",
+      "sha256": "f915ed2bd3fd1fa5c4e8b34e4934cea7964e07e300514950bfb998306c842515"
+    },
+    {
+      "path": "caches/nr3d/chan/bigru/val_target.jsonl",
+      "sha256": "9d66f130167d752fbc97f795382aae922420a29bce8ebe0dce568b17b03a5f36"
+    },
+    {
+      "path": "caches/nr3d/crcl/bert/test_full.jsonl",
+      "sha256": "66011fce1641293c9931ed2f036f1c4f249579b924d8f6ebbba1be7d3f727fa0"
+    },
+    {
+      "path": "caches/nr3d/crcl/bert/test_target.jsonl",
+      "sha256": "48f393cf0b90be4419e5d6ecf13c081e6eff48e31813fc4632fa5c60feef0657"
+    },
+    {
+      "path": "caches/nr3d/crcl/bert/val_full.jsonl",
+      "sha256": "78d436118fb0640c9d123490ad781131a2642bb9e89e364c884e2c7dd3337cc3"
+    },
+    {
+      "path": "caches/nr3d/crcl/bert/val_target.jsonl",
+      "sha256": "d69f397a16641725d9948e3b0aac51b41557e8b0ae607419ac8e9c2f6a9dd74c"
+    },
+    {
+      "path": "caches/nr3d/crcl/bigru/test_full.jsonl",
+      "sha256": "74b691f9c4ba1990010d724039d694f2c157bc2ffe3308ffb809b4d803cec4a5"
+    },
+    {
+      "path": "caches/nr3d/crcl/bigru/test_target.jsonl",
+      "sha256": "b8b17dd15624869a47661b1e7ff8fa521b729a13abc9bf3434272f17f8205752"
+    },
+    {
+      "path": "caches/nr3d/crcl/bigru/val_full.jsonl",
+      "sha256": "94b2b0c1b1394b968b0f91d8ffecc7d83fcc57ea7cc146ebf89502a8450e206e"
+    },
+    {
+      "path": "caches/nr3d/crcl/bigru/val_target.jsonl",
+      "sha256": "885751ae3188392c511978026998c8e45c0c7aa3ac88511794b960f322a4ce12"
+    },
+    {
+      "path": "caches/nr3d/esa/bert/test_full.jsonl",
+      "sha256": "64985a2b6ec8845475669387b51b2fb0f8b81e450f08881dc996bd66de1c1300"
+    },
+    {
+      "path": "caches/nr3d/esa/bert/test_target.jsonl",
+      "sha256": "3f23fcfa3c7147ed629fd2b5a3e6589d4c4f1fd91b47f00cbb3213baaa00e1fe"
+    },
+    {
+      "path": "caches/nr3d/esa/bert/val_full.jsonl",
+      "sha256": "c04da3d654923f70a747a79c80a4bd6203e09ecd20fafa52096b90e90762afda"
+    },
+    {
+      "path": "caches/nr3d/esa/bert/val_target.jsonl",
+      "sha256": "1001a157ea3e2cdf8096b37e29ada3be725a5f07b97302c984cdf8e32246047b"
+    },
+    {
+      "path": "caches/nr3d/esa/bigru/test_full.jsonl",
+      "sha256": "b210a9ceed8d2760027507040f8f61f5871deb1c486c1201f0c0a5c2d0b03769"
+    },
+    {
+      "path": "caches/nr3d/esa/bigru/test_target.jsonl",
+      "sha256": "6d44f731b56579645562d3165d9a5f2a5bfdcc1055947b4574c5766d26cd77ff"
+    },
+    {
+      "path": "caches/nr3d/esa/bigru/val_full.jsonl",
+      "sha256": "6f542bfbce00cbb0ca381c1fe6bfc8091689c516759982346cf9a75ea4e75d3e"
+    },
+    {
+      "path": "caches/nr3d/esa/bigru/val_target.jsonl",
+      "sha256": "610202cb3720516294e2154538e71bb8bd885940ff5e5c276fb826e355344dec"
+    },
+    {
+      "path": "caches/nr3d/rcl_sgraf/bert/test_full.jsonl",
+      "sha256": "9ccd094883bdbcd8bbac981035ed2d2f71fad1f9e78a6c42aa03bb5c356f0a91"
+    },
+    {
+      "path": "caches/nr3d/rcl_sgraf/bert/test_target.jsonl",
+      "sha256": "1ea4306afd74460616c3d247a4b56574bcc0aedb83afb72b6937a8ccb797f261"
+    },
+    {
+      "path": "caches/nr3d/rcl_sgraf/bert/val_full.jsonl",
+      "sha256": "ecbcde532655a0ce48b2137021c4ff028b5640f6dab4a4e74a18837ffb060c17"
+    },
+    {
+      "path": "caches/nr3d/rcl_sgraf/bert/val_target.jsonl",
+      "sha256": "8b43c020ccf18b3f33eb1b8040494d4108ee6debf80f8d18c6eef3e859888813"
+    },
+    {
+      "path": "caches/nr3d/rcl_sgraf/bigru/test_full.jsonl",
+      "sha256": "7df5abdf760aa91cfa40bbce02acf048c89f07e830885d70acbc5a18c25b40f1"
+    },
+    {
+      "path": "caches/nr3d/rcl_sgraf/bigru/test_target.jsonl",
+      "sha256": "fda6fd2ceb0661ce6e2bdc53b65494d7726db3ff78bd4e4cd5c08b37d679dd8f"
+    },
+    {
+      "path": "caches/nr3d/rcl_sgraf/bigru/val_full.jsonl",
+      "sha256": "8d279fbc87250447473b7973d31acd58997be0640dcca00456f110bbe1167d72"
+    },
+    {
+      "path": "caches/nr3d/rcl_sgraf/bigru/val_target.jsonl",
+      "sha256": "63799a3c110520166625200da63080708f77b63efdca0bd4eefe424948e84793"
+    },
+    {
+      "path": "caches/nr3d/roma/bert/test_full.jsonl",
+      "sha256": "80293c1b3215de195c9441dced88c2882324a5e7ba021d80fd7734df44a49c99"
+    },
+    {
+      "path": "caches/nr3d/roma/bert/test_target.jsonl",
+      "sha256": "23c0ea5b26ffbb68395c19e0ac7b324964eb6f71cfc19c3b3e57ebb1bef1a378"
+    },
+    {
+      "path": "caches/nr3d/roma/bert/val_full.jsonl",
+      "sha256": "ee7ba83cbd701a5f235f07d973be5aac032063739b491bfaa99775129e7bb746"
+    },
+    {
+      "path": "caches/nr3d/roma/bert/val_target.jsonl",
+      "sha256": "cc02aff90f07bf39f8f63f07e75e30b93f1571b325bbb3d2dfd58e1189bb6353"
+    },
+    {
+      "path": "caches/nr3d/roma/bigru/test_full.jsonl",
+      "sha256": "bea1b343a4322a147f729b4282f69443f39d715738993100d3872a7be1060394"
+    },
+    {
+      "path": "caches/nr3d/roma/bigru/test_target.jsonl",
+      "sha256": "f4c88a942cb8083a77fd958d4066d167ce56f7c0fba645f04ba734557b4109de"
+    },
+    {
+      "path": "caches/nr3d/roma/bigru/val_full.jsonl",
+      "sha256": "79dcbdb4cc8e68350f89ddc688fd5bf1c926d51e175789f65dbed3ab90ca7e95"
+    },
+    {
+      "path": "caches/nr3d/roma/bigru/val_target.jsonl",
+      "sha256": "efadcdc8b8331b0032d0631b3a670ee7465f45822ec7ab45945a94b5528c96db"
+    },
+    {
+      "path": "caches/nr3d/vse_infty/bert/test_full.jsonl",
+      "sha256": "dc38b5cf8a0096950daf68e46c8168494bc101e22e9270288506d1064c74b3a7"
+    },
+    {
+      "path": "caches/nr3d/vse_infty/bert/test_target.jsonl",
+      "sha256": "b69fc063e0ef9e3b9cd270cb9eb0fe22f7cc9b0e89f27136ba6873fd9625a60f"
+    },
+    {
+      "path": "caches/nr3d/vse_infty/bert/val_full.jsonl",
+      "sha256": "d74955218e84a3fcef0b242c9023fe4a20c382d62519d122a49035812cf41d83"
+    },
+    {
+      "path": "caches/nr3d/vse_infty/bert/val_target.jsonl",
+      "sha256": "4e26b253e6f1120cb95d409acdefd5bba59192a745c7d3b23aa7ba0486036c2b"
+    },
+    {
+      "path": "caches/nr3d/vse_infty/bigru/test_full.jsonl",
+      "sha256": "d56d74e412248c7d9f1fde6281e9b332b5f8ddd410e7055ffdb9f74b8183587e"
+    },
+    {
+      "path": "caches/nr3d/vse_infty/bigru/test_target.jsonl",
+      "sha256": "1df90733366285ebfed6b1c8ec8c66b1a0f5b44321a148c59af033eb70eca4cf"
+    },
+    {
+      "path": "caches/nr3d/vse_infty/bigru/val_full.jsonl",
+      "sha256": "ecc0439348a7c1b6c7d6889b259412d9765fc432b73cbc2b3e0def2def4afd93"
+    },
+    {
+      "path": "caches/nr3d/vse_infty/bigru/val_target.jsonl",
+      "sha256": "b0753ba728e06f6d8266b13a390a98bc9e2c4dce4c9f22f37a6a287e27198d74"
+    },
+    {
+      "path": "caches/nr3d/vsepp/bert/test_full.jsonl",
+      "sha256": "6118129054b965f469aa1f07b13f1e32289329480e7aa7167dce162c8d2a77e9"
+    },
+    {
+      "path": "caches/nr3d/vsepp/bert/test_target.jsonl",
+      "sha256": "4831cb975d5338efe62b2dd6e9af0bd7d3a36db4dc81a2a6b3ff8b06bf3dfac0"
+    },
+    {
+      "path": "caches/nr3d/vsepp/bert/val_full.jsonl",
+      "sha256": "eae7dd64e9363b6926dab5c95c7249bc7c465d08ddbf469029db2a62859240b7"
+    },
+    {
+      "path": "caches/nr3d/vsepp/bert/val_target.jsonl",
+      "sha256": "1dba8e3f26df22f3c5b96d42cd4a7b433f4d0b7fb2d82f275815c152b52407a3"
+    },
+    {
+      "path": "caches/nr3d/vsepp/bigru/test_full.jsonl",
+      "sha256": "ab13077d342c8d12e07a3691c8f230c157d234ab25939c1960544cbc097fe764"
+    },
+    {
+      "path": "caches/nr3d/vsepp/bigru/test_target.jsonl",
+      "sha256": "86c47737c71a16e5375bd20f7a661b98b35e0a4a152a07866bae331db8251b78"
+    },
+    {
+      "path": "caches/nr3d/vsepp/bigru/val_full.jsonl",
+      "sha256": "643b72580d4ad6afbfd038eeaf792edf0230d8474a629164d20f5422929fe1d2"
+    },
+    {
+      "path": "caches/nr3d/vsepp/bigru/val_target.jsonl",
+      "sha256": "9c3ea5aa964fab251a49e1f764d3e6a8a32822e14b188c7f49394bf1a1133c62"
+    },
+    {
+      "path": "caches/scanrefer/chan/bert/test_full.jsonl",
+      "sha256": "ea6ca59c04bb8419500d03b6b07ab16bafd7707cc1d72c59fa35eb16ec0f4b78"
+    },
+    {
+      "path": "caches/scanrefer/chan/bert/test_target.jsonl",
+      "sha256": "7e50c5c5917f61469397cd21e144025f9f2669083d118277c0e54aad3b19e8ec"
+    },
+    {
+      "path": "caches/scanrefer/chan/bert/val_full.jsonl",
+      "sha256": "8bf317dbad564fa4292b5172b540df136128122b49c75128e725780b2d63b6c1"
+    },
+    {
+      "path": "caches/scanrefer/chan/bert/val_target.jsonl",
+      "sha256": "30017356b5fe9618f80777459a1831195f18a7b4c973afb2278535a19aa29621"
+    },
+    {
+      "path": "caches/scanrefer/chan/bigru/test_full.jsonl",
+      "sha256": "c152c98cdb0a5aaf72b13bb96a5027982975009eda66be0e6d349471091923fa"
+    },
+    {
+      "path": "caches/scanrefer/chan/bigru/test_target.jsonl",
+      "sha256": "eca212df169c121ca567e9f12c7c3dc4e119b7b9926cdb015cdccc2fc9d3909a"
+    },
+    {
+      "path": "caches/scanrefer/chan/bigru/val_full.jsonl",
+      "sha256": "9a022b31198160425085157b14c352f62e79c687e61c0bdd99a42afbb2119c4d"
+    },
+    {
+      "path": "caches/scanrefer/chan/bigru/val_target.jsonl",
+      "sha256": "630021b53d27e4ec8ea0fa00527dd938f3dea5c06e2f515d03dafa449b9d3816"
+    },
+    {
+      "path": "caches/scanrefer/crcl/bert/test_full.jsonl",
+      "sha256": "26debc58e35ad62fb9fbfae4d6c6023122a0eea8f3c6f20e8ab288b5fc6058f4"
+    },
+    {
+      "path": "caches/scanrefer/crcl/bert/test_target.jsonl",
+      "sha256": "cf6b0d1446bda09fcdc4ac6ebc34ded6fdfcace66f3b78584781b91873feb233"
+    },
+    {
+      "path": "caches/scanrefer/crcl/bert/val_full.jsonl",
+      "sha256": "6be56644eff40826fd73738c18180ac02d8a5a080b1de1a97dd160d85f457994"
+    },
+    {
+      "path": "caches/scanrefer/crcl/bert/val_target.jsonl",
+      "sha256": "6a5c6c9069e93616286f7837655bf68bb6c1d105e09740ecc0547c88d67ad019"
+    },
+    {
+      "path": "caches/scanrefer/crcl/bigru/test_full.jsonl",
+      "sha256": "e34686c336b4ec2db489ef40827944ecda7e42964fdda72415fd694034a5a566"
+    },
+    {
+      "path": "caches/scanrefer/crcl/bigru/test_target.jsonl",
+      "sha256": "6ebf4c2283804a30aa158363ca8860bd91fa66d3333aa66bffd63db8b6b28b07"
+    },
+    {
+      "path": "caches/scanrefer/crcl/bigru/val_full.jsonl",
+      "sha256": "697d9743b11b1ecce57aeaabcedd7d2251a57b1650726976efe629e2bc6b729a"
+    },
+    {
+      "path": "caches/scanrefer/crcl/bigru/val_target.jsonl",
+      "sha256": "366a2549c38554f2ef9717e12e526bad525083d970cee54cf1e85f4689e21e79"
+    },
+    {
+      "path": "caches/scanrefer/esa/bert/test_full.jsonl",
+      "sha256": "64122927253e98159919987fa16347c261d98edd0208aa25191e27ee78ee53ce"
+    },
+    {
+      "path": "caches/scanrefer/esa/bert/test_target.jsonl",
+      "sha256": "7761bd0be513f378c7c8e7e5a11b9290639ccff80f38a808ce63ab6b1eb3ee76"
+    },
+    {
+      "path": "caches/scanrefer/esa/bert/val_full.jsonl",
+      "sha256": "a9cd7e0961e511cb4c535bc4a7503d363a5a027aa21b08a6792772b78221978e"
+    },
+    {
+      "path": "caches/scanrefer/esa/bert/val_target.jsonl",
+      "sha256": "e1f1a647ff8441e939f888901c5962082741b23e871d47c7b37ebd270d0de0fd"
+    },
+    {
+      "path": "caches/scanrefer/esa/bigru/test_full.jsonl",
+      "sha256": "a21e9c5879e506f37bae76260cac6ef56dc5009a7beb1774a0a952423ee80fb2"
+    },
+    {
+      "path": "caches/scanrefer/esa/bigru/test_target.jsonl",
+      "sha256": "fb276ca6c1ce399f7cd858057ab410f41187bf67de1444f19af317ae04ac30cf"
+    },
+    {
+      "path": "caches/scanrefer/esa/bigru/val_full.jsonl",
+      "sha256": "ddee7102a9b2ea5fc517eb6d33d633e2c03aba7fbb1f197f55669dd403ffdcf8"
+    },
+    {
+      "path": "caches/scanrefer/esa/bigru/val_target.jsonl",
+      "sha256": "674c28b07e8c3981ae6ac25f5b2d891a2507778e7ebdeaa6f5c85b06cf5cc792"
+    },
+    {
+      "path": "caches/scanrefer/rcl_sgraf/bert/test_full.jsonl",
+      "sha256": "4c5ea127956dd7c1db099e3533bdb9b310b8240d4eaef32a474334851c2f81e9"
+    },
+    {
+      "path": "caches/scanrefer/rcl_sgraf/bert/test_target.jsonl",
+      "sha256": "7647d7ca47993497dda103a7e7faf633e4d9e27ecb0ae30f3a7faa9ccca693a1"
+    },
+    {
+      "path": "caches/scanrefer/rcl_sgraf/bert/val_full.jsonl",
+      "sha256": "26e390c9a09ac27577391ca8d6e0e3fee097a6ce65c9d754629a01a8954b0e58"
+    },
+    {
+      "path": "caches/scanrefer/rcl_sgraf/bert/val_target.jsonl",
+      "sha256": "1989f0bc97f3ae8497956754bf0c6fc6f59d4bc6b09c7839c4c84c603c04be8c"
+    },
+    {
+      "path": "caches/scanrefer/rcl_sgraf/bigru/test_full.jsonl",
+      "sha256": "08c67a5466f5ac825df797fb4cc3b32e57fa6e34590e7ca19060f3c93d9c8bab"
+    },
+    {
+      "path": "caches/scanrefer/rcl_sgraf/bigru/test_target.jsonl",
+      "sha256": "3f9f93c86a2885f55d00fe9193eabb6db1ef57083331fe447ffd8d3b88849fb6"
+    },
+    {
+      "path": "caches/scanrefer/rcl_sgraf/bigru/val_full.jsonl",
+      "sha256": "31d542e88767fbb9b71f9ff9b918c60eb17412710e58a601edfc47fcf7221585"
+    },
+    {
+      "path": "caches/scanrefer/rcl_sgraf/bigru/val_target.jsonl",
+      "sha256": "7f5dbc347cc52227f52e37ab04ea8c196740be0077379c1f429aed6506cbe077"
+    },
+    {
+      "path": "caches/scanrefer/roma/bert/test_full.jsonl",
+      "sha256": "510a4870a5d71461976239603faa7908549ade0ed8309c3368d4c418a6df57f4"
+    },
+    {
+      "path": "caches/scanrefer/roma/bert/test_target.jsonl",
+      "sha256": "d5d7c409bed9883a76a484858bb9c3410010a83e3e0bfa4cc4ed94d8186f95d2"
+    },
+    {
+      "path": "caches/scanrefer/roma/bert/val_full.jsonl",
+      "sha256": "6c7a62a0ae551fb42dacf4af612cd12fe3ac30ad101158bdea5429200a636282"
+    },
+    {
+      "path": "caches/scanrefer/roma/bert/val_target.jsonl",
+      "sha256": "c3bf6ee650e9ef62a9eac895b1d24a0ef3b610c8deacd095579df7f7f447df0d"
+    },
+    {
+      "path": "caches/scanrefer/roma/bigru/test_full.jsonl",
+      "sha256": "4e07855b1ea416d7ce492ced77477352ce61ef4ede06f19fbceffa0a74977072"
+    },
+    {
+      "path": "caches/scanrefer/roma/bigru/test_target.jsonl",
+      "sha256": "c6bfab0639789f11a8ea9fc6e385e00197af81cb8c5049e763d80df70dbb9629"
+    },
+    {
+      "path": "caches/scanrefer/roma/bigru/val_full.jsonl",
+      "sha256": "edf653339ffe8934d9bfe8d8a4cfba621b7bb75bffe22027fedfdd10427412d4"
+    },
+    {
+      "path": "caches/scanrefer/roma/bigru/val_target.jsonl",
+      "sha256": "58678d8703c737336d06fe34b43f949d31c4984c0291d81b3e451ace9620abc6"
+    },
+    {
+      "path": "caches/scanrefer/vse_infty/bert/test_full.jsonl",
+      "sha256": "6e6fe712a00c4405a6c74543125da8d147074032323491a598c7384815d33896"
+    },
+    {
+      "path": "caches/scanrefer/vse_infty/bert/test_target.jsonl",
+      "sha256": "8b24ccbed2cdb2933206aa4fba33e857bfc5c50fafaf6dffd36bc03a232de6b0"
+    },
+    {
+      "path": "caches/scanrefer/vse_infty/bert/val_full.jsonl",
+      "sha256": "ba1b67975c78165bf8789237691e8a09c45fec606867651a543a95538cbe6c39"
+    },
+    {
+      "path": "caches/scanrefer/vse_infty/bert/val_target.jsonl",
+      "sha256": "a2bfd14b191be4bbb6ed3780ac99d2698f3805de2f00e566942f175b855bdba8"
+    },
+    {
+      "path": "caches/scanrefer/vse_infty/bigru/test_full.jsonl",
+      "sha256": "eb129fbe0197e6ef57b1bcc85b7e53fc25b94dbeef3197d2f3db7e6a30787323"
+    },
+    {
+      "path": "caches/scanrefer/vse_infty/bigru/test_target.jsonl",
+      "sha256": "5160a3b99a717871abae783e7ddd77f27f1b52493456b594df56b489cdadb73e"
+    },
+    {
+      "path": "caches/scanrefer/vse_infty/bigru/val_full.jsonl",
+      "sha256": "e285c3d7f935e073a197b8239c93b25b8994c2c49da2c67df6fd047c6b130789"
+    },
+    {
+      "path": "caches/scanrefer/vse_infty/bigru/val_target.jsonl",
+      "sha256": "6f6905f829bdb9abd4f2cd6270db72e544326b13ea7c379281d57bf8b3690df2"
+    },
+    {
+      "path": "caches/scanrefer/vsepp/bert/test_full.jsonl",
+      "sha256": "bc96093f347bb114e39bbfaf17f74cea40235403da6e6ec5201d9fd2b2720300"
+    },
+    {
+      "path": "caches/scanrefer/vsepp/bert/test_target.jsonl",
+      "sha256": "b9c5b9a432bbb5f62375113ac3d2906aae704ed2debd71e310c783e9cf8fb825"
+    },
+    {
+      "path": "caches/scanrefer/vsepp/bert/val_full.jsonl",
+      "sha256": "18615a5bc6db3a371f11f58d27aebd13d7a462faf0642938c527ba2056ed3bf1"
+    },
+    {
+      "path": "caches/scanrefer/vsepp/bert/val_target.jsonl",
+      "sha256": "dc009f872310af5325703bc09a513636b7e025b44d62bd602357265ff462c2fb"
+    },
+    {
+      "path": "caches/scanrefer/vsepp/bigru/test_full.jsonl",
+      "sha256": "e80d03d5e28b371cf9fe656982b37032457d8e1bdd7d1131fd857ef897edf856"
+    },
+    {
+      "path": "caches/scanrefer/vsepp/bigru/test_target.jsonl",
+      "sha256": "38e37aa4d6e73def4f9da621b0dc1f5d94eb350b1acbc7f4b988435217ec406e"
+    },
+    {
+      "path": "caches/scanrefer/vsepp/bigru/val_full.jsonl",
+      "sha256": "2fb54d753d7ead3c754d8750af1e5f03dcb560f90d25efe28ced9e87918b09c5"
+    },
+    {
+      "path": "caches/scanrefer/vsepp/bigru/val_target.jsonl",
+      "sha256": "a87358264559d5fb5df97a6ab1d461ce4f87660fe42525a560b2ae72f518e705"
+    },
+    {
+      "path": "caches/scenedepict/chan/bert/test_full.jsonl",
+      "sha256": "830382db64a915ec8f23a8791204a016ab12b1d9f10e3899e9114907958ec059"
+    },
+    {
+      "path": "caches/scenedepict/chan/bert/test_target.jsonl",
+      "sha256": "496480bb7a8acb223b0a24a740209ccb7b9a21d8f0a0cad54f1d223234f32ada"
+    },
+    {
+      "path": "caches/scenedepict/chan/bert/val_full.jsonl",
+      "sha256": "3d317297148b3ea11f65206205138256cda43491da835e913b96f619c0798e87"
+    },
+    {
+      "path": "caches/scenedepict/chan/bert/val_target.jsonl",
+      "sha256": "8421cf02699dd888ede8f74e930cfa3c8adc6b33d1b536371bf3c2a7d79c90b2"
+    },
+    {
+      "path": "caches/scenedepict/chan/bigru/test_full.jsonl",
+      "sha256": "8a66128b15195edb3873953e81bb51418fda3b834d8bf942c70d866802f207d5"
+    },
+    {
+      "path": "caches/scenedepict/chan/bigru/test_target.jsonl",
+      "sha256": "c931b04470d16edb404ab7576a5852809679d5b93bd2e52ca270a21b563a9e38"
+    },
+    {
+      "path": "caches/scenedepict/chan/bigru/val_full.jsonl",
+      "sha256": "3f25a62b7725f7346d11e8c6eb872560ef9cc939dbbaebc079e56ce66e8d924a"
+    },
+    {
+      "path": "caches/scenedepict/chan/bigru/val_target.jsonl",
+      "sha256": "417376222db3e7ecc24f8e03485b9f49bd092a8e9dac60685d7d4479850f86d8"
+    },
+    {
+      "path": "caches/scenedepict/crcl/bert/test_full.jsonl",
+      "sha256": "ddcf9353daec4e17046c33941da52d90d9b4c429ae16fc7cff20a8b5f5715d49"
+    },
+    {
+      "path": "caches/scenedepict/crcl/bert/test_target.jsonl",
+      "sha256": "46a65aca88d83ccd630202706f07e79cd660cf25616c8b3cb401df6f4723b262"
+    },
+    {
+      "path": "caches/scenedepict/crcl/bert/val_full.jsonl",
+      "sha256": "7ea8deb16a59cbfd2ef039e02235d2425810531de6dfead4df1a8c2c4c56ec89"
+    },
+    {
+      "path": "caches/scenedepict/crcl/bert/val_target.jsonl",
+      "sha256": "9e796e4b54c650ce0e21c719dd611027f7eb9ef4cc25d714344bf0d098751aaf"
+    },
+    {
+      "path": "caches/scenedepict/crcl/bigru/test_full.jsonl",
+      "sha256": "4469aed0bf76ff6980470f2a6cd502dc1267384f870c99b503715fcbbaea9f61"
+    },
+    {
+      "path": "caches/scenedepict/crcl/bigru/test_target.jsonl",
+      "sha256": "84cc70bed318e3ddafabb22380215849315756aa424122eefb1ac7fc6646b2f2"
+    },
+    {
+      "path": "caches/scenedepict/crcl/bigru/val_full.jsonl",
+      "sha256": "52f73c2c1df506c3bbf7cc32032f1915689179aa2101e76c901a82190a902131"
+    },
+    {
+      "path": "caches/scenedepict/crcl/bigru/val_target.jsonl",
+      "sha256": "36ae9d7c80038f30ced3798fd885cb9d0c52640cb7b453f8d69f42358a2b14a8"
+    },
+    {
+      "path": "caches/scenedepict/esa/bert/test_full.jsonl",
+      "sha256": "4d22797d8be7b9e8a0b0cb2e07b3a37f40f840f6c061116c427dae9085a7aee8"
+    },
+    {
+      "path": "caches/scenedepict/esa/bert/test_target.jsonl",
+      "sha256": "39d55819af088dbc8778a639c63e95b97d6d8ac5837dea0d2b861dc7cd998949"
+    },
+    {
+      "path": "caches/scenedepict/esa/bert/val_full.jsonl",
+      "sha256": "ccbc4b4f26c05e21464d883ad4896c9477c70be79fbe587ccb118144e4ab8bd6"
+    },
+    {
+      "path": "caches/scenedepict/esa/bert/val_target.jsonl",
+      "sha256": "ea017343f00c6da27e2c3c15b6b17412952d5086ec0d370108317160ed312590"
+    },
+    {
+      "path": "caches/scenedepict/esa/bigru/test_full.jsonl",
+      "sha256": "d53526e255c3460430673015cc68e947f8f32195683eb35694593bb32769ee58"
+    },
+    {
+      "path": "caches/scenedepict/esa/bigru/test_target.jsonl",
+      "sha256": "99bc410ca8d5cd5f384d0f57b34b7dc53d3951124bad8e7cf7f2bf6931c1f634"
+    },
+    {
+      "path": "caches/scenedepict/esa/bigru/val_full.jsonl",
+      "sha256": "5b3aba265db442df3c912c56daf08877a9bf9be1e6bd3ec7df1f23685daaa213"
+    },
+    {
+      "path": "caches/scenedepict/esa/bigru/val_target.jsonl",
+      "sha256": "93856d0f5bb5db4d2efbcbeccc866a87946b14f278a718529606cd2cd5fcf4e6"
+    },
+    {
+      "path": "caches/scenedepict/rcl_sgraf/bert/test_full.jsonl",
+      "sha256": "fb16052717207e657719db2bbe3b27f5b94ea8479211d99f74742e628925a46f"
+    },
+    {
+      "path": "caches/scenedepict/rcl_sgraf/bert/test_target.jsonl",
+      "sha256": "a6c919a43cce08a8b8f7b4c1892d304e920096efce53baa7920bfaebb29314b3"
+    },
+    {
+      "path": "caches/scenedepict/rcl_sgraf/bert/val_full.jsonl",
+      "sha256": "3927f1f1004485f908d0fc472e8fc785f5a070b0042aab689e4eb29d3fb96a7b"
+    },
+    {
+      "path": "caches/scenedepict/rcl_sgraf/bert/val_target.jsonl",
+      "sha256": "452efaea56f05be4677d202d3f07357efcfc6cff617a40f19fd2f4d2f8274b65"
+    },
+    {
+      "path": "caches/scenedepict/rcl_sgraf/bigru/test_full.jsonl",
+      "sha256": "231fd0688539c902e321d9bca72c3f5c9212e02d222c1b2bdf89f027c7844bfc"
+    },
+    {
+      "path": "caches/scenedepict/rcl_sgraf/bigru/test_target.jsonl",
+      "sha256": "cbfbebe3b16e8b1ac94e0e5273230e88434c3c00f9ed146a66f565aa10b46604"
+    },
+    {
+      "path": "caches/scenedepict/rcl_sgraf/bigru/val_full.jsonl",
+      "sha256": "31f32603be4b45e81154cdf94859451fee656f7ab14f1300eaf209676d921eaa"
+    },
+    {
+      "path": "caches/scenedepict/rcl_sgraf/bigru/val_target.jsonl",
+      "sha256": "f9e244be069842009577a2b2f7ccc081d10805013008546d10159ceefc5fe3d2"
+    },
+    {
+      "path": "caches/scenedepict/roma/bert/test_full.jsonl",
+      "sha256": "d44d6f13f6fae7f74d0ba27c1ff585baf53d4ad30a6bd65f65b5212268c25b12"
+    },
+    {
+      "path": "caches/scenedepict/roma/bert/test_target.jsonl",
+      "sha256": "fdcb24e445ff050400eea4f9e85993a57e9341029d43119b07cddf39e5fafd2b"
+    },
+    {
+      "path": "caches/scenedepict/roma/bert/val_full.jsonl",
+      "sha256": "ae160222a22b2f52f9789fdc97c76b78e7b3b060e9c712c4ada2f982351d65c1"
+    },
+    {
+      "path": "caches/scenedepict/roma/bert/val_target.jsonl",
+      "sha256": "fe8f7f1ab5ab2323894d356bcbf24a6ae588f787482fc256d5c188c73918e582"
+    },
+    {
+      "path": "caches/scenedepict/roma/bigru/test_full.jsonl",
+      "sha256": "46d00c0d7fc83372e0255c3d362cb0cedbb2713cfccf357f3f3a1a03d62b55df"
+    },
+    {
+      "path": "caches/scenedepict/roma/bigru/test_target.jsonl",
+      "sha256": "3271948b29c33d3b5d209a04843cb2d1c0cedf8f49decf52b6076a625bba1abe"
+    },
+    {
+      "path": "caches/scenedepict/roma/bigru/val_full.jsonl",
+      "sha256": "73762fbe7f4acffdcd9ddb3a1f24583b03eb198a4e70208cfb7df468fbddfd43"
+    },
+    {
+      "path": "caches/scenedepict/roma/bigru/val_target.jsonl",
+      "sha256": "b5f3f8c6de233d6cfd8516b309ccb9ab6fb7dc195cfaf82ffb5a4ecc48ab934b"
+    },
+    {
+      "path": "caches/scenedepict/vse_infty/bert/test_full.jsonl",
+      "sha256": "edeacecacc19277dc801eb0eface233ce48d9eb827d970288a7f3fd02825ba23"
+    },
+    {
+      "path": "caches/scenedepict/vse_infty/bert/test_target.jsonl",
+      "sha256": "d0380fc5a18005665af923631e4aac3006bc68519e80cb84b65dcc037bfd4c9f"
+    },
+    {
+      "path": "caches/scenedepict/vse_infty/bert/val_full.jsonl",
+      "sha256": "21de97d030439629e2734445055786b66bc848b9b1a838a2aa788c27b0a3d0f4"
+    },
+    {
+      "path": "caches/scenedepict/vse_infty/bert/val_target.jsonl",
+      "sha256": "0ef50cebd936896c590517dcd290d9c86b95b10ad6e64ed9928cf9f1838e9814"
+    },
+    {
+      "path": "caches/scenedepict/vse_infty/bigru/test_full.jsonl",
+      "sha256": "a5ea2b977e28beb79ef925ac5557df33e206bdadeef8021546351c0edd7ec57d"
+    },
+    {
+      "path": "caches/scenedepict/vse_infty/bigru/test_target.jsonl",
+      "sha256": "0caee5ebbe65ee85cd636db677c2ae447707ed27362b2c10eaeae15fa0c15d43"
+    },
+    {
+      "path": "caches/scenedepict/vse_infty/bigru/val_full.jsonl",
+      "sha256": "5d03e50d73788144277352ef0bd7280c5c85d6d2c8cb5c94b37083f8ced3e755"
+    },
+    {
+      "path": "caches/scenedepict/vse_infty/bigru/val_target.jsonl",
+      "sha256": "4a80c6b1d72a3264e80639cd1e30540ef21f3c647d2a9b7af188b0e8002053d7"
+    },
+    {
+      "path": "caches/scenedepict/vsepp/bert/test_full.jsonl",
+      "sha256": "6a6c41bc95da4ea2c0ba6d714071573e6f2a099a4fdfe2ed42fe59f00a27eff2"
+    },
+    {
+      "path": "caches/scenedepict/vsepp/bert/test_target.jsonl",
+      "sha256": "93b3595177b94822ac2a32e9adfe3bf23dff7af6b0f4151232c3c913928f2d93"
+    },
+    {
+      "path": "caches/scenedepict/vsepp/bert/val_full.jsonl",
+      "sha256": "bee2fae905468c989943e0b1229456c449114df65ac02ddd2ee3ecc76ace1923"
+    },
+    {
+      "path": "caches/scenedepict/vsepp/bert/val_target.jsonl",
+      "sha256": "5099c0ac6643aebb45f99458f57149da808daf639e49df5da5d21cecfc993fb2"
+    },
+    {
+      "path": "caches/scenedepict/vsepp/bigru/test_full.jsonl",
+      "sha256": "804205ede8a4398e982efa7d8632f746b9b968e1bc4ce5bc69b7a74c08b94ae0"
+    },
+    {
+      "path": "caches/scenedepict/vsepp/bigru/test_target.jsonl",
+      "sha256": "1f9886442b40400009df17abceb5df52c4e902b381f069e711d874ffd0e8322c"
+    },
+    {
+      "path": "caches/scenedepict/vsepp/bigru/val_full.jsonl",
+      "sha256": "42a1d137b31c3e721b3c5ce29dafc6f4a33710cffeb0e49b6b8262db78773c8e"
+    },
+    {
+      "path": "caches/scenedepict/vsepp/bigru/val_target.jsonl",
+      "sha256": "314b1d01ee2d55143b251187888df1c1352ea8520c91b92c11a790e12d016296"
+    },
+    {
+      "path": "caches/sr3d/chan/bert/test_full.jsonl",
+      "sha256": "791176b91bd6692e788cd388beb2395bde3f953f16f0319ba35024f4c5701ae9"
+    },
+    {
+      "path": "caches/sr3d/chan/bert/test_target.jsonl",
+      "sha256": "771009580d5ca6088ae4d46c1cf9d181cc368faa92ec0b9dee37fbe03ed5b0d1"
+    },
+    {
+      "path": "caches/sr3d/chan/bert/val_full.jsonl",
+      "sha256": "afc2e3f19c7aec771f366c530729a1ddc8b83a6a663421cdedd4215687a6f9ab"
+    },
+    {
+      "path": "caches/sr3d/chan/bert/val_target.jsonl",
+      "sha256": "8677d0a0adf0d8c3b59d630a1f20d6a43393b6b1314617b86c3d46e8ce5d3962"
+    },
+    {
+      "path": "caches/sr3d/chan/bigru/test_full.jsonl",
+      "sha256": "789c22f2a1165bfb3f0852ea29c3b6b1cbfe1e16b95b1c02815ff2e97517dd16"
+    },
+    {
+      "path": "caches/sr3d/chan/bigru/test_target.jsonl",
+      "sha256": "4718d815f857eb92661035afc99be6668901a6213cc62f26e788b43473e92355"
+    },
+    {
+      "path": "caches/sr3d/chan/bigru/val_full.jsonl",
+      "sha256": "9d012cd0a6fa38c2b6e065376fbf6da11ae8cc83e6e113de69f70c65f073148b"
+    },
+    {
+      "path": "caches/sr3d/chan/bigru/val_target.jsonl",
+      "sha256": "dc21f2647397ed7171ba9bb1219dae1b582703660dd951ea6c05b31f14d861ad"
+    },
+    {
+      "path": "caches/sr3d/crcl/bert/test_full.jsonl",
+      "sha256": "c003cafda19de176eb4c129f1b136b29bfe316124efe6457fd6993152e8304d9"
+    },
+    {
+      "path": "caches/sr3d/crcl/bert/test_target.jsonl",
+      "sha256": "40b59226cc1dc9ee7d09095bbc71aeac0820f1c46cb83f01d482f67d546ddc7b"
+    },
+    {
+      "path": "caches/sr3d/crcl/bert/val_full.jsonl",
+      "sha256": "ab81c76b720260c9f212ae4c8c08ad8750360b86c4ba0bb1bb52f49eb295a937"
+    },
+    {
+      "path": "caches/sr3d/crcl/bert/val_target.jsonl",
+      "sha256": "2a815fc7dd9f88b96f0b2b4c2dc379ddc6abfe8cb7bf14cdea49138e881380e9"
+    },
+    {
+      "path": "caches/sr3d/crcl/bigru/test_full.jsonl",
+      "sha256": "7aee5cfea96010779136554aefcb3cf958d0e47a487664dd39e21cf4e6872b52"
+    },
+    {
+      "path": "caches/sr3d/crcl/bigru/test_target.jsonl",
+      "sha256": "ad16387c5adcf72a66eee80b2af5c166c8b7c9eb07378ad55f7424f582a3d7d8"
+    },
+    {
+      "path": "caches/sr3d/crcl/bigru/val_full.jsonl",
+      "sha256": "e6583fbe15df5bde25832fd3a678e27927f20ed7add9cac52004b652e341f780"
+    },
+    {
+      "path": "caches/sr3d/crcl/bigru/val_target.jsonl",
+      "sha256": "8c58b4a74dd7146317402bf552eb41dce68bae9d917c3b9b94594c5122009aaa"
+    },
+    {
+      "path": "caches/sr3d/esa/bert/test_full.jsonl",
+      "sha256": "f3b10a18851c06024940b6d8c9612601fba70c59d20befb9ec194eb8064d786f"
+    },
+    {
+      "path": "caches/sr3d/esa/bert/test_target.jsonl",
+      "sha256": "b3a7dd46c5e93a00ab1b09ef0ecc61e66fdccba7e298bea67e108ac46728f2d0"
+    },
+    {
+      "path": "caches/sr3d/esa/bert/val_full.jsonl",
+      "sha256": "d44151a3582bcb9a96876d8a86d4cb3f8f07a31744afd95b6b3198acb43b3519"
+    },
+    {
+      "path": "caches/sr3d/esa/bert/val_target.jsonl",
+      "sha256": "75d55eb262e16529926c4fa8296a03fd3240a5e7fc53e6922bd62864db5fbd96"
+    },
+    {
+      "path": "caches/sr3d/esa/bigru/test_full.jsonl",
+      "sha256": "99d9da21ede1af3a902b73f199469f3a8586a8ffec642b716c67b69962171d22"
+    },
+    {
+      "path": "caches/sr3d/esa/bigru/test_target.jsonl",
+      "sha256": "cef07afda8e27f8810c3baab6b191d0d867cc7967fe5e51b50e7a1d1a892afba"
+    },
+    {
+      "path": "caches/sr3d/esa/bigru/val_full.jsonl",
+      "sha256": "602d4957e57ad6467699c0fbe9dc50cafbfcc630b0579a0d5857e4158fe94ebe"
+    },
+    {
+      "path": "caches/sr3d/esa/bigru/val_target.jsonl",
+      "sha256": "5ed31a91cf920101a6f10d6ebcb0de61bfc1e7982ad06a3ba80213f5441d76da"
+    },
+    {
+      "path": "caches/sr3d/rcl_sgraf/bert/test_full.jsonl",
+      "sha256": "113bcc3d4a1561b54b2705002b5f1b0584ed42bd9d02db49c8c1f4813a199d0e"
+    },
+    {
+      "path": "caches/sr3d/rcl_sgraf/bert/test_target.jsonl",
+      "sha256": "f78fea913bf82d04d34321ae98f1f0eaca743e2ca6370176728e975d63b15ab6"
+    },
+    {
+      "path": "caches/sr3d/rcl_sgraf/bert/val_full.jsonl",
+      "sha256": "517d34e9799411273250fda84b1fab564537c2be27165c6a4a71effdd9403c0d"
+    },
+    {
+      "path": "caches/sr3d/rcl_sgraf/bert/val_target.jsonl",
+      "sha256": "04392c36d65482e9582858977c7c72cc27d984562ea58f9f4a3c80edd737d42f"
+    },
+    {
+      "path": "caches/sr3d/rcl_sgraf/bigru/test_full.jsonl",
+      "sha256": "a8e10ddfae214725e3e67f90fae6a69ad34a9f97f93ee335bb91fae0af4cb4af"
+    },
+    {
+      "path": "caches/sr3d/rcl_sgraf/bigru/test_target.jsonl",
+      "sha256": "31361fc27a27af1203709d9c99f59c702896a4e97f8fd14d70c88567deec0210"
+    },
+    {
+      "path": "caches/sr3d/rcl_sgraf/bigru/val_full.jsonl",
+      "sha256": "438129f71cb3858d5bcecf08274b3d045293fc6c4b7be2e22f4873f8c2d39589"
+    },
+    {
+      "path": "caches/sr3d/rcl_sgraf/bigru/val_target.jsonl",
+      "sha256": "f5ad98195e73f0265be131f938d52354aa8fdb6198cb6cb9f78e25d60b9d6b3f"
+    },
+    {
+      "path": "caches/sr3d/roma/bert/test_full.jsonl",
+      "sha256": "065a5681b9a89e6496e18d37f14b66b921c6b8dbb8d4af6030511068ad237b81"
+    },
+    {
+      "path": "caches/sr3d/roma/bert/test_target.jsonl",
+      "sha256": "4e20121031d616127e0a2d3cbfcc2198b9fd6f04649c20d0c9033789353f241d"
+    },
+    {
+      "path": "caches/sr3d/roma/bert/val_full.jsonl",
+      "sha256": "e5dcad8d06308905b395e69bf2364962ec532267b7179447353b9ebabea62224"
+    },
+    {
+      "path": "caches/sr3d/roma/bert/val_target.jsonl",
+      "sha256": "b283f3206fda5c116a5e00133c7370a0ebcd5f35c2792f477ccd5a709d684084"
+    },
+    {
+      "path": "caches/sr3d/roma/bigru/test_full.jsonl",
+      "sha256": "0124d1bb204e6d7b3d5c11e8c4135306fefa04d499677188c97ea71cb70aff9a"
+    },
+    {
+      "path": "caches/sr3d/roma/bigru/test_target.jsonl",
+      "sha256": "45baf29531e581d262698d539a6abc47b64fcf4819213edf67c2d62c9c1a7838"
+    },
+    {
+      "path": "caches/sr3d/roma/bigru/val_full.jsonl",
+      "sha256": "26fcc42404116f600a6cccb03577eb54c8e329eae23d02cded9dd0eaa3427370"
+    },
+    {
+      "path": "caches/sr3d/roma/bigru/val_target.jsonl",
+      "sha256": "876a413c8b0e26f6706552925f8437e48c236b5092b0da6848e4536cdfafe6ea"
+    },
+    {
+      "path": "caches/sr3d/vse_infty/bert/test_full.jsonl",
+      "sha256": "68db1cd96bb8df98a8e61c225944e63706b50ece8251694cf6502c2e474f973a"
+    },
+    {
+      "path": "caches/sr3d/vse_infty/bert/test_target.jsonl",
+      "sha256": "ec9ee992aa306c7276b1bde39075b24eefbe097a0e06f28d85b207ea636eb41c"
+    },
+    {
+      "path": "caches/sr3d/vse_infty/bert/val_full.jsonl",
+      "sha256": "1e100d7b0ec1ea2503466f557c4bf0edc7786ec8bdf01066636d8f3e157a7e9d"
+    },
+    {
+      "path": "caches/sr3d/vse_infty/bert/val_target.jsonl",
+      "sha256": "0d90c3d41a68908c50f5d0b6f131f38b6d40a7d56ee8be0328aa13034a389bae"
+    },
+    {
+      "path": "caches/sr3d/vse_infty/bigru/test_full.jsonl",
+      "sha256": "6ea2ffe2f3b9f2be28138c9b959f21f623db43e6157e5818ab6a534420a72e16"
+    },
+    {
+      "path": "caches/sr3d/vse_infty/bigru/test_target.jsonl",
+      "sha256": "6ef1a48e8cba6064a1327942dc40042780b56d88cdfeca89b8043063a0e1cdc9"
+    },
+    {
+      "path": "caches/sr3d/vse_infty/bigru/val_full.jsonl",
+      "sha256": "0874b64d1c3f96497728da3030bee369b6953a82c40ac508684d0c4f3d3adebd"
+    },
+    {
+      "path": "caches/sr3d/vse_infty/bigru/val_target.jsonl",
+      "sha256": "ec592c7812ba5128fb2274633d76827703f55b955284438b292047adbfad3634"
+    },
+    {
+      "path": "caches/sr3d/vsepp/bert/test_full.jsonl",
+      "sha256": "5e24e243427599afe8cb62b5df6fd729dd845daf257c0d6c9ab703db7d681b4f"
+    },
+    {
+      "path": "caches/sr3d/vsepp/bert/test_target.jsonl",
+      "sha256": "147d9c6a9478679373dcd4c9ba35bba39f0cfc88a88fffd5c3fb2140f1718ccf"
+    },
+    {
+      "path": "caches/sr3d/vsepp/bert/val_full.jsonl",
+      "sha256": "30f801a68e2592994aff76b7ad9de60cecf3855e552bde1f73285d904c193246"
+    },
+    {
+      "path": "caches/sr3d/vsepp/bert/val_target.jsonl",
+      "sha256": "590479b1a3319b36c4701bf28f66f34759a418ed2187db7a59e8447e9e3cb4a8"
+    },
+    {
+      "path": "caches/sr3d/vsepp/bigru/test_full.jsonl",
+      "sha256": "885df85ef69c812dd3da4967f8af525f19c26b0dad7bf0540424f7ef51a38965"
+    },
+    {
+      "path": "caches/sr3d/vsepp/bigru/test_target.jsonl",
+      "sha256": "5f9c85762a7825197e96a30825e9d82f25c485be1c00138656cc2ba4d1f240c0"
+    },
+    {
+      "path": "caches/sr3d/vsepp/bigru/val_full.jsonl",
+      "sha256": "33e47ef3871ad299cbcf4b00fd25109cb16a58db13f03117b7e810b57d6a1bae"
+    },
+    {
+      "path": "caches/sr3d/vsepp/bigru/val_target.jsonl",
+      "sha256": "fb4ec343ad4dcc813091ac3e5660630432d3174d893f74453792389cdd6c9905"
+    },
+    {
+      "path": "galleries/nr3d/test.json",
+      "sha256": "ffd1d1d42a62c10fc8addb99f764584ba88b01c595ac105c343060dc4d1b9087"
+    },
+    {
+      "path": "galleries/nr3d/val.json",
+      "sha256": "96e6f632246d1e684e3365718525846c314ec867e69acee8a6b9e355f18cdf25"
+    },
+    {
+      "path": "galleries/scanrefer/test.json",
+      "sha256": "ffd1d1d42a62c10fc8addb99f764584ba88b01c595ac105c343060dc4d1b9087"
+    },
+    {
+      "path": "galleries/scanrefer/val.json",
+      "sha256": "96e6f632246d1e684e3365718525846c314ec867e69acee8a6b9e355f18cdf25"
+    },
+    {
+      "path": "galleries/scenedepict/test.json",
+      "sha256": "ffd1d1d42a62c10fc8addb99f764584ba88b01c595ac105c343060dc4d1b9087"
+    },
+    {
+      "path": "galleries/scenedepict/val.json",
+      "sha256": "43437c9fc2236a8c1e877a0a1e486c5a38ce7a3470e2d2d42cece78adf35d5e8"
+    },
+    {
+      "path": "galleries/sr3d/test.json",
+      "sha256": "27fdcbbdbff915ffe03be1b2064dbdc12acc552d1c3ccb1d2280a00722d45f73"
+    },
+    {
+      "path": "galleries/sr3d/val.json",
+      "sha256": "dd40068a3476c54de191ed9f3b0fd271ec54cbd77da453a1523ab6c0c69274ac"
+    },
+    {
+      "path": "queries/nr3d/test.jsonl",
+      "sha256": "83860bbea428223502f40a394256ba0bbbe01a11fd58cdd0fbf948ad5e0d21d9"
+    },
+    {
+      "path": "queries/nr3d/val.jsonl",
+      "sha256": "453f47cb0b7e46e45d0ea16d98dbdaf37bf01a52c16346c9ec6e780fdcd3442a"
+    },
+    {
+      "path": "queries/scanrefer/test.jsonl",
+      "sha256": "94a9faacda8ddd1b4b1b78cd0d36f19d43f01ea7dfd46ca8a15aed24393b3bec"
+    },
+    {
+      "path": "queries/scanrefer/val.jsonl",
+      "sha256": "7bf5f0a8463ed7be64562533e6d4380d640ed9dc5ac2e582cf766255ec269c1f"
+    },
+    {
+      "path": "queries/scenedepict/test.jsonl",
+      "sha256": "1934c37fea9f2e0229880510365ac1b9b987fad93ca5e15bae0b4caad197852c"
+    },
+    {
+      "path": "queries/scenedepict/val.jsonl",
+      "sha256": "5720ac0f17331618b3d20fcc95cb2821862dc68b3af70997f89144f62ffbaa64"
+    },
+    {
+      "path": "queries/sr3d/test.jsonl",
+      "sha256": "d27e05ddb58cf21a302f4469454103b3e203b08ffaf9212f56936a73af6ec46b"
+    },
+    {
+      "path": "queries/sr3d/val.jsonl",
+      "sha256": "6c7586e592b43bcf2906e6fdc5bc50051011f3e0e3cfd7b8b7f30369c99b9f8e"
+    }
+  ]
+}

@@ -1,54 +1,114 @@
-"""CPU evaluation of the original 56-setting matrix (or an explicitly selected cell)."""
+"""Evaluate selected cells of the versioned ObjBridge main matrix on CPU."""
+
 import argparse
 import csv
-import hashlib
 import json
 from pathlib import Path
-from objbridge.core import DATASETS, METHODS, ENCODERS, METRICS, load_validated, evaluate, select_alpha
+
+from objbridge.cache_manifest import (
+    checked_path, gallery_path, queries_path, read_manifest, read_split, required_paths,
+    score_path, sha256_file,
+)
+from objbridge.core import (
+    DATASETS, ENCODERS, METHODS, METRICS, SPLITS, VIEWS, evaluate, load_validated,
+    select_alpha, select_cells,
+)
+
+
+def write_results(output, result):
+    output.mkdir(parents=True, exist_ok=True)
+    (output / "main_results.json").write_text(json.dumps(result, indent=2) + "\n")
+    rows = [
+        {
+            **{key: record[key] for key in ("dataset", "method", "encoder", "alpha")},
+            "system": system,
+            **record[system],
+        }
+        for record in result["records"]
+        for system in ("global", "objbridge")
+    ]
+    with (output / "main_results.csv").open("w", newline="") as handle:
+        writer = csv.DictWriter(handle, fieldnames=list(rows[0]))
+        writer.writeheader()
+        writer.writerows(rows)
+    line_end = " " + chr(92) * 2
+    lines = [
+        "% Generated from supplied caches.",
+        r"\begin{tabular}{llllrrrrr}",
+        "Dataset & Method & Encoder & System & R@1 & R@5 & R@10 & Rsum & MRR" + line_end,
+    ]
+    for row in rows:
+        labels = [row[key].replace("_", r"\_") for key in ("dataset", "method", "encoder", "system")]
+        lines.append(" & ".join(labels + [f"{row[key]:.4f}" for key in METRICS]) + line_end)
+    lines.append(r"\end{tabular}")
+    (output / "table_main.tex").write_text("\n".join(lines) + "\n")
 
 
 def main():
-    p=argparse.ArgumentParser(description=__doc__)
-    p.add_argument('--cache-root', type=Path, required=True, help='Contains caches/ and galleries/')
-    p.add_argument('--output', type=Path, required=True)
-    p.add_argument('--dataset', choices=DATASETS)
-    p.add_argument('--method', choices=METHODS)
-    p.add_argument('--encoder', choices=ENCODERS)
-    a=p.parse_args()
-    records=[]
-    for d in ([a.dataset] if a.dataset else DATASETS):
-      for m in ([a.method] if a.method else METHODS):
-       for e in ([a.encoder] if a.encoder else ENCODERS):
-        base=a.cache_root/'caches'/d/m/e
-        splits={}; hashes={}
-        for split in ('val','test'):
-            gallery_path=a.cache_root/'galleries'/d/f'{split}.json'
-            gallery=json.loads(gallery_path.read_text())
-            context=base/f'{split}_full.jsonl'; target=base/f'{split}_target.jsonl'
-            for path in (gallery_path,context,target):
-                digest=hashlib.sha256()
-                with path.open('rb') as f:
-                    for block in iter(lambda:f.read(1024*1024), b''): digest.update(block)
-                hashes[str(path.relative_to(a.cache_root))]=digest.hexdigest()
-            splits[split]=load_validated(context,target,gallery)
-        alpha,val=select_alpha(splits['val'],0.5,'raw')
-        records.append({'dataset':d,'method':m,'encoder':e,'alpha':alpha,
-            'validation':val,'global':evaluate(splits['test'],0,0.5,'raw'),
-            'objbridge':evaluate(splits['test'],alpha,0.5,'raw'),'input_sha256':hashes})
-    macro={s:{k:sum(r[s][k] for r in records)/len(records) for k in METRICS} for s in ('global','objbridge')}
-    result={'protocol':'original-full-gallery-float32-raw-beta0.5','settings':len(records),
-        'complete_main_matrix':len(records)==56,'macro':macro,'records':records}
-    a.output.mkdir(parents=True,exist_ok=True)
-    (a.output/'main_results.json').write_text(json.dumps(result,indent=2)+'\n')
-    flat=[{'dataset':r['dataset'],'method':r['method'],'encoder':r['encoder'],'alpha':r['alpha'],'system':s,**r[s]} for r in records for s in ('global','objbridge')]
-    with (a.output/'main_results.csv').open('w') as f:
-        w=csv.DictWriter(f,fieldnames=list(flat[0]));w.writeheader();w.writerows(flat)
-    lines=['% Generated from actual supplied caches; not hardcoded paper values.',r'\begin{tabular}{llllrrrrr}',r'Dataset & Method & Encoder & System & R@1 & R@5 & R@10 & Rsum & MRR \\']
-    for r in flat:
-        labels=[str(r[k]).replace('_',r'\_') for k in ('dataset','method','encoder','system')]
-        lines.append(' & '.join(labels+[f'{r[k]:.4f}' for k in METRICS])+r' \\')
-    lines.append(r'\end{tabular}')
-    (a.output/'table_main.tex').write_text('\n'.join(lines)+'\n')
-    print(json.dumps({'settings':len(records),'macro':macro},indent=2))
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--cache-root", type=Path, required=True)
+    parser.add_argument("--manifest", type=Path, help="Defaults to manifest.json in the cache root")
+    parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--dataset", choices=DATASETS)
+    parser.add_argument("--method", choices=METHODS)
+    parser.add_argument("--encoder", choices=ENCODERS)
+    args = parser.parse_args()
 
-if __name__=='__main__': main()
+    manifest = args.manifest or args.cache_root / "manifest.json"
+    protocol, hashes = read_manifest(manifest)
+    manifest_sha256 = sha256_file(manifest)
+    cells = select_cells(args.dataset, args.method, args.encoder)
+    missing = set(required_paths(cells)) - hashes.keys()
+    if missing:
+        raise ValueError(f"manifest is missing {len(missing)} required inputs: {sorted(missing)[:4]}")
+
+    split_inputs = {}
+    for dataset in dict.fromkeys(cell[0] for cell in cells):
+        for split in SPLITS:
+            split_inputs[dataset, split] = read_split(args.cache_root, dataset, split, hashes)
+        if set(split_inputs[dataset, "val"][0]).intersection(split_inputs[dataset, "test"][0]):
+            raise ValueError(f"{dataset}: validation and test galleries overlap")
+
+    records = []
+    for dataset, method, encoder in cells:
+        arrays, input_names = {}, []
+        for split in SPLITS:
+            gallery, queries = split_inputs[dataset, split]
+            names = [score_path(dataset, method, encoder, split, view) for view in VIEWS]
+            arrays[split] = load_validated(
+                *(checked_path(args.cache_root, name) for name in names),
+                gallery, queries, hashes=tuple(hashes[name] for name in names),
+            )
+            input_names.extend([gallery_path(dataset, split), queries_path(dataset, split), *names])
+
+        alpha, validation = select_alpha(arrays["val"])
+        records.append({
+            "dataset": dataset, "method": method, "encoder": encoder, "alpha": alpha,
+            "validation": validation,
+            "global": evaluate(arrays["test"], 0),
+            "objbridge": evaluate(arrays["test"], alpha),
+            "input_sha256": {name: hashes[name] for name in input_names},
+        })
+
+    macro = {
+        system: {key: sum(r[system][key] for r in records) / len(records) for key in METRICS}
+        for system in ("global", "objbridge")
+    }
+    result = {
+        "protocol": protocol,
+        "scoring": "full-gallery-raw-beta0.5-mixed-precision",
+        "manifest_sha256": manifest_sha256,
+        "settings": len(records),
+        "complete_main_matrix": cells == select_cells(),
+        "macro": macro,
+        "records": records,
+    }
+    write_results(args.output, result)
+    print(json.dumps({
+        "protocol": protocol, "settings": len(records),
+        "complete_main_matrix": result["complete_main_matrix"], "output": str(args.output),
+    }))
+
+
+if __name__ == "__main__":
+    main()

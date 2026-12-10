@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Build a split-scoped HOAR object bank from numeric OneFormer3D exports.
+"""Build a split-scoped object bank from OneFormer3D exports.
 
 OneFormer3D's historical export hook used the dataset row number as its output
-directory.  This utility restores the ScanNet scene ID from the matching info
-PKL before writing the canonical HOAR index.
+directory. The current hook may use the ScanNet scene ID. Resolve either form
+against the matching info PKL before writing the object index.
 """
 from __future__ import annotations
 
@@ -74,8 +74,13 @@ def main() -> None:
     missing_embeddings: list[str] = []
     empty_scenes: list[str] = []
     for scene_id in sorted(requested):
-        numeric = str(row_for_scene[scene_id])
-        scene_dir, emb_scene_dir = export_root / numeric, emb_root / numeric
+        row_number = row_for_scene[scene_id]
+        folders = [name for name in (scene_id, str(row_number)) if (export_root / name).is_dir()]
+        if len(folders) != 1:
+            issue = "ambiguous" if folders else "missing"
+            raise ValueError(f"{issue} proposal export for {scene_id} under {export_root}")
+        name = folders[0]
+        scene_dir, emb_scene_dir = export_root / name, emb_root / name
         kept = 0
         for filename in _iter_instances(str(scene_dir)):
             parsed = _parse_instance_name(filename)
@@ -99,7 +104,7 @@ def main() -> None:
                             "score": float(score), "centroid": centroid.astype(float).tolist(),
                             "bbox_size": (maxs - mins).astype(float).tolist(),
                             "height": float(maxs[2] - mins[2]), "embedding_idx": index,
-                            "source": args.source, "oneformer_row": int(numeric),
+                            "source": args.source, "oneformer_row": row_number,
                             "ply_path": str(scene_dir / filename), "embedding_path": str(emb_path)})
             kept += 1
         if kept == 0:

@@ -2,10 +2,8 @@
 
 [中文](REPRODUCTION.zh-CN.md) · [Protocol](PROTOCOL.md) · [Environments](ENVIRONMENTS.md) · [Assets](ASSETS.md)
 
-Run commands from this repository root. They describe future reproduction;
-packaging did not run training, proposal inference or GPU feature extraction.
-Resources are pending upload. Start with the released cached-score route when
-available, then rebuild individual stages only as needed.
+Run commands from this repository root. Start with the corrected frozen cache
+bundle, then rebuild individual stages as needed.
 
 ## 1. Installation and paths
 
@@ -31,36 +29,35 @@ python -m tools.fetch_upstreams       # pinned inference source plan
 ```
 
 Set `GPU_ID` to a physical device UUID you are authorized to use before GPU work.
-No default GPU or queue dispatcher is supplied. In this workspace the current
-instruction forbids GPU0–3; all packaging checks therefore used CPU only. General
-published examples intentionally contain no machine-specific device assignment.
+The launcher uses the supplied GPU selector.
 
 ## 2. Route A: cached-score main table (CPU)
 
-Prepare `main/caches/` and independent `main/galleries/` according to ASSETS.md.
+Obtain and extract the corrected bundle using the [resource guide](ASSETS.md).
 
 ```bash
 bash scripts/reproduce_main.sh \
-  --cache-root "$CACHE_ROOT" --output "$OUTPUT_ROOT/main"
+  --cache-root "$CACHE_ROOT" --manifest artifacts/main-caches.manifest.json \
+  --output "$OUTPUT_ROOT/main"
 # Optional single cell, clearly marked as an incomplete main matrix:
 bash scripts/reproduce_main.sh \
-  --cache-root "$CACHE_ROOT" --output "$OUTPUT_ROOT/single" \
+  --cache-root "$CACHE_ROOT" --manifest artifacts/main-caches.manifest.json \
+  --output "$OUTPUT_ROOT/single" \
   --dataset scanrefer --method roma --encoder bert
 ```
 
 Success means 56 distinct settings, each with an α selected **only** on validation,
 then `main_results.json`, `main_results.csv`, and `table_main.tex`. JSON includes
-per-cell metrics, macro means, resource hashes and a completeness flag. A missing
-cell, duplicate query, non-finite score or truncated gallery is an error, never a
-silently skipped row. The CLI does not force a result to equal a paper number.
+per-cell metrics, macro means, input hashes, the protocol ID and a completeness
+flag. The evaluator checks ordered query identities, gallery membership and
+score-file SHA-256 before generating the outputs.
 
 ## 3. Route B: rebuild from frozen weights
 
 ### 3.1 Fixed inputs and query identity
 
 Prefer the released prepared-data bundle, its scene manifests, canonical queries
-and canonical Target records. Keep the historical-paper and corrected Nr3D
-versions in different directories. Global model checkpoint filenames for all
+and canonical Target records. Use the corrected Nr3D queries. Global model checkpoint filenames for all
 56 cells are listed in `configs/training_matrix.json`.
 
 For an independently regenerated split from original RoMa inputs:
@@ -127,8 +124,8 @@ CUDA_VISIBLE_DEVICES="$GPU_ID" python preprocess/export_oneformer3d_instances.py
 Use `--dry-run` to inspect the constructed command; that does not validate actual
 model inference. The wrapper does not modify an external checkout's base configs.
 Use a config whose data loader is nonshuffled and matches the info PKL used for
-object-bank ID reconstruction. The historical hook names directories by dataset
-row index, so using a different info PKL corrupts scene identity.
+object-bank ID reconstruction. The bank builder accepts either a ScanNet scene
+ID or a historical numeric row folder and requires an unambiguous match.
 
 In the OpenShape environment, with paired text weights and PointNet2 installed:
 
@@ -230,7 +227,21 @@ This shares object similarity across 14 global retriever/encoder pairs. For a
 single cell add `--method roma --encoder bert`. Repeat with Target, val/test and
 all corpora. The builder copies the verified gallery list to `galleries/` and
 writes `caches/{dataset}/{method}/{encoder}/{split}_{full,target}.jsonl`.
-Then run Route A with `--cache-root "$OUTPUT_ROOT/rebuilt_main"`.
+Prepare a manifest for the rebuilt root before evaluation.
+
+Prepare query identities from the original canonical queries for each split and
+corpus. Once all cache files are available, create the manifest and evaluate the
+rebuilt bundle.
+
+```bash
+python -m tools.prepare_queries \
+  --canonical-queries /path/to/canonical/scanrefer/val/queries.jsonl \
+  --output "$OUTPUT_ROOT/rebuilt_main/queries/scanrefer/val.jsonl"
+python -m tools.create_cache_manifest \
+  --root "$OUTPUT_ROOT/rebuilt_main" --protocol your-rebuilt-version
+bash scripts/reproduce_main.sh \
+  --cache-root "$OUTPUT_ROOT/rebuilt_main" --output "$OUTPUT_ROOT/rebuilt_results"
+```
 
 ## 4. Route C: retrain global baselines
 
@@ -266,7 +277,7 @@ for inspection, including fields missing from historical checkpoints; see PROTOC
 
 After training, run frozen exports on val/test and the bridge evaluation. New
 training results need not equal the single published frozen checkpoint. Never
-select epochs or α using test. Do not apply later E47 batch/early-stop amendments.
+select epochs or α using test.
 
 ## 5. Troubleshooting and acceptance
 
@@ -283,7 +294,4 @@ select epochs or α using test. Do not apply later E47 batch/early-stop amendmen
 | Missing baseline checkout | Run the pinned source fetch in a clean clone; preserve license boundary |
 | Resume differs from a previous run | Inspect native checkpoint contents and optimizer/RNG availability |
 
-Code-only acceptance: CPU tests, CLI dry runs, source audit and independent-copy
-execution. Numerical benchmark acceptance requires complete real assets and a
-recorded run. GPU training/inference was not validated during packaging; consult
-VALIDATION.md for the exact evidence, not the presence of a runnable command.
+See the [pipeline validation checklist](VALIDATION.md).

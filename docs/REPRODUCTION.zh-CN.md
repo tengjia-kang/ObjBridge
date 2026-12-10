@@ -2,7 +2,7 @@
 
 [English](REPRODUCTION.md) · [协议](PROTOCOL.md) · [环境](ENVIRONMENTS.md) · [资源](ASSETS.zh-CN.md)
 
-以下命令均从子仓库根目录执行。它们描述后续复现操作；本次整理没有执行训练、实例推理或 GPU 特征提取。资源链接待上传后补齐，优先从冻结缓存评测开始，再按需重建各阶段。
+从仓库根目录执行下列命令。建议先用修正后的冻结缓存校验主流程，再按需重建各阶段。
 
 ## 1. 安装与路径配置
 
@@ -26,19 +26,21 @@ python -m tools.fetch_upstreams
 # 干净克隆中加入 --execute 才会执行网络获取；存在的本地副本不会被覆盖。
 ```
 
-需要 GPU 时先显式设置 `GPU_ID`，优先使用已核实且有权限使用的物理 UUID。没有默认 GPU 或自动调度器。本工作区当前禁止使用物理 GPU0–3，本次整理全部使用 CPU。公开示例不写入本机设备号。
+需要 GPU 时先显式设置 `GPU_ID`，优先使用已核实且有权限使用的物理 UUID。没有默认 GPU 或自动调度器。
 
 ## 2. 路线 A：从冻结分数缓存复现主表
 
-按资源说明准备 `main/caches/` 和独立 `main/galleries/`：
+按[资源说明](ASSETS.zh-CN.md)取得归档并验证 SHA-256。
 
 ```bash
 bash scripts/reproduce_main.sh \
-  --cache-root "$CACHE_ROOT" --output "$OUTPUT_ROOT/main"
+  --cache-root "$CACHE_ROOT" --manifest artifacts/main-caches.manifest.json \
+  --output "$OUTPUT_ROOT/main"
 
 # 可先运行一个配置，结果会标记为非完整主矩阵：
 bash scripts/reproduce_main.sh \
-  --cache-root "$CACHE_ROOT" --output "$OUTPUT_ROOT/single" \
+  --cache-root "$CACHE_ROOT" --manifest artifacts/main-caches.manifest.json \
+  --output "$OUTPUT_ROOT/single" \
   --dataset scanrefer --method roma --encoder bert
 ```
 
@@ -48,13 +50,13 @@ bash scripts/reproduce_main.sh \
 - `main_results.csv`：Global/ObjBridge 对照记录。
 - `table_main.tex`：可用于论文排版的表格。
 
-缺配置、重复查询、非法数值、截断 gallery 都会报错，不会自动跳过。结果来自实际输入，工具不会为匹配论文数值而修改 α 或指标。
+评测会检查清单哈希、规范查询的顺序和文本身份，以及每条查询的完整候选图库。
 
 ## 3. 路线 B：使用冻结权重重建流程
 
 ### 3.1 固定输入、查询与场景身份
 
-优先使用发布的数据划分、scene-to-row 清单、规范查询和 Target 记录。历史论文与修正 Nr3D 版本放在不同目录。56 个全局模型文件名见 `configs/training_matrix.json`。
+优先使用发布的数据划分、scene-to-row 清单、规范查询和 Target 记录。使用修正的 Nr3D 查询。56 个全局模型文件名见 `configs/training_matrix.json`。
 
 若从原始 RoMa 格式数据重新构建划分：
 
@@ -104,7 +106,7 @@ CUDA_VISIBLE_DEVICES="$GPU_ID" python preprocess/export_oneformer3d_instances.py
   --export-inst-score-thr 0.8 --export-min-points 200 --export-max-insts 200
 ```
 
-可以加 `--dry-run` 检查命令，但这不代表模型推理已通过。包装器不会修改外部 checkout 的基础配置。导出加载器应不打乱顺序，并与后续 scene ID 还原所使用的 info PKL 匹配。历史 hook 以数据集行号命名目录，错误的 PKL 会导致场景身份错位。
+可以加 `--dry-run` 检查命令，但这不代表模型推理已通过。包装器不会修改外部 checkout 的基础配置。导出加载器应不打乱顺序，并与后续 scene ID 还原所使用的 info PKL 匹配。建库入口接受 Scene ID 或历史数字行号文件夹，要求每个场景对应唯一文件夹。
 
 切换到已安装 PointNet2 和匹配 OpenCLIP 权重的 OpenShape 环境：
 
@@ -186,7 +188,19 @@ python retrieval/build_r3bridge_shared_scene_score_caches.py \
   --output-root "$OUTPUT_ROOT/rebuilt_main"
 ```
 
-该命令为同一语料的 14 个检索器/编码器组合共享对象相似度计算。只构建单配置时加 `--method roma --encoder bert`。对 Target、val/test 和其他语料重复。工具保存独立 gallery，并写出统一缓存结构。最后按路线 A 评测 `--cache-root "$OUTPUT_ROOT/rebuilt_main"`。
+该命令为同一语料的 14 个检索器/编码器组合共享对象相似度计算。只构建单配置时加 `--method roma --encoder bert`。对 Target、val/test 和其他语料重复。工具保存独立 gallery，并写出统一缓存结构。随后生成规范查询清单和重建缓存清单，再进行评测。
+
+为每个语料和划分从规范原文生成查询清单。完整矩阵建好后，从重建的根目录生成自己的清单。
+
+```bash
+python -m tools.prepare_queries \
+  --canonical-queries /path/to/canonical/scanrefer/val/queries.jsonl \
+  --output "$OUTPUT_ROOT/rebuilt_main/queries/scanrefer/val.jsonl"
+python -m tools.create_cache_manifest \
+  --root "$OUTPUT_ROOT/rebuilt_main" --protocol your-rebuilt-version
+bash scripts/reproduce_main.sh \
+  --cache-root "$OUTPUT_ROOT/rebuilt_main" --output "$OUTPUT_ROOT/rebuilt_results"
+```
 
 ## 4. 路线 C：重新训练七种全局基线
 
@@ -218,7 +232,7 @@ python -m tools.baseline train --all \
 
 用实际生成的最佳模型执行路线 B。显式恢复时加 `--checkpoint /path/to/checkpoint`；`--resume` 使用复制过来的原生 checkpoint 查找约定。不同方法恢复能力不同：RoMa 只恢复模型、epoch、指标，没有保存优化器与随机数状态，是继续训练而非逐位回放。历史记录缺项及默认值在协议说明中单独列出。
 
-重新训练不保证得到论文单次冻结 checkpoint 的完全相同结果。模型选择与 α 均不能查看 test。不要使用后续 E47 的 batch/早停修订。
+重新训练不保证得到论文单次冻结 checkpoint 的完全相同结果。模型选择与 α 均不能查看 test。
 
 ## 5. 故障排查与验收
 
@@ -235,4 +249,4 @@ python -m tools.baseline train --all \
 | 基线目录缺失 | 干净克隆中显式获取固定版本，保留许可边界 |
 | 恢复训练不一致 | 检查原方法是否保存优化器、随机状态与训练阶段 |
 
-代码验收包括 CPU 测试、入口 dry-run、源码审计和独立目录测试。数值复现验收需要完整真实资源和运行记录。GPU 训练/推理没有在本次整理中验证，具体证据见验证记录，不能以“命令存在”替代“已运行成功”。
+见[流程验证](VALIDATION.md)。

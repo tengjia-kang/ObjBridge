@@ -10,7 +10,7 @@
 | Object/text space | Paired frozen OpenShape PointBERT / OpenCLIP ViT-bigG-14, dimension 1280 |
 | Text views | Original Context; frozen Target, SceneDepict focal-v1 convention |
 | Scoring | L2-normalized embeddings, independent max lifting, β = 0.5 |
-| Fusion | Raw scores, full gallery, float32 legacy evaluator arithmetic |
+| Fusion | Raw full-gallery scores; float32 addition of object views and float64 weighting |
 | Selection | α grid 0.00:0.01:1.00; val Rsum → MRR → R@1 → smaller α |
 | Ties | Preserve native global candidate order |
 | Metrics | R@1/5/10 in percent; Rsum is their sum; MRR in [0,1] |
@@ -30,13 +30,10 @@ The released split JSON/JSONL and scene-to-row manifests take precedence over a
 newly sampled split. The split builder uses seed 20260720; its current Nr3D
 branch retains Nr3D text rather than ScanRefer text.
 
-**Historical correction.** The workspace contains an invalidated legacy Nr3D
-test-text variant and `scene_disjoint_v2_nr3d_fixed`. Do not mix their targets,
-embeddings, rankings or aggregated tables. `tools/repair_nr3d_test_protocol.py`
-retains the corresponding validation guard. A cache supplied solely to replay
-the historical paper is historical evidence, not proof that a later corrected
-protocol has the same main-table values. Record the release resource ID and
-hashes; never tune on test to force agreement with a reference number.
+**Cache protocol.** The release manifest identifies
+`scene_disjoint_v2_nr3d_fixed`, which uses Nr3D descriptions for the Nr3D test
+queries. The evaluator checks ordered query keys, ground-truth scenes and
+description hashes against independent split manifests for both views.
 
 **Sampling.** Historical object sampling hashes the *path string* plus seed
 20260728. Moving the data changes those seeds. To regenerate the same objects
@@ -55,15 +52,14 @@ missing RoMa flags are the preserved runner's 40 epochs, patience 10, BiGRU
 batch 32 / BERT batch 8, seed 20260705, LR update 15. These are disclosed
 retraining defaults, not reconstructed evidence of every historical launch.
 CRCL's historical external early-stop monitor uses validation R@1 and patience
-10 unless the recorded recipe overrides it; it is not the later E47 stage-wise
-batch32/patience10 amendment.
+10 unless the recorded recipe overrides it.
 
 ## 中文要点
 
-完整 gallery、原始 float32 分数、双视图独立最大值、固定 β=0.5 与验证集选 α 是主方法协议。空对象场景直接报错，不能悄悄删掉。Sr3D 仅借用 SceneDepict 加载格式，输出仍叫 Sr3D，不能使用 3D-LLM 数据代替。
+完整 gallery、原始分数、float32 视图分数相加和 float64 加权、双视图独立最大值、固定 β=0.5 与验证集选 α 是主方法协议。空对象场景直接报错，不能悄悄删掉。Sr3D 仅借用 SceneDepict 加载格式，输出仍叫 Sr3D，不能使用 3D-LLM 数据代替。
 
-历史 Nr3D 错误文本版本、修正版本和论文历史缓存必须分开记录。发布的划分、查询顺序、解析结果和特征行映射是复现依据；不得在 test 上调参去逼近论文数字。
+发布缓存使用修正后的 Nr3D 测试文本。评测入口依据独立划分清单检查查询顺序、真值场景和文本哈希。
 
 历史采样种子依赖文件路径。换机器后要通过 `--seed-manifest` 提供原始数值种子，或直接使用发布对象特征。没有种子映射时，新特征只是新运行，不能承诺逐位复现。
 
-56 个 checkpoint 的 `opt` 已提取，但部分 checkpoint 没有保存完整启动参数、优化器与随机数状态。RoMa 缺项采用上述明确默认值，并与“历史已验证参数”区分。基线的模型选择与 ObjBridge α 选择不是同一过程；本仓库不采用后续 E47 的协议修订。
+56 个 checkpoint 的 `opt` 已提取，但部分 checkpoint 没有保存完整启动参数、优化器与随机数状态。RoMa 缺项采用上述明确默认值，并与“历史已验证参数”区分。基线的模型选择与 ObjBridge α 选择不是同一过程。

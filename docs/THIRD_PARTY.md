@@ -28,8 +28,9 @@ Git file set; the external fetch tool preserves source pinning and applies only
 the documented portability edits. `--execute` is required for network fetches.
 A public source URL is not itself a redistribution grant.
 
-Use `git add .` **inside this independent repository** to stage its public files;
-review `git status --ignored` before preparing an archive. Do not alter the parent
-repository or add a parent gitlink. This packaging task does not push or publish.
+If the configured fork requires access, provide a permitted mirror or local Git
+repository with `python -m tools.fetch_baselines --method METHOD --source METHOD=GIT_SOURCE --execute`.
+The downloader checks out the same pinned commit. Use `tools.package_source`
+to package a reviewed, committed release tree.
 
 中文：原创工具为 Apache-2.0，第三方代码各自保留许可证。四个缺少许可证文件的基线已经复制成本地独立副本，但默认不进入公开 Git 文件集，干净克隆使用固定版本获取入口。不要使用 `git add -f` 或直接压缩整个工作目录绕过该边界。数据、权重仍遵守各自来源条款；公开下载地址本身不构成再分发授权。

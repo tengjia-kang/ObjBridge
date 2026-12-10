@@ -5,15 +5,15 @@
 [中文](README.zh-CN.md) · [Reproduction](docs/REPRODUCTION.md) · [Resources](docs/ASSETS.md) · [Validation](docs/VALIDATION.md)
 
 This independent repository packages the original training-free ObjBridge method
-and its 56-setting main table: four corpora × seven global retrievers × two text
+and its 56-setting main evaluation pipeline: four corpora × seven global retrievers × two text
 encoders. It includes baseline training adapters, full-gallery ranking export,
 OneFormer3D instance export, OpenShape features, frozen target parsing, and CPU
-fusion evaluation. Later 2D/EVA extensions and other experiment queues are excluded.
+fusion evaluation.
 
-Data, model weights, vocabulary files, canonical parses and score caches are
-**external resources with pending cloud links**. This checkout contains no real
-benchmark payload. Training-free describes the ObjBridge plugin, not the upstream
-models or global retrievers.
+The corrected score-cache bundle is an external artifact. Its SHA-256 manifest
+is versioned with the source. Model weights, prepared data, vocabulary files
+and canonical parses are also external. Upstream retrievers are trained
+separately from the training-free ObjBridge plugin.
 
 ## Quick start: CPU evaluation
 
@@ -23,14 +23,13 @@ Use Python 3.10+ from the repository root:
 python -m pip install -r requirements.txt
 python -m unittest discover -s tests -v
 bash scripts/reproduce_main.sh \
-  --cache-root /path/to/objbridge-main-caches \
-  --output outputs/main
+  --cache-root /path/to/extracted/main \
+  --manifest artifacts/main-caches.manifest.json \
+  --output /path/to/local/outputs/main
 ```
 
-The resource root must contain `caches/` and `galleries/` as documented in
-[ASSETS](docs/ASSETS.md). Missing assets fail explicitly. The command writes
-`main_results.json`, `main_results.csv`, and `table_main.tex` from actual supplied
-caches. Tests use synthetic data and do not stand in for benchmark evaluation.
+The evaluator verifies the file hashes and canonical query and gallery identities
+before writing local JSON, CSV and LaTeX outputs. See the [bundle layout](docs/ASSETS.md).
 
 ## Method and protocol
 
@@ -46,11 +45,6 @@ All gallery scenes participate. Select `alpha` on validation over 0.00–1.00 in
 steps of 0.01, prioritizing Rsum, MRR, R@1, then smaller alpha. Freeze alpha for
 test; ties retain native global rank. See [protocol](docs/PROTOCOL.md), including
 historical Nr3D corrections and sampling-seed portability.
-
-The manuscript reports macro Rsum **66.37 → 84.56**. These are reference numbers,
-not results measured during packaging. Exact reproduction requires the matching
-historical release assets; corrected or retrained assets must be identified as a
-separate run rather than forced to match those values.
 
 ## Contents
 
@@ -77,10 +71,8 @@ python -m tools.fetch_baselines           # inspect exact URLs and revisions
 python -m tools.fetch_baselines --execute # explicit network operation
 ```
 
-This is not a missing-weight placeholder: it is a third-party redistribution
-boundary. See [THIRD_PARTY](docs/THIRD_PARTY.md). Downloading a public repository
-is not a replacement license grant. The local assembled checkout already has
-these copies, so the fetch command refuses to overwrite them.
+If a fork requires access, pass `--source METHOD=GIT_SOURCE` with a permitted
+mirror or local Git repository containing the pinned commit. See [third-party sources](docs/THIRD_PARTY.md).
 
 For training, model inference, inputs, environments, resume behavior, error
 recovery and all commands, follow [REPRODUCTION](docs/REPRODUCTION.md).

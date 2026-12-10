@@ -22,12 +22,17 @@ python "$ROOT/preprocess/export_oneformer3d_instances.py" \
   --export-min-points "${MIN_PROPOSAL_POINTS:-200}" \
   --export-max-insts "${MAX_PROPOSALS_PER_SCENE:-200}"
 
+seed_args=()
+if [[ -n "${OBJECT_SEED_MANIFEST:-}" ]]; then
+  seed_args+=(--seed-manifest "$OBJECT_SEED_MANIFEST")
+fi
+
 python "$ROOT/preprocess/openshape_encode_instances.py" \
   --instances-dir "$OBJECT_EXPORT_DIR" \
   --output-dir "$OBJECT_FEATURE_DIR" \
   --openshape-root "$OPENSHAPE_ROOT" \
   --checkpoint "$OPENSHAPE_CHECKPOINT" \
   --npoints "${POINTS_PER_OBJECT:-10000}" \
-  --seed "${OBJECT_SAMPLE_SEED:-20260728}"
+  --seed "${OBJECT_SAMPLE_SEED:-20260728}" "${seed_args[@]}"
 
-echo "Exported proposals and cached object features. Build the scene bank with preprocess/build_scene_object_index.py."
+echo "Exported proposals and cached object features. Build split-scoped banks with preprocess/build_scene_disjoint_object_bank.py."

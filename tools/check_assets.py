@@ -1,21 +1,41 @@
-"""Validate an uploaded resource's file list and SHA-256 checksums without downloading."""
-import argparse,hashlib,json
+"""Verify the file inventory and SHA-256 checksums for an external resource."""
+
+import argparse
+import json
 from pathlib import Path
 
+from objbridge.cache_manifest import checked_path, file_hashes, read_manifest, sha256_file
+
+
 def main():
-    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--manifest',type=Path,default=Path('artifacts/resources.json'));p.add_argument('--root',type=Path,required=True);p.add_argument('--resource',required=True)
-    a=p.parse_args();items=json.loads(a.manifest.read_text())['resources'];r=next((r for r in items if r['id']==a.resource),None)
-    if r is None:raise ValueError('unknown resource ID')
-    if not r.get('files'):raise ValueError(f'{a.resource}: file manifest pending upload; see docs/ASSETS.md')
-    for item in r['files']:
-        path=(a.root/item['path']).resolve()
-        if not path.is_relative_to(a.root.resolve()):raise ValueError('resource path escapes root')
-        if not path.is_file():raise FileNotFoundError(path)
-        expected=item.get('sha256')
-        if not expected:raise ValueError(f'checksum pending: {item["path"]}')
-        h=hashlib.sha256()
-        with path.open('rb') as f:
-            for chunk in iter(lambda:f.read(1024*1024),b''):h.update(chunk)
-        if h.hexdigest()!=expected:raise ValueError(f'checksum mismatch: {item["path"]}')
-    print(f'Validated {len(r["files"])} files for {a.resource}')
-if __name__=='__main__':main()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--manifest", type=Path, default=Path("artifacts/resources.json"),
+                        help="Resource inventory or standalone cache manifest")
+    parser.add_argument("--root", type=Path, required=True)
+    parser.add_argument("--resource", default="main-caches")
+    args = parser.parse_args()
+    inventory = json.loads(args.manifest.read_bytes())
+
+    if "resources" in inventory:
+        resource = next((r for r in inventory["resources"] if r["id"] == args.resource), None)
+        if resource is None:
+            raise ValueError(f"unknown resource ID: {args.resource}")
+        if resource.get("manifest"):
+            protocol, hashes = read_manifest(checked_path(args.manifest.parent, resource["manifest"]))
+            if protocol != resource.get("protocol"):
+                raise ValueError("resource inventory and cache manifest disagree on protocol")
+        elif resource.get("files"):
+            hashes = file_hashes(resource["files"])
+        else:
+            raise ValueError(f"{args.resource}: file manifest pending upload; see docs/ASSETS.md")
+    else:
+        _, hashes = read_manifest(args.manifest)
+
+    for name, expected in hashes.items():
+        if sha256_file(checked_path(args.root, name)) != expected:
+            raise ValueError(f"{name}: SHA-256 mismatch")
+    print(f"Validated {len(hashes)} files for {args.resource}")
+
+
+if __name__ == "__main__":
+    main()

@@ -82,6 +82,8 @@ def build_one(
             raise ValueError(f"{coarse_path}: coarse/query key mismatch")
         if str(coarse.get("scene_id") or coarse.get("gt_scene_id") or "") != str(query.get("scene_id") or ""):
             raise ValueError(f"{coarse_path}: ground-truth scene alignment differs")
+        if coarse.get("description") != query.get("description"):
+            raise ValueError(f"{coarse_path}: canonical query description differs for {query['key']}")
         candidates = coarse["candidates"]
         candidate_scenes = [str(item["scene_id"]) for item in candidates]
         if len(candidates) != candidate_count or set(candidate_scenes) != set(scenes):

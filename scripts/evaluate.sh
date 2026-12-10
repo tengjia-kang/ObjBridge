@@ -23,4 +23,4 @@ python "$ROOT/retrieval/build_r3bridge_shared_scene_score_caches.py" \
   --query-npy "$QUERY_NPY" \
   --output-root "$CACHE_ROOT"
 
-echo "Run both context and target views for val/test, then use retrieval/evaluate_r3bridge_all_candidate_analyses.py on the completed matrix root."
+echo "Run both views for val/test, add independent query identities, then create the cache manifest and run scripts/reproduce_main.sh."

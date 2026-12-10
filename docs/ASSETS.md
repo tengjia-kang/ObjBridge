@@ -1,9 +1,21 @@
-# Resources and upload checklist
+# External resources
 
-`artifacts/resources.json` is the authoritative download inventory. A null URL,
-access code or empty `files` list means **pending upload**, not an executable
-download location. The 68 resource entries include 56 individual global model
-checkpoints. Supply data only through its owner's permitted access process.
+`artifacts/resources.json` records the cache archive filename, archive SHA-256
+and hosting status. The committed [file manifest](../artifacts/main-caches.manifest.json)
+binds the extracted inputs for the corrected protocol.
+
+After obtaining `objbridge-main-corrected-v1.tar.zst` and its `.sha256` file:
+
+```bash
+sha256sum -c objbridge-main-corrected-v1.tar.zst.sha256
+tar --zstd -xf objbridge-main-corrected-v1.tar.zst
+# From the source checkout
+python -m tools.check_assets --resource main-caches --root /path/to/extracted/main
+```
+
+The archive contains the `main/` subtree and `SHA256SUMS`. The remaining
+resources support reconstruction from frozen models and are obtained
+separately through their source's permitted channels.
 
 ## Bundle layout
 
@@ -26,7 +38,9 @@ objbridge-release-assets/
   canonical/{dataset}/{val,test}/{queries,target}.jsonl
   objects/{dataset}/{val,test}/{scene_objects.jsonl,scene_embeddings.npy}
   main/
+    manifest.json
     galleries/{dataset}/{val,test}.json
+    queries/{dataset}/{val,test}.jsonl
     caches/{dataset}/{method}/{encoder}/
       val_full.jsonl
       val_target.jsonl
@@ -37,9 +51,7 @@ objbridge-release-assets/
 ```
 
 Braces above describe multiple files, not literal filenames. `--cache-root`
-points to `main/`. If adapting an older portable bundle with `*_context.jsonl`,
-copy those files to `*_full.jsonl` in the new bundle; do not alter their records.
-Legacy score fields retain their original meaning.
+points to `main/`.
 
 ## File contracts
 
@@ -57,7 +69,7 @@ Legacy score fields retain their original meaning.
 - Query embeddings NPY: float32 `(queries, 1280)`, in canonical query order.
 - Global ranking JSONL: `key`, `scene_id`, `description`, and `candidates` containing
   every gallery scene exactly once with `scene_id` and numeric `score`.
-- Fusion cache JSONL: `key`, `gt_scene_id`, `candidates`; each candidate has
+- Fusion cache JSONL: `key`, `gt_scene_id`, original `description`, `candidates`; each candidate has
   `scene_id`, `coarse_rank` (1-based), `coarse_score`, `target_score`. In a `full`
   file `target_score` stores Context object evidence; in a `target` file it stores
   Target evidence. Both files must agree on global scores and candidate order.
@@ -65,26 +77,10 @@ Legacy score fields retain their original meaning.
   scene order follows the matching manifest. These are upstream global scene
   features, not OpenShape object features.
 
-## Upload workflow
+## Versioning
 
-1. Choose one named protocol version, keeping historical and corrected Nr3D
-   assets separate. Freeze its splits, parses, feature mappings and checkpoints.
-2. Package resources using the layout above. Include a version/readme describing
-   data permissions and preprocessing; do not include credentials or machine paths.
-3. For each resource fill `url`, `access_code`, `status: "available"`, and a `files`
-   list of `{ "path": "relative/to/resource-root", "sha256": "64 hex digits" }`.
-   SHA values must be computed from the **actual uploaded files**.
-4. Validate a downloaded copy:
-
-   ```bash
-   python -m tools.check_assets --resource main-caches \
-     --root /path/to/downloaded/main
-   ```
-
-5. Run CPU main-table reproduction, retain the emitted input hashes and attach
-   its output to the resource version. Do not replace missing resources with
-   synthetic examples. For large archives also publish size and archive SHA.
-
-Model hashes quoted in the manuscript are historical references; they are not
-a substitute for checking the new uploaded bundle. Sampling seeds and canonical
-parsed text are first-class resources, not optional details for exact replay.
+`manifest.json` binds the cache bytes to the protocol
+`scene_disjoint_v2_nr3d_fixed`. Use a separate cache root and manifest
+for rebuilt inputs. Each canonical query identity file is prepared from
+independent split annotations and stores `key`, `scene_id` and the SHA-256
+of the original UTF-8 description, in split query order.

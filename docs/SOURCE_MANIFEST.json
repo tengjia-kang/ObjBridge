@@ -6,16 +6,16 @@
       "destination": "retrieval/build_r3bridge_shared_scene_score_caches.py",
       "source_sha256": "2124809b254cfdbd03887a650e6d2792b57bb83e76295410e611fc53ebd0c051",
       "present_in_local_copy": true,
-      "destination_sha256": "7fe4867823c26a86faa43de6371a31c61bf801865bfb79cf5472cdcfbd5577ff",
+      "destination_sha256": "30a73a90d79b8afd909a6ac6d28586851fd6663a59dbb6e535c109e10e4bfc14",
       "modified_in_release": true,
       "included_in_default_git_publication": true
     },
     {
       "source": "submission_code/retrieval/evaluate_r3bridge_all_candidate_analyses.py",
-      "destination": "retrieval/evaluate_r3bridge_all_candidate_analyses.py",
+      "destination": "objbridge/core.py",
       "source_sha256": "c7b71b412a03e4f9d2143bbd8b43bea02de0d6d84ae3cf6e9e15d2cabe0955c5",
       "present_in_local_copy": true,
-      "destination_sha256": "34eb9b9b9f97fcc437cddc744c5711aa8f6483021efafdab2e615bfcd3cd970b",
+      "destination_sha256": "7b8d2e00a7988ba8b0ed90e24c07bcf5b0b3103e856525f62e97fb3217046a65",
       "modified_in_release": true,
       "included_in_default_git_publication": true
     },
@@ -87,7 +87,7 @@
       "destination": "language/build_scene_disjoint_target_queries.py",
       "source_sha256": "bd2f2bceaf4c817519d688ec46c3cb019aea0dedba082bce1b38c91ed07d24f5",
       "present_in_local_copy": true,
-      "destination_sha256": "432dea5d3bc6aa96f4a153ae5ba8c9c809b5a3fc813832cee6423bfd3cfafe04",
+      "destination_sha256": "afe3bb724309f84b55d31722b58079b655c910495b953a0a400bc1d88d4d968e",
       "modified_in_release": true,
       "included_in_default_git_publication": true
     },
@@ -186,7 +186,7 @@
       "destination": "scripts/extract_features.sh",
       "source_sha256": "745f06da8db9fe206241840074ec77e356df9b8185ef1935304723123c03b7c2",
       "present_in_local_copy": true,
-      "destination_sha256": "ede4405c4d3f4a4085c4c85d215e8d818f035f2fb41f4a57601b2ee73fa924a8",
+      "destination_sha256": "5cb8412287ce0925e36eb559db9a81e233c918f4d66504121922047abf6223ee",
       "modified_in_release": true,
       "included_in_default_git_publication": true
     },
@@ -195,7 +195,7 @@
       "destination": "scripts/evaluate.sh",
       "source_sha256": "2f5399fd83cd297652b7ebdc3ec2780e8ec00365eb0643b3707a143ff2dda2d5",
       "present_in_local_copy": true,
-      "destination_sha256": "9e717dadc33ca56f9c58f4206ec33540d3ab0282d68cbf03b06843062d87d9a4",
+      "destination_sha256": "9695c393de9b89d4f9cea163a9126df175f0a53eacc9e75bb6c6c2de8fd0058a",
       "modified_in_release": true,
       "included_in_default_git_publication": true
     },
@@ -1869,7 +1869,7 @@
       "destination": "preprocess/build_scene_disjoint_object_bank.py",
       "source_sha256": "70888175843bbc1ca816edfd82f5938847e8491a8510235da13b421e362e4685",
       "present_in_local_copy": true,
-      "destination_sha256": "69f4dd628de6b931f02fb0742dfd7df09929386194e590ba40b19d234b032345",
+      "destination_sha256": "e2adca86a70b78f4f52e10f924e65e168a34db97d0368b44241775b9c50899c0",
       "modified_in_release": true,
       "included_in_default_git_publication": true
     }

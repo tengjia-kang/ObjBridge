@@ -3,12 +3,18 @@
   "resources": [
     {
       "id": "main-caches",
-      "description": "Historical original-paper full-gallery scores",
-      "layout": "caches/{dataset}/{method}/{encoder}/{val,test}_{full,target}.jsonl; galleries/{dataset}/{val,test}.json",
+      "description": "Full-gallery cache inputs for the corrected ObjBridge protocol",
+      "layout": "main/{caches,galleries,queries,manifest.json}",
       "url": null,
       "access_code": null,
-      "status": "pending_upload",
-      "files": []
+      "status": "prepared_awaiting_hosting",
+      "protocol": "scene_disjoint_v2_nr3d_fixed",
+      "manifest": "main-caches.manifest.json",
+      "archive": {
+        "name": "objbridge-main-corrected-v1.tar.zst",
+        "bytes": 1897515651,
+        "sha256": "d766586ab316db85047ee7c0fd17b89a5d2ab72dafcf5c3d5b516a1e9f4ae6d0"
+      }
     },
     {
       "id": "prepared-data",

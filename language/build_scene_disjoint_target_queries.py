@@ -66,7 +66,7 @@ def main() -> None:
     output, absent = [], []
     for query in queries:
         key = str(query["key"])
-        parsed = by_uid.get(key)
+        parsed = by_uid.get(str(query.get("query_uid") or key))
         if parsed is None:
             absent.append(key)
             parsed = {"status": "missing_parse"}
